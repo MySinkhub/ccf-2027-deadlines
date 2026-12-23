@@ -447,6 +447,17 @@ def sync(repo_root: str, ccfddl_dir: str):
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
 
+    # Keep data/policies.js synced from data/policies.json if present
+    policies_json_path = os.path.join(data_dir, "policies.json")
+    if os.path.exists(policies_json_path):
+        with open(policies_json_path, encoding="utf-8") as pf:
+            policies_obj = json.load(pf)
+        with open(os.path.join(data_dir, "policies.js"), "w", encoding="utf-8") as pjf:
+            pjf.write("// Generated from data/policies.json — Official CFP submission policies\n")
+            pjf.write("window.CCF_POLICIES = ")
+            json.dump(policies_obj, pjf, ensure_ascii=False, separators=(",", ":"))
+            pjf.write(";\n")
+
     uniq_confs = {(e["abbr_short"], e["category"]) for e in events}
     conf_rounds = sum(e["status"] == "confirmed" for e in events)
     est_rounds = len(events) - conf_rounds

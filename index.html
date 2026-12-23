@@ -275,12 +275,23 @@
         </div>
       </section>
 
+      <!-- Policy Restrictions Overview Strip -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">实质性投稿限制速览（非页数规则 · 全量 118 个会议已核验）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击任一限制类型直接筛选对应会议；点击任意会议卡片即可弹出完整投稿要求卡片</p>
+          </div>
+        </div>
+        <div id="policyOverviewStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </section>
+
       <!-- Upcoming Highlight Strip on Overview Page -->
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-[var(--foreground)]">近期即将截稿速览（最近 6 场）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">点击任意卡片查看详情，或切换上方导航栏浏览全部会议</p>
+            <p class="text-xs text-[var(--muted-foreground)]">点击任意卡片弹出投稿要求与限制详情，或切换上方导航栏浏览全部会议</p>
           </div>
           <div class="flex items-center gap-2 text-xs">
             <button type="button" data-jump-view="timeline" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer transition">查看时间轴 →</button>
@@ -357,7 +368,7 @@
           </button>
         </div>
 
-        <!-- Secondary row: Months & Domains -->
+        <!-- Secondary row: Months, Domains & Policy Filters -->
         <div id="secondaryFilters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">月份:</span>
@@ -366,6 +377,10 @@
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">领域:</span>
             <div id="domainChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">限制:</span>
+            <div id="policyChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
           </div>
         </div>
       </section>
@@ -400,28 +415,33 @@
     </div>
   </div>
 
-  <!-- Detail Modal -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" style="background: rgba(0,0,0,0.55);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl">
-      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+  <!-- Conference Submission Policy Popup Card -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5" style="background: rgba(0,0,0,0.58);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+      <!-- Sticky Modal Header -->
+      <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--card-border)] shrink-0">
         <div class="min-w-0 space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <h3 id="modalTitle" class="text-lg font-bold text-[var(--foreground)]"></h3>
+            <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-[var(--foreground)]"></h3>
             <span id="modalRank" class="text-xs px-2 py-0.5 rounded-md font-semibold"></span>
             <span id="modalStatus" class="text-xs px-2 py-0.5 rounded-md font-semibold"></span>
+            <span id="modalCfpYear" class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral"></span>
           </div>
           <p id="modalFullName" class="text-xs text-[var(--muted-foreground)] leading-snug"></p>
         </div>
         <button id="btnCloseModal" type="button" class="text-sm px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">✕</button>
       </div>
 
-      <div id="modalBody" class="space-y-3 text-xs sm:text-sm"></div>
+      <!-- Scrollable Modal Body -->
+      <div id="modalBody" class="overflow-y-auto px-5 py-4 space-y-4 text-xs sm:text-sm flex-1"></div>
 
-      <div id="modalActions" class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]"></div>
+      <!-- Sticky Modal Footer -->
+      <div id="modalActions" class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-[var(--card-border)] bg-[var(--content)] shrink-0"></div>
     </div>
   </div>
 
   <script src="./data/deadlines.js"></script>
+  <script src="./data/policies.js"></script>
   <script>
     // Domain metadata (CCF 7th Edition 2026)
     const DOMAINS = {
@@ -440,8 +460,9 @@
     const MONTHS = [1, 2, 3, 4, 5];
     const BASE_TODAY = "2026-12-24";
 
-    // Loaded from ./data/deadlines.js (auto-synced daily from ccfddl/ccf-deadlines)
+    // Loaded from ./data/deadlines.js & ./data/policies.js
     const PAYLOAD = window.CCF_DEADLINES_PAYLOAD || { rows: [] };
+    const POLICIES = window.CCF_POLICIES || {};
     const RAW_ROWS = PAYLOAD.rows || [];
     (function renderSyncMeta() {
       const el = document.getElementById("syncMetaText");
@@ -459,6 +480,7 @@
       const [id, abbr, full, rank, cat, deadline, abs, confirmed, tz, confYear, confDate, place, round, note, refDate, link, dblp, pub] = r;
       const [y, m, d] = deadline.split("-").map(Number);
       const abbrShort = abbr.replace(/（.*?）|\(.*?\)/g, "").trim();
+      const policy = POLICIES[abbrShort] || null;
       return {
         id, abbr, abbrShort, full, rank, cat,
         catShort: DOMAINS[cat].short,
@@ -471,7 +493,7 @@
         place: place || "TBD",
         round: round || "主会常规轮",
         note: note || (confirmed === 1 ? "" : `2027 年截稿日尚未官宣，参考往年日期 ${refDate}`),
-        refDate, link, dblp, pub
+        refDate, link, dblp, pub, policy
       };
     });
 
@@ -553,6 +575,7 @@
       status: "ALL",     // ALL | confirmed | estimated
       month: 0,          // 0 = all, 1..5
       domain: "ALL",     // ALL | DS | ...
+      policyFilter: "ALL", // ALL | has_limit | mandatory_reviewer | needs_sponsor | non_double_blind
       favOnly: false,
       view: getInitialView(),  // overview | timeline | calendar | table
       calMonth: 1,       // 1..5
@@ -571,18 +594,35 @@
       if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
     }
 
+    function matchesPolicyFilter(item, pf) {
+      if (pf === "ALL") return true;
+      const p = item.policy;
+      if (!p) return false;
+      if (pf === "has_limit") return p.submission_cap?.has_limit === true;
+      if (pf === "mandatory_reviewer") return p.reviewer_duty?.mandatory === true;
+      if (pf === "needs_sponsor") return p.sponsor_eligibility?.needs_sponsor === true;
+      if (pf === "non_double_blind") {
+        const bl = p.review_preprint?.blind || "";
+        return bl.includes("单盲") || bl.includes("非匿名") || bl.includes("可选") || bl.includes("混合");
+      }
+      return true;
+    }
+
     function matchesFilters(item, opts = {}) {
       const ignoreMonth = opts.ignoreMonth || false;
       const ignoreDomain = opts.ignoreDomain || false;
+      const ignorePolicy = opts.ignorePolicy || false;
       if (state.rank !== "ALL" && item.rank !== state.rank) return false;
       if (state.status === "confirmed" && !item.confirmed) return false;
       if (state.status === "estimated" && item.confirmed) return false;
       if (!ignoreMonth && state.month !== 0 && item.month !== state.month) return false;
       if (!ignoreDomain && state.domain !== "ALL" && item.cat !== state.domain) return false;
+      if (!ignorePolicy && !matchesPolicyFilter(item, state.policyFilter)) return false;
       if (state.favOnly && !favSet.has(item.abbrShort)) return false;
       if (state.search) {
         const q = state.search.toLowerCase();
-        const hay = `${item.abbr} ${item.full} ${item.catFull} ${item.place} ${item.round} ${item.note} ${item.pub}`.toLowerCase();
+        const pTxt = item.policy ? `${item.policy.highlights?.join(" ")} ${item.policy.submission_cap?.summary} ${item.policy.sponsor_eligibility?.summary} ${item.policy.reviewer_duty?.summary}` : "";
+        const hay = `${item.abbr} ${item.full} ${item.catFull} ${item.place} ${item.round} ${item.note} ${item.pub} ${pTxt}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -791,6 +831,25 @@
         });
       });
 
+      // Policy quick filter chips
+      const basePol = DATA.filter(x => matchesFilters(x, { ignorePolicy: true }));
+      const polOpts = [
+        { key: "ALL", label: "全部政策" },
+        { key: "has_limit", label: `🔢 有限投篇数 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "has_limit"))).total})` },
+        { key: "mandatory_reviewer", label: `⚖️ 强制审稿义务 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "mandatory_reviewer"))).total})` },
+        { key: "needs_sponsor", label: `🛡️ 需担保人背书 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "needs_sponsor"))).total})` },
+        { key: "non_double_blind", label: `👁️ 单盲/非双盲 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "non_double_blind"))).total})` }
+      ];
+      document.getElementById("policyChips").innerHTML = polOpts.map(item => `
+        <button type="button" data-pchip="${item.key}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.policyFilter === item.key ? 'pill-active' : 'pill-idle'}">${esc(item.label)}</button>
+      `).join("");
+      document.querySelectorAll("[data-pchip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.policyFilter = btn.dataset.pchip;
+          renderAll();
+        });
+      });
+
       // View tabs (Top sticky navbar)
       document.querySelectorAll(".view-btn").forEach(btn => {
         const active = btn.dataset.view === state.view;
@@ -798,6 +857,75 @@
         btn.className = `view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
       });
       document.getElementById("sortWrap").classList.toggle("hidden", state.view !== "timeline");
+    }
+
+    function policyQuickBadgesHTML(item) {
+      const p = item.policy;
+      if (!p) return "";
+      const tags = [];
+      if (p.sponsor_eligibility?.needs_sponsor === true) {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">🛡️ 需担保人</span>`);
+      }
+      if (p.submission_cap?.has_limit === true) {
+        const capTag = (p.highlights || []).find(h => h.includes("限") || h.includes("篇") || h.includes("权重")) || "有限投篇数";
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">🔢 ${esc(capTag)}</span>`);
+      }
+      if (p.reviewer_duty?.mandatory === true) {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-a">⚖️ 强制审稿</span>`);
+      }
+      const bl = p.review_preprint?.blind || "";
+      if (bl.includes("单盲") || bl.includes("非匿名")) {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-neutral">👁️ ${esc(bl)}</span>`);
+      }
+      return tags.join("");
+    }
+
+    function renderPolicyOverviewStrip(ovList) {
+      const container = document.getElementById("policyOverviewStrip");
+      if (!container) return;
+      const cards = [
+        {
+          key: "has_limit",
+          icon: "🔢",
+          title: "设硬性限投篇数",
+          count: uniqueConfStats(ovList.filter(x => matchesPolicyFilter(x, "has_limit"))).total,
+          desc: "如 ATC 限2篇、EuroSys/LICS 限3篇、SIGKDD/CAV 限5篇、SIGCOMM/IJCAI 限8篇、ICALP 分数限投",
+          badgeCls: "badge-estimated"
+        },
+        {
+          key: "mandatory_reviewer",
+          icon: "⚖️",
+          title: "强制审稿 / 连坐机制",
+          count: uniqueConfStats(ovList.filter(x => matchesPolicyFilter(x, "mandatory_reviewer"))).total,
+          desc: "如 ICML、NeurIPS、SIGGRAPH 2027、MICCAI、SIGMETRICS、VLDB、OOPSLA、SIGCOMM 等违约拒稿或扣额度",
+          badgeCls: "badge-a"
+        },
+        {
+          key: "needs_sponsor",
+          icon: "🛡️",
+          title: "需论文担保人背书",
+          count: uniqueConfStats(ovList.filter(x => matchesPolicyFilter(x, "needs_sponsor"))).total,
+          desc: "ACL / EMNLP（ARR 2026.10+ 新政）：每篇须绑定 1 名合格服务贡献者担保背书，否则进入抽签池",
+          badgeCls: "badge-urgent"
+        }
+      ];
+      container.innerHTML = cards.map(c => `
+        <button type="button" data-jump-policy="${c.key}" class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${c.icon} ${c.title}</span>
+            <span class="text-xs px-2 py-0.5 rounded-md font-bold tabular-nums ${c.badgeCls}">${c.count} 个会议</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.desc}</p>
+        </button>
+      `).join("");
+      container.querySelectorAll("[data-jump-policy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.policyFilter = btn.dataset.jumpPolicy;
+          state.month = 0;
+          state.domain = "ALL";
+          navigateView("timeline");
+        });
+      });
     }
 
     function renderUpcomingPreview(list) {
@@ -876,6 +1004,7 @@
                   <span class="text-xs px-1.5 py-0.5 rounded font-medium ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '2027 已确认' : '往年参考'}</span>
                   <span class="text-xs px-1.5 py-0.5 rounded badge-neutral">${esc(item.catShort)}</span>
                   ${item.round !== "主会常规轮" ? `<span class="text-xs px-1.5 py-0.5 rounded badge-neutral">${esc(item.round)}</span>` : ""}
+                  ${policyQuickBadgesHTML(item)}
                 </div>
                 <div class="text-xs text-[var(--muted-foreground)] line-clamp-1">${esc(item.full)}</div>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
@@ -893,7 +1022,7 @@
                   ${isFav ? '★ 已收藏' : '☆ 收藏'}
                 </button>
                 <div class="flex items-center gap-2">
-                  <button type="button" data-open-id="${item.id}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer">详情</button>
+                  <button type="button" data-open-id="${item.id}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer font-medium">📋 投稿要求</button>
                   <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline whitespace-nowrap">官网 ↗</a>
                 </div>
               </div>
@@ -1040,6 +1169,7 @@
               <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
                 <th class="py-2.5 px-3 w-8">★</th>
                 ${cols.map(c => `<th data-tsort="${c.key}" class="py-2.5 px-3 font-semibold whitespace-nowrap cursor-pointer hover:text-[var(--primary)] select-none">${c.label}${sortArrow(c.key)}</th>`).join("")}
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">关键投稿限制</th>
                 <th class="py-2.5 px-3 font-semibold whitespace-nowrap">轮次 / 会议时间地点</th>
                 <th class="py-2.5 px-3 font-semibold whitespace-nowrap text-right">操作</th>
               </tr>
@@ -1047,6 +1177,7 @@
             <tbody class="divide-y divide-[var(--card-border)]">
               ${list.map(item => {
                 const isFav = favSet.has(item.abbrShort);
+                const badges = policyQuickBadgesHTML(item);
                 return `
                   <tr class="hover:bg-[var(--content)] transition">
                     <td class="py-2.5 px-3">
@@ -1056,7 +1187,7 @@
                       ${item.deadline}
                       <div class="text-xs font-normal text-[var(--muted-foreground)]">${esc(item.tz)}</div>
                     </td>
-                    <td class="py-2.5 px-3 min-w-[180px] max-w-[260px] cursor-pointer" data-open-id="${item.id}">
+                    <td class="py-2.5 px-3 min-w-[170px] max-w-[240px] cursor-pointer" data-open-id="${item.id}">
                       <div class="font-bold text-[var(--foreground)]">${esc(item.abbr)}</div>
                       <div class="text-xs text-[var(--muted-foreground)] truncate" title="${esc(item.full)}">${esc(item.full)}</div>
                     </td>
@@ -1068,12 +1199,15 @@
                     <td class="py-2.5 px-3 whitespace-nowrap">
                       <span class="px-1.5 py-0.5 rounded font-medium ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '2027已确认' : '往年参考'}</span>
                     </td>
-                    <td class="py-2.5 px-3 min-w-[160px] max-w-[240px] text-[var(--muted-foreground)]">
+                    <td class="py-2.5 px-3 min-w-[160px] max-w-[230px] cursor-pointer" data-open-id="${item.id}">
+                      <div class="flex flex-wrap gap-1">${badges || '<span class="text-[var(--muted-foreground)]">无硬性限投/审稿</span>'}</div>
+                    </td>
+                    <td class="py-2.5 px-3 min-w-[150px] max-w-[210px] text-[var(--muted-foreground)]">
                       <div class="truncate">${esc(item.round)}${item.place !== 'TBD' ? ` · ${esc(item.place)}` : ''}</div>
                       ${item.confDate !== 'TBD' ? `<div class="truncate">${esc(item.confDate)}</div>` : ''}
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-right space-x-2">
-                      <button type="button" data-open-id="${item.id}" class="text-[var(--link)] hover:underline cursor-pointer">详情</button>
+                      <button type="button" data-open-id="${item.id}" class="text-[var(--link)] hover:underline cursor-pointer font-medium">投稿要求</button>
                       <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">官网 ↗</a>
                     </td>
                   </tr>
@@ -1111,12 +1245,102 @@
       });
     }
 
+    function policyStatusBadge(val, trueLabel, falseLabel) {
+      if (val === true) return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-urgent shrink-0">⚠️ ${trueLabel}</span>`;
+      if (val === false) return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-confirmed shrink-0">✅ ${falseLabel}</span>`;
+      return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">ℹ️ 详见官网</span>`;
+    }
+
+    function renderPolicyCardSection(p) {
+      if (!p) {
+        return `<div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">暂未加载到该会议的详细投稿政策，请点击下方链接查阅会议官方 CFP。</div>`;
+      }
+
+      const highlightsHtml = (p.highlights || []).map(tag => {
+        const isWarn = /限|强制|担保|背书|收费|抽签|连坐|禁止|冷却/.test(tag);
+        return `<span class="text-xs px-2 py-0.5 rounded-full font-medium ${isWarn ? 'badge-estimated' : 'badge-neutral'}">${esc(tag)}</span>`;
+      }).join("");
+
+      const blocks = [
+        {
+          icon: "🔢",
+          title: "投稿篇数上限",
+          badge: policyStatusBadge(p.submission_cap?.has_limit, "有篇数上限", "无硬性上限"),
+          summary: p.submission_cap?.summary,
+          detail: p.submission_cap?.detail,
+          emphasis: p.submission_cap?.has_limit === true
+        },
+        {
+          icon: "🛡️",
+          title: "担保人 / 准入资格",
+          badge: policyStatusBadge(p.sponsor_eligibility?.needs_sponsor, "需担保/背书", "无需担保人"),
+          summary: p.sponsor_eligibility?.summary,
+          detail: p.sponsor_eligibility?.detail,
+          emphasis: p.sponsor_eligibility?.needs_sponsor === true
+        },
+        {
+          icon: "⚖️",
+          title: "强制审稿义务与连坐",
+          badge: policyStatusBadge(p.reviewer_duty?.mandatory, "强制审稿", "无强制义务"),
+          summary: p.reviewer_duty?.summary,
+          detail: p.reviewer_duty?.detail,
+          emphasis: p.reviewer_duty?.mandatory === true
+        },
+        {
+          icon: "🙈",
+          title: "盲审机制与预印本 (arXiv)",
+          badge: `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">${esc(p.review_preprint?.blind || "双盲")}</span>`,
+          summary: p.review_preprint?.summary,
+          detail: p.review_preprint?.detail,
+          emphasis: false
+        },
+        {
+          icon: "🔒",
+          title: "作者名单锁定与重投冷静期",
+          badge: "",
+          summary: p.author_resubmission?.summary,
+          detail: p.author_resubmission?.detail,
+          emphasis: false
+        },
+        {
+          icon: "🎫",
+          title: "参会注册、开源制品与 AI 政策",
+          badge: "",
+          summary: p.attendance_misc?.summary,
+          detail: p.attendance_misc?.detail,
+          emphasis: false
+        }
+      ];
+
+      return `
+        <div class="space-y-3">
+          ${highlightsHtml ? `<div class="flex flex-wrap items-center gap-1.5">${highlightsHtml}</div>` : ""}
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">实质性投稿限制与资格要求（非页数格式）</h4>
+            <span class="text-xs text-[var(--muted-foreground)]">核验依据：${esc(p.cfp_year)} 官方 CFP</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${blocks.map(b => `
+              <div class="p-3 rounded-xl border ${b.emphasis ? 'border-[var(--warning)]' : 'border-[var(--card-border)]'} bg-[var(--content)] space-y-1.5 flex flex-col">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-[var(--foreground)]">${b.icon} ${b.title}</span>
+                  ${b.badge}
+                </div>
+                <p class="text-xs font-semibold text-[var(--foreground)] leading-snug">${esc(b.summary || "详见官网 CFP")}</p>
+                ${b.detail ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(b.detail)}</p>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function openModal(id) {
       const item = DATA.find(x => x.id === id);
       if (!item) return;
       state.modalId = id;
       const isFav = favSet.has(item.abbrShort);
-      const diff = daysUntil(item.deadline);
+      const p = item.policy;
 
       document.getElementById("modalTitle").textContent = item.abbr;
       const rankEl = document.getElementById("modalRank");
@@ -1127,40 +1351,47 @@
       statusEl.textContent = item.confirmed ? "2027 官方已确认" : "往年参考 · 2027 待官宣";
       statusEl.className = `text-xs px-2 py-0.5 rounded-md font-semibold ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}`;
 
-      document.getElementById("modalFullName").textContent = item.full;
+      const cfpYearEl = document.getElementById("modalCfpYear");
+      cfpYearEl.textContent = p ? `CFP 核验: ${p.cfp_year}` : "CFP 待补";
+
+      document.getElementById("modalFullName").textContent = `${item.full} · ${item.catFull} · ${item.pub}`;
 
       const bjPaper = toBeijingTimeLabel(item.deadline, item.tz);
       const bjAbs = item.abs ? toBeijingTimeLabel(item.abs, item.tz) : "";
 
       document.getElementById("modalBody").innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Key Deadlines Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">论文截稿日期（${item.confirmed ? '已确认' : '预计'}）</div>
-            <div class="mt-1 text-base font-bold font-mono text-[var(--foreground)]">${item.deadline} <span class="text-xs font-normal text-[var(--muted-foreground)]">${weekdayCN(item.deadline)} (${esc(item.tz)})</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">论文截稿（${item.confirmed ? '已确认' : '预计'}）</div>
+            <div class="mt-1 text-sm font-bold font-mono text-[var(--foreground)]">${item.deadline} <span class="text-xs font-normal text-[var(--muted-foreground)]">${weekdayCN(item.deadline)} (${esc(item.tz)})</span></div>
             <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">${esc(bjPaper)}</div>
             <div class="mt-1.5">${countdownBadgeHTML(item)}</div>
           </div>
           <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">摘要注册 / 截稿日期</div>
-            <div class="mt-1 text-base font-bold font-mono text-[var(--foreground)]">${item.abs || "无单独要求 / 未公布"}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">摘要注册 / 截稿</div>
+            <div class="mt-1 text-sm font-bold font-mono text-[var(--foreground)]">${item.abs || "无单独要求 / 未公布"}</div>
             ${bjAbs ? `<div class="mt-0.5 text-xs text-[var(--muted-foreground)]">${esc(bjAbs)}</div>` : ""}
-            ${!item.confirmed && item.refDate ? `<div class="mt-1.5 text-xs text-[var(--warning)]">往年参照截稿: ${item.refDate}</div>` : ""}
+            ${!item.confirmed && item.refDate ? `<div class="mt-1 text-xs text-[var(--warning)]">往年参照: ${item.refDate}</div>` : ""}
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">轮次与会议时间地点</div>
+            <div class="mt-1 text-xs font-semibold text-[var(--foreground)]">${esc(item.round)}（${item.confYear} 届）</div>
+            <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">${esc(item.confDate)}</div>
+            <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">${esc(item.place)}</div>
           </div>
         </div>
 
-        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs pt-1">
-          <div><dt class="text-[var(--muted-foreground)]">CCF 第七版领域</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.catFull)}</dd></div>
-          <div><dt class="text-[var(--muted-foreground)]">出版社</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.pub)}</dd></div>
-          <div><dt class="text-[var(--muted-foreground)]">截稿轮次</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.round)}（对应 ${item.confYear} 届）</dd></div>
-          <div><dt class="text-[var(--muted-foreground)]">会议时间与地点</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.confDate)} · ${esc(item.place)}</dd></div>
-        </dl>
+        ${renderPolicyCardSection(p)}
 
-        ${item.note ? `<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--foreground)] leading-relaxed"><span class="text-[var(--muted-foreground)]">备注：</span>${esc(item.note)}</div>` : ""}
+        ${item.note ? `<div class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">截稿备注：</strong>${esc(item.note)}</div>` : ""}
       `;
 
+      const cfpUrl = p?.cfp_url && p.cfp_url.startsWith("http") ? p.cfp_url : "";
       document.getElementById("modalActions").innerHTML = `
         <div class="flex flex-wrap items-center gap-2">
           <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">会议官网 ↗</a>
+          ${cfpUrl && cfpUrl !== item.link ? `<a href="${esc(cfpUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium">官方 CFP 依据 ↗</a>` : ""}
           <a href="${esc(item.dblp)}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">DBLP ↗</a>
           <button id="btnModalIcs" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">下载 .ics 提醒</button>
         </div>
@@ -1198,14 +1429,18 @@
     }
 
     function exportCSV(items) {
-      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","往年参照","备注","官网","DBLP"];
+      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","限投上限","担保与准入资格","强制审稿义务","盲审与预印本","作者锁定与重投","参会与AI政策","官网","CFP依据"];
       const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [header.map(q).join(",")];
       for (const x of items) {
+        const p = x.policy || {};
         lines.push([
           x.abbr, x.full, `CCF-${x.rank}`, x.catFull, x.deadline, x.abs, x.tz,
-          x.confirmed ? "2027已确认" : "往年参考", x.round, x.confYear, x.confDate,
-          x.place, x.refDate, x.note, x.link, x.dblp
+          x.confirmed ? "2027已确认" : "往年参考", x.round, x.confYear, x.confDate, x.place,
+          p.submission_cap?.summary || "", p.sponsor_eligibility?.summary || "",
+          p.reviewer_duty?.summary || "", p.review_preprint?.summary || "",
+          p.author_resubmission?.summary || "", p.attendance_misc?.summary || "",
+          x.link, p.cfp_url || ""
         ].map(q).join(","));
       }
       triggerDownload("ccf_ab_jan_may_2027.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
@@ -1260,6 +1495,7 @@
         renderKPIs(ovList);
         renderMonthChart(ovList);
         renderDomainChart(ovList);
+        renderPolicyOverviewStrip(ovList);
         renderUpcomingPreview(ovList);
         return;
       }
@@ -1322,6 +1558,7 @@
       state.status = "ALL";
       state.month = 0;
       state.domain = "ALL";
+      state.policyFilter = "ALL";
       state.favOnly = false;
       state.sort = "date_asc";
       document.getElementById("searchInput").value = "";
