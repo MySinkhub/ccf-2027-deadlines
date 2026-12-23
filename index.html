@@ -133,169 +133,253 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-
-    <!-- Header -->
-    <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
-      <div class="space-y-1 min-w-0">
-        <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">2027 年 1–5 月 CCF A/B 类会议截稿看板</h1>
-          <span class="text-xs px-2 py-0.5 rounded-full font-medium badge-confirmed">CCF 第七版 (2026)</span>
-          <a href="https://github.com/MySinkhub/ccf-2027-deadlines/actions" target="_blank" rel="noopener noreferrer" class="text-xs px-2 py-0.5 rounded-full font-medium badge-neutral hover:border-[var(--primary)] transition">每日自动同步 ccfddl</a>
-        </div>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-          基准日期 <span id="baseDateText" class="font-mono text-[var(--foreground)]">2026-12-24</span> · 自动同步 <span id="syncMetaText" class="font-mono text-[var(--foreground)]">--</span> · 明确区分「2027 已确认」与「往年规律预计」
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <button id="btnTheme" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer" title="切换浅色/深色主题">
-          🌙 深色
-        </button>
-        <button id="btnExportCsv" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
-          导出 CSV
-        </button>
-        <button id="btnExportIcs" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
-          导出日历 (.ics)
-        </button>
-        <button id="btnReset" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer">
-          重置筛选
-        </button>
-        <a href="https://github.com/MySinkhub/ccf-2027-deadlines" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
-          GitHub ↗
+  <!-- Sticky Top Navigation Bar -->
+  <nav class="sticky top-0 z-40 border-b border-[var(--border)]" style="background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(10px);" aria-label="主导航">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+      <!-- Row 1 Left: Brand + Mobile Quick Actions -->
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <a href="#overview" data-view="overview" class="flex items-center gap-2 min-w-0 group">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold shrink-0" style="background:var(--primary); color:var(--primary-foreground);">CCF</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm sm:text-base font-bold tracking-tight text-[var(--foreground)] truncate">2027 1–5 月 CCF A/B 截稿</span>
+              <span class="hidden sm:inline-block text-xs px-1.5 py-0.5 rounded-md font-medium badge-confirmed shrink-0">第七版</span>
+            </div>
+          </div>
         </a>
-      </div>
-    </header>
 
-    <!-- KPI Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="统计概览">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
-        <div class="text-xs text-[var(--muted-foreground)]">当前匹配会议（去重）</div>
-        <div class="mt-1.5 flex items-baseline gap-2">
-          <span id="kpiConfs" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">--</span>
-          <span id="kpiRounds" class="text-xs text-[var(--muted-foreground)] tabular-nums">共 -- 个截稿轮次</span>
+        <!-- Mobile-only Theme & GitHub -->
+        <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+          <button type="button" class="theme-toggle-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" title="切换浅色/深色主题">🌙</button>
+          <a href="https://github.com/MySinkhub/ccf-2027-deadlines" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">GitHub ↗</a>
         </div>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
-        <div class="text-xs text-[var(--muted-foreground)]">CCF 等级构成（去重会议）</div>
-        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
-          <span id="kpiA" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-a tabular-nums">A 类 --</span>
-          <span id="kpiB" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-b tabular-nums">B 类 --</span>
-        </div>
-        <div class="mt-2 h-1.5 w-full rounded-full overflow-hidden bg-[var(--secondary)] flex">
-          <div id="kpiBarA" class="h-full transition-all" style="background: var(--chart-1); width: 30%;"></div>
-          <div id="kpiBarB" class="h-full transition-all" style="background: var(--chart-2); width: 70%;"></div>
-        </div>
+      <!-- Center: Primary 4-Page Navigation Tabs -->
+      <div class="inline-flex items-center rounded-xl border border-[var(--border)] p-1 bg-[var(--background)] text-xs sm:text-sm overflow-x-auto no-scrollbar whitespace-nowrap self-start lg:self-auto max-w-full" role="tablist" aria-label="视图切换">
+        <button data-view="overview" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">📊 数据概览</button>
+        <button data-view="timeline" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">📅 时间轴视图</button>
+        <button data-view="calendar" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">🗓️ 1–5 月历视图</button>
+        <button data-view="table" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">📋 完整表格</button>
       </div>
 
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
-        <div class="text-xs text-[var(--muted-foreground)]">截稿日期确认度（按轮次）</div>
-        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
-          <span id="kpiConfStatus" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-confirmed tabular-nums">已确认 --</span>
-          <span id="kpiEstStatus" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-estimated tabular-nums">往年参考 --</span>
-        </div>
-        <div class="mt-1 text-xs text-[var(--muted-foreground)] truncate" id="kpiConfirmHint">5 月会议 CFP 多在 1–3 月发布</div>
+      <!-- Desktop Right: Quick Actions -->
+      <div class="hidden lg:flex items-center gap-1.5 shrink-0">
+        <button type="button" class="export-csv-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">导出 CSV</button>
+        <button type="button" class="export-ics-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">导出 .ics</button>
+        <button type="button" class="theme-toggle-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer" title="切换浅色/深色主题">🌙 深色</button>
+        <a href="https://github.com/MySinkhub/ccf-2027-deadlines" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition">GitHub ↗</a>
       </div>
+    </div>
+  </nav>
 
-      <button id="kpiNextCard" type="button" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-3.5 flex flex-col justify-between transition cursor-pointer">
-        <div class="flex items-center justify-between gap-2 w-full">
-          <span class="text-xs text-[var(--muted-foreground)]">最近已确认截稿</span>
-          <span id="kpiNextCountdown" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-urgent tabular-nums">--</span>
-        </div>
-        <div class="mt-1.5 flex items-baseline justify-between gap-2 w-full min-w-0">
-          <span id="kpiNextTitle" class="text-base font-bold text-[var(--foreground)] truncate">--</span>
-          <span id="kpiNextDate" class="text-xs font-mono text-[var(--muted-foreground)] shrink-0 tabular-nums">--</span>
-        </div>
-      </button>
-    </section>
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
-    <!-- Visual Charts Panel -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-      <!-- Monthly Stacked Bar Chart (SVG) -->
-      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between min-w-0">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div>
-            <h2 class="text-sm font-semibold text-[var(--foreground)]">1–5 月截稿轮次分布</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">点击月份柱条可快速联动筛选</p>
+    <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+    <div id="pageOverview" class="space-y-4">
+      <!-- Overview Banner & Quick Slice Controls -->
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">2027 年 1–5 月 CCF A/B 类会议截稿概览</h1>
+            <a href="https://github.com/MySinkhub/ccf-2027-deadlines/actions" target="_blank" rel="noopener noreferrer" class="text-xs px-2 py-0.5 rounded-full font-medium badge-neutral hover:border-[var(--primary)] transition">每日自动同步 ccfddl</a>
           </div>
-          <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
-            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>A 类</span>
-            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-2)"></span>B 类</span>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            基准日期 <span id="baseDateText" class="font-mono text-[var(--foreground)]">2026-12-24</span> · 自动同步 <span id="syncMetaText" class="font-mono text-[var(--foreground)]">--</span> · 明确区分「2027 已确认」与「往年规律预计」
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)] text-xs" role="group" aria-label="概览 CCF 等级">
+            <button data-rank="ALL" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部 A/B</button>
+            <button data-rank="A" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-A</button>
+            <button data-rank="B" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-B</button>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)] text-xs" role="group" aria-label="概览确认状态">
+            <button data-status="ALL" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部</button>
+            <button data-status="confirmed" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">2027 已确认</button>
+            <button data-status="estimated" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">往年参考</button>
           </div>
         </div>
-        <div id="monthChartWrap" class="w-full overflow-x-auto"></div>
-      </div>
+      </header>
 
-      <!-- Domain Breakdown -->
-      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 min-w-0">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div>
-            <h2 class="text-sm font-semibold text-[var(--foreground)]">10 大专业领域分布（去重会议数）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">点击任意领域切换筛选 · 已按当前等级与状态条件实时统计</p>
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="统计概览">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="text-xs text-[var(--muted-foreground)]">当前匹配会议（去重）</div>
+          <div class="mt-1.5 flex items-baseline gap-2">
+            <span id="kpiConfs" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">--</span>
+            <span id="kpiRounds" class="text-xs text-[var(--muted-foreground)] tabular-nums">共 -- 个截稿轮次</span>
           </div>
-          <button id="btnClearDomain" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer shrink-0">清除领域</button>
-        </div>
-        <div id="domainChartWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2"></div>
-      </div>
-    </section>
-
-    <!-- Filter Controls -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
-      <!-- Primary row -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 min-w-[200px]">
-          <input id="searchInput" type="search" placeholder="搜索会议简称、全称、地点或备注（如 ICML / SIGMOD / Hong Kong）..."
-            class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
 
-        <!-- Rank selector -->
-        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="CCF 等级">
-          <button data-rank="ALL" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部 A/B</button>
-          <button data-rank="A" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-A</button>
-          <button data-rank="B" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-B</button>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="text-xs text-[var(--muted-foreground)]">CCF 等级构成（去重会议）</div>
+          <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+            <span id="kpiA" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-a tabular-nums">A 类 --</span>
+            <span id="kpiB" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-b tabular-nums">B 类 --</span>
+          </div>
+          <div class="mt-2 h-1.5 w-full rounded-full overflow-hidden bg-[var(--secondary)] flex">
+            <div id="kpiBarA" class="h-full transition-all" style="background: var(--chart-1); width: 30%;"></div>
+            <div id="kpiBarB" class="h-full transition-all" style="background: var(--chart-2); width: 70%;"></div>
+          </div>
         </div>
 
-        <!-- Status selector -->
-        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="确认状态">
-          <button data-status="ALL" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部</button>
-          <button data-status="confirmed" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">2027 已确认</button>
-          <button data-status="estimated" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">往年参考</button>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
+          <div class="text-xs text-[var(--muted-foreground)]">截稿日期确认度（按轮次）</div>
+          <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+            <span id="kpiConfStatus" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-confirmed tabular-nums">已确认 --</span>
+            <span id="kpiEstStatus" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-estimated tabular-nums">往年参考 --</span>
+          </div>
+          <div class="mt-1 text-xs text-[var(--muted-foreground)] truncate" id="kpiConfirmHint">5 月会议 CFP 多在 1–3 月发布</div>
         </div>
 
-        <!-- Favorites toggle -->
-        <button id="btnFavOnly" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border pill-idle transition cursor-pointer whitespace-nowrap">
-          ★ 收藏 (<span id="favCount">0</span>)
+        <button id="kpiNextCard" type="button" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-3.5 flex flex-col justify-between transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="text-xs text-[var(--muted-foreground)]">最近已确认截稿</span>
+            <span id="kpiNextCountdown" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-urgent tabular-nums">--</span>
+          </div>
+          <div class="mt-1.5 flex items-baseline justify-between gap-2 w-full min-w-0">
+            <span id="kpiNextTitle" class="text-base font-bold text-[var(--foreground)] truncate">--</span>
+            <span id="kpiNextDate" class="text-xs font-mono text-[var(--muted-foreground)] shrink-0 tabular-nums">--</span>
+          </div>
         </button>
+      </section>
 
-        <!-- Mobile secondary filter toggle -->
-        <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">
-          月份/领域筛选 ▾
-        </button>
-      </div>
-
-      <!-- Secondary row: Months & Domains -->
-      <div id="secondaryFilters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">月份:</span>
-          <div id="monthChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+      <!-- Visual Charts Panel -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Monthly Stacked Bar Chart (SVG) -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between min-w-0">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">1–5 月截稿轮次分布</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">点击月份柱条直达该月会议列表</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
+              <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>A 类</span>
+              <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-2)"></span>B 类</span>
+            </div>
+          </div>
+          <div id="monthChartWrap" class="w-full overflow-x-auto"></div>
         </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">领域:</span>
-          <div id="domainChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+
+        <!-- Domain Breakdown -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 min-w-0">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">10 大专业领域分布（去重会议数）</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">点击任意领域直达对应会议列表</p>
+            </div>
+            <button id="btnClearDomain" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer shrink-0">清除领域</button>
+          </div>
+          <div id="domainChartWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- View Tabs & Result Meta -->
-    <section class="flex flex-wrap items-center justify-between gap-2">
-      <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)] text-xs overflow-x-auto whitespace-nowrap" role="tablist">
-        <button data-view="timeline" class="view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer">📅 时间轴视图</button>
-        <button data-view="calendar" class="view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer">🗓️ 1–5 月历视图</button>
-        <button data-view="table" class="view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer">📋 完整表格</button>
-      </div>
+      <!-- Upcoming Highlight Strip on Overview Page -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">近期即将截稿速览（最近 6 场）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击任意卡片查看详情，或切换上方导航栏浏览全部会议</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" data-jump-view="timeline" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer transition">查看时间轴 →</button>
+            <button type="button" data-jump-view="calendar" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer transition">查看月历 →</button>
+          </div>
+        </div>
+        <div id="upcomingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
 
-      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-        <span id="resultMeta" class="tabular-nums">显示 -- 条截稿记录</span>
+      <!-- Methodology & Exclusion Notes -->
+      <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-2">
+        <details open>
+          <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">
+            数据口径、核验说明与已排除会议清单
+          </summary>
+          <div class="mt-3 space-y-2 leading-relaxed">
+            <p><strong class="text-[var(--foreground)]">1. 等级标准：</strong>严格依据中国计算机学会官网发布的 <strong>第七版《中国计算机学会推荐国际学术会议和期刊目录》（2026 年 3 月 31 日正式版，4 月 9 日勘误更新）</strong>。第七版中 ICLR 为 AI A 类、IJCAI 调整为 AI B 类、USENIX ATC 更名为 ACM SIGOPS ATC。</p>
+            <p><strong class="text-[var(--foreground)]">2. 截稿日期与自动同步：</strong>每日北京时间 08:15 由 GitHub Actions 自动同步 <code>ccfddl/ccf-deadlines</code>，并结合 2027 官网 CFP 核验结果生成。一旦上游新增 2027 正式截稿日，将自动替换往年参考记录并切换为「2027 已确认」。</p>
+            <p><strong class="text-[var(--foreground)]">3. 「往年参考」说明：</strong>对于尚未发布 2027 正式 CFP 的会议（主要集中在 4–5 月），看板按 2025/2026 同一轮次日期映射为参考位置并标注虚线徽章，投稿前请务必以会议官网为准。</p>
+            <p><strong class="text-[var(--foreground)]">4. 已核实并排除的 CCF A/B 会议（不在 2027 年 1–5 月截稿）：</strong>
+              <strong>ECCV</strong>、<strong>PPSN</strong>（偶数双年会，下届为 2028）；
+              <strong>GROUP</strong>（下届 2029，截稿在 2027 下半年）；
+              <strong>ICSE</strong>（2027/2028 起改回夏季 6 月单轮）；
+              <strong>PODS</strong>（6 月/12 月）；
+              <strong>Middleware</strong>（12 月/6 月）；
+              <strong>CGO</strong>（6 月/9 月）；
+              <strong>ICCD</strong>（6 月）；
+              <strong>AAMAS</strong>、<strong>NAACL</strong>、<strong>ICS</strong>（2027 届截稿已于 2026 年底结束）；
+              <strong>CSCW</strong>（已切换为 PACM HCI 持续滚动审稿制，无固定单一截稿日）。
+            </p>
+          </div>
+        </details>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGES 2–4: TIMELINE / CALENDAR / TABLE ==================== -->
+    <div id="pageBrowse" class="hidden space-y-4">
+      <!-- Filter Controls -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Primary row -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[200px]">
+            <input id="searchInput" type="search" placeholder="搜索会议简称、全称、地点或备注（如 ICML / SIGMOD / Hong Kong）..."
+              class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <!-- Rank selector -->
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="CCF 等级">
+            <button data-rank="ALL" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部 A/B</button>
+            <button data-rank="A" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-A</button>
+            <button data-rank="B" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-B</button>
+          </div>
+
+          <!-- Status selector -->
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="确认状态">
+            <button data-status="ALL" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部</button>
+            <button data-status="confirmed" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">2027 已确认</button>
+            <button data-status="estimated" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">往年参考</button>
+          </div>
+
+          <!-- Favorites toggle -->
+          <button id="btnFavOnly" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border pill-idle transition cursor-pointer whitespace-nowrap">
+            ★ 收藏 (<span id="favCount">0</span>)
+          </button>
+
+          <!-- Reset filters -->
+          <button id="btnReset" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer whitespace-nowrap">
+            重置筛选
+          </button>
+
+          <!-- Mobile secondary filter toggle -->
+          <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">
+            月份/领域筛选 ▾
+          </button>
+        </div>
+
+        <!-- Secondary row: Months & Domains -->
+        <div id="secondaryFilters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">月份:</span>
+            <div id="monthChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">领域:</span>
+            <div id="domainChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Meta & Sort Bar -->
+      <section class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="resultMeta" class="font-medium text-[var(--foreground)] tabular-nums">显示 -- 条截稿记录</span>
+          <span class="hidden sm:inline">·</span>
+          <div class="flex lg:hidden items-center gap-2">
+            <button type="button" class="export-csv-btn text-[var(--link)] hover:underline cursor-pointer">导出 CSV</button>
+            <button type="button" class="export-ics-btn text-[var(--link)] hover:underline cursor-pointer">导出 .ics</button>
+          </div>
+        </div>
         <label id="sortWrap" class="inline-flex items-center gap-1.5">
           <span>排序:</span>
           <select id="sortSelect" class="text-xs px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
@@ -305,40 +389,15 @@
             <option value="abbr_asc">会议简称 A–Z</option>
           </select>
         </label>
-      </div>
-    </section>
+      </section>
 
-    <!-- Main Content Views -->
-    <main id="mainStage" class="min-w-0">
-      <div id="viewTimeline" class="space-y-5"></div>
-      <div id="viewCalendar" class="hidden space-y-3"></div>
-      <div id="viewTable" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden"></div>
-    </main>
-
-    <!-- Methodology & Exclusion Notes -->
-    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-2">
-      <details>
-        <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">
-          数据口径、核验说明与已排除会议清单（点击展开）
-        </summary>
-        <div class="mt-3 space-y-2 leading-relaxed">
-          <p><strong class="text-[var(--foreground)]">1. 等级标准：</strong>严格依据中国计算机学会官网发布的 <strong>第七版《中国计算机学会推荐国际学术会议和期刊目录》（2026 年 3 月 31 日正式版，4 月 9 日勘误更新）</strong>。第七版中 ICLR 为 AI A 类、IJCAI 调整为 AI B 类、USENIX ATC 更名为 ACM SIGOPS ATC。</p>
-          <p><strong class="text-[var(--foreground)]">2. 截稿日期来源：</strong>综合 <code>ccfddl/ccf-deadlines</code>（同步至 2026-12-23）与 2027 官网 CFP 补充核验（已补全 KDD 2027 第 2 轮、CRYPTO 2027、FM 2027、CogSci 2027、I3D 2027、SGP 2027 双轮、PODC 2027、ICALP 2027 Track A、ICWS 2027、EMSOFT 2027、CODES+ISSS 2027）。</p>
-          <p><strong class="text-[var(--foreground)]">3. 「往年参考」说明：</strong>由于截至 2026 年 12 月底，4–5 月（尤其是 5 月）的多数会议尚未发布 2027 正式 CFP，看板根据 2025/2026 年同一轮次日期映射为参考位置并标注虚线标签，投稿前请务必以会议官网为准。对于多轮投稿会议（如 VLDB、SIGMOD、CCS、ESORICS、CHES、SGP、UbiComp/IMWUT），1–5 月内的各轮次均独立呈现。</p>
-          <p><strong class="text-[var(--foreground)]">4. 已核实并排除的 CCF A/B 会议（不在 2027 年 1–5 月截稿）：</strong>
-            <strong>ECCV</strong>、<strong>PPSN</strong>（偶数双年会，下届为 2028）；
-            <strong>GROUP</strong>（下届 2029，截稿在 2027 下半年）；
-            <strong>ICSE</strong>（2027/2028 起改回夏季 6 月单轮）；
-            <strong>PODS</strong>（6 月/12 月）；
-            <strong>Middleware</strong>（12 月/6 月）；
-            <strong>CGO</strong>（6 月/9 月）；
-            <strong>ICCD</strong>（6 月）；
-            <strong>AAMAS</strong>、<strong>NAACL</strong>、<strong>ICS</strong>（2027 届截稿已于 2026 年底结束）；
-            <strong>CSCW</strong>（已切换为 PACM HCI 持续滚动审稿制，无固定单一截稿日）。
-          </p>
-        </div>
-      </details>
-    </footer>
+      <!-- Dedicated Main Content Views -->
+      <main id="mainStage" class="min-w-0">
+        <div id="viewTimeline" class="space-y-5"></div>
+        <div id="viewCalendar" class="hidden space-y-3"></div>
+        <div id="viewTable" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden"></div>
+      </main>
+    </div>
   </div>
 
   <!-- Detail Modal -->
@@ -481,6 +540,12 @@
       try { localStorage.setItem(FAV_KEY, JSON.stringify([...favSet])); } catch (_) {}
     }
 
+    const VALID_VIEWS = ["overview", "timeline", "calendar", "table"];
+    function getInitialView() {
+      const h = (window.location.hash || "").replace(/^#/, "").trim();
+      return VALID_VIEWS.includes(h) ? h : "overview";
+    }
+
     // State
     const state = {
       search: "",
@@ -489,12 +554,22 @@
       month: 0,          // 0 = all, 1..5
       domain: "ALL",     // ALL | DS | ...
       favOnly: false,
-      view: "timeline",  // timeline | calendar | table
+      view: getInitialView(),  // overview | timeline | calendar | table
       calMonth: 1,       // 1..5
       sort: "date_asc",  // date_asc | rank_date | confirmed_first | abbr_asc
       tableSort: { key: "deadline", dir: 1 },
       modalId: null
     };
+
+    function navigateView(nextView, { scrollTop = true } = {}) {
+      if (!VALID_VIEWS.includes(nextView)) return;
+      state.view = nextView;
+      if (window.location.hash !== `#${nextView}`) {
+        try { history.pushState(null, "", `#${nextView}`); } catch (_) { window.location.hash = nextView; }
+      }
+      renderAll();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
     function matchesFilters(item, opts = {}) {
       const ignoreMonth = opts.ignoreMonth || false;
@@ -584,8 +659,7 @@
       }
     }
 
-    function renderMonthChart() {
-      const base = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
+    function renderMonthChart(base) {
       const stats = MONTHS.map(m => {
         const rows = base.filter(x => x.month === m);
         const a = rows.filter(x => x.rank === "A").length;
@@ -607,19 +681,14 @@
         const hB = totalH - hA;
         const yTop = padT + chartH - totalH;
         const yA = padT + chartH - hA;
-        const isActive = state.month === s.m;
-        const isDim = state.month !== 0 && !isActive;
-        const opacity = isDim ? 0.35 : 1;
 
         return `
-          <g class="bar-hover cursor-pointer" data-month="${s.m}" style="opacity:${opacity}">
-            <rect x="${cx - colW*0.44}" y="${padT - 18}" width="${colW*0.88}" height="${chartH + 54}" rx="8"
-              fill="${isActive ? 'color-mix(in srgb, var(--primary) 10%, transparent)' : 'transparent'}"
-              stroke="${isActive ? 'var(--primary)' : 'transparent'}" stroke-width="1.5" />
+          <g class="bar-hover cursor-pointer" data-month="${s.m}">
+            <rect x="${cx - colW*0.44}" y="${padT - 18}" width="${colW*0.88}" height="${chartH + 54}" rx="8" fill="transparent" />
             <text x="${cx}" y="${Math.max(14, yTop - 6)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${s.total}</text>
             ${hB > 0 ? `<rect x="${x}" y="${yTop}" width="${barW}" height="${hB}" rx="3" fill="var(--chart-2)" />` : ""}
             ${hA > 0 ? `<rect x="${x}" y="${yA}" width="${barW}" height="${hA}" rx="3" fill="var(--chart-1)" />` : ""}
-            <text x="${cx}" y="${padT + chartH + 17}" text-anchor="middle" font-size="12" font-weight="${isActive ? '700' : '500'}" fill="${isActive ? 'var(--primary)' : 'var(--foreground)'}">${s.m} 月</text>
+            <text x="${cx}" y="${padT + chartH + 17}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${s.m} 月</text>
             <text x="${cx}" y="${padT + chartH + 33}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">A${s.a}/B${s.b}</text>
           </g>
         `;
@@ -635,15 +704,15 @@
       document.querySelectorAll("#monthChartWrap [data-month]").forEach(el => {
         el.addEventListener("click", () => {
           const m = Number(el.dataset.month);
-          state.month = state.month === m ? 0 : m;
-          if (state.month !== 0) state.calMonth = state.month;
-          renderAll();
+          state.month = m;
+          state.domain = "ALL";
+          state.calMonth = m;
+          navigateView("timeline");
         });
       });
     }
 
-    function renderDomainChart() {
-      const base = DATA.filter(x => matchesFilters(x, { ignoreDomain: true }));
+    function renderDomainChart(base) {
       const stats = DOMAIN_ORDER.map(code => {
         const rows = base.filter(x => x.cat === code);
         const u = uniqueConfStats(rows);
@@ -651,17 +720,13 @@
       }).sort((a, b) => b.total - a.total);
       const maxVal = Math.max(1, ...stats.map(s => s.total));
 
-      document.getElementById("btnClearDomain").classList.toggle("hidden", state.domain === "ALL");
-
       document.getElementById("domainChartWrap").innerHTML = stats.map(s => {
-        const isActive = state.domain === s.code;
-        const isDim = state.domain !== "ALL" && !isActive;
         const wA = (s.a / maxVal) * 100;
         const wB = (s.b / maxVal) * 100;
         return `
-          <button type="button" data-domain="${s.code}" class="text-left p-1.5 rounded-lg border transition cursor-pointer ${isActive ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-transparent hover:bg-[var(--content)]'}" style="opacity:${isDim ? 0.45 : 1}">
+          <button type="button" data-domain="${s.code}" class="text-left p-1.5 rounded-lg border border-transparent hover:border-[var(--primary)] hover:bg-[var(--content)] transition cursor-pointer">
             <div class="flex items-center justify-between gap-2 text-xs mb-1">
-              <span class="truncate font-medium ${isActive ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'}">${esc(s.short)}</span>
+              <span class="truncate font-medium text-[var(--foreground)]">${esc(s.short)}</span>
               <span class="tabular-nums text-[var(--muted-foreground)] shrink-0"><strong class="text-[var(--foreground)]">${s.total}</strong> (A${s.a}/B${s.b})</span>
             </div>
             <div class="h-2 w-full rounded-full bg-[var(--secondary)] overflow-hidden flex">
@@ -675,8 +740,9 @@
       document.querySelectorAll("#domainChartWrap [data-domain]").forEach(el => {
         el.addEventListener("click", () => {
           const code = el.dataset.domain;
-          state.domain = state.domain === code ? "ALL" : code;
-          renderAll();
+          state.domain = code;
+          state.month = 0;
+          navigateView("timeline");
         });
       });
     }
@@ -725,12 +791,42 @@
         });
       });
 
-      // View tabs
+      // View tabs (Top sticky navbar)
       document.querySelectorAll(".view-btn").forEach(btn => {
         const active = btn.dataset.view === state.view;
-        btn.className = `view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = `view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
       });
-      document.getElementById("sortWrap").classList.toggle("hidden", state.view === "calendar" || state.view === "table");
+      document.getElementById("sortWrap").classList.toggle("hidden", state.view !== "timeline");
+    }
+
+    function renderUpcomingPreview(list) {
+      const container = document.getElementById("upcomingGrid");
+      if (!container) return;
+      const upcoming = list.filter(x => daysUntil(x.deadline) >= 0)
+        .sort((a, b) => a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? 0 : (a.rank === "A" ? -1 : 1)))
+        .slice(0, 6);
+      if (!upcoming.length) {
+        container.innerHTML = `<div class="col-span-full text-xs text-[var(--muted-foreground)] py-4 text-center">当前筛选条件下暂无即将截稿会议。</div>`;
+        return;
+      }
+      container.innerHTML = upcoming.map(item => `
+        <button type="button" data-open-id="${item.id}" class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-bold text-sm text-[var(--foreground)] truncate">${esc(item.abbrShort)}</span>
+              <span class="text-xs px-1.5 py-0.5 rounded font-semibold shrink-0 ${item.rank === 'A' ? 'badge-a' : 'badge-b'}">CCF-${item.rank}</span>
+            </div>
+            ${countdownBadgeHTML(item)}
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(item.catShort)}${item.round !== '主会常规轮' ? ` · ${esc(item.round)}` : ''}</div>
+          <div class="flex items-center justify-between text-xs pt-0.5">
+            <span class="font-mono font-semibold text-[var(--foreground)]">${item.deadline} <span class="font-normal text-[var(--muted-foreground)]">(${esc(item.tz)})</span></span>
+            <span class="px-1.5 py-0.5 rounded ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '已确认' : '往年参考'}</span>
+          </div>
+        </button>
+      `).join("");
+      bindItemInteractions(container);
     }
 
     function countdownBadgeHTML(item) {
@@ -1147,12 +1243,29 @@
     }
 
     function renderAll() {
-      const list = getFilteredSorted();
-      renderKPIs(list);
-      renderMonthChart();
-      renderDomainChart();
+      const isOverview = state.view === "overview";
+      document.getElementById("pageOverview").classList.toggle("hidden", !isOverview);
+      document.getElementById("pageBrowse").classList.toggle("hidden", isOverview);
+
       renderFilterChips();
 
+      if (isOverview) {
+        // Overview reflects rank & status slices cleanly across all 1-5 months
+        const ovList = DATA.filter(x => {
+          if (state.rank !== "ALL" && x.rank !== state.rank) return false;
+          if (state.status === "confirmed" && !x.confirmed) return false;
+          if (state.status === "estimated" && x.confirmed) return false;
+          return true;
+        });
+        renderKPIs(ovList);
+        renderMonthChart(ovList);
+        renderDomainChart(ovList);
+        renderUpcomingPreview(ovList);
+        return;
+      }
+
+      const list = getFilteredSorted();
+      document.getElementById("favCount").textContent = favSet.size;
       document.getElementById("resultMeta").textContent = `显示 ${list.length} 条截稿轮次（${uniqueConfStats(list).total} 个会议）`;
 
       document.getElementById("viewTimeline").classList.toggle("hidden", state.view !== "timeline");
@@ -1179,8 +1292,21 @@
       state.favOnly = !state.favOnly;
       renderAll();
     });
-    document.querySelectorAll(".view-btn").forEach(btn => {
-      btn.addEventListener("click", () => { state.view = btn.dataset.view; renderAll(); });
+    document.querySelectorAll("[data-view]").forEach(el => {
+      el.addEventListener("click", e => {
+        e.preventDefault();
+        navigateView(el.dataset.view);
+      });
+    });
+    document.querySelectorAll("[data-jump-view]").forEach(btn => {
+      btn.addEventListener("click", () => navigateView(btn.dataset.jumpView));
+    });
+    window.addEventListener("hashchange", () => {
+      const next = getInitialView();
+      if (next !== state.view) {
+        state.view = next;
+        renderAll();
+      }
     });
     document.getElementById("sortSelect").addEventListener("change", e => {
       state.sort = e.target.value;
@@ -1202,8 +1328,12 @@
       document.getElementById("sortSelect").value = "date_asc";
       renderAll();
     });
-    document.getElementById("btnExportCsv").addEventListener("click", () => exportCSV(getFilteredSorted()));
-    document.getElementById("btnExportIcs").addEventListener("click", () => downloadICS(getFilteredSorted(), "ccf_ab_jan_may_2027.ics"));
+    document.querySelectorAll(".export-csv-btn").forEach(btn => {
+      btn.addEventListener("click", () => exportCSV(getFilteredSorted()));
+    });
+    document.querySelectorAll(".export-ics-btn").forEach(btn => {
+      btn.addEventListener("click", () => downloadICS(getFilteredSorted(), "ccf_ab_jan_may_2027.ics"));
+    });
     document.getElementById("kpiNextCard").addEventListener("click", e => {
       const id = Number(e.currentTarget.dataset.id);
       if (id) openModal(id);
@@ -1219,13 +1349,15 @@
       if (e.key === "Escape" && state.modalId !== null) closeModal();
     });
 
-    
     // Standalone Light/Dark Theme toggle
     const THEME_KEY = "ccf_ab_2027_theme_v1";
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
-      const btn = document.getElementById("btnTheme");
-      if (btn) btn.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+      document.querySelectorAll(".theme-toggle-btn").forEach((btn, idx) => {
+        btn.textContent = idx === 0
+          ? (theme === "dark" ? "☀️" : "🌙")
+          : (theme === "dark" ? "☀️ 浅色" : "🌙 深色");
+      });
     }
     let initTheme = "light";
     try {
@@ -1234,10 +1366,12 @@
       else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initTheme = "dark";
     } catch (_) {}
     applyTheme(initTheme);
-    document.getElementById("btnTheme").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+      });
     });
 
     // Initial render
