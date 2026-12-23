@@ -484,11 +484,15 @@
       const [y, m, d] = deadline.split("-").map(Number);
       const abbrShort = abbr.replace(/（.*?）|\(.*?\)/g, "").trim();
       const policy = POLICIES[abbrShort] || null;
+      const hasEarlierAbs = Boolean(abs && abs < deadline);
       return {
         id, abbr, abbrShort, full, rank, cat,
         catShort: DOMAINS[cat].short,
         catFull: DOMAINS[cat].full,
-        deadline, abs, month: m, day: d,
+        deadline, abs,
+        earliest: hasEarlierAbs ? abs : deadline,
+        earliestKind: hasEarlierAbs ? "摘要" : "全文",
+        month: m, day: d,
         confirmed: confirmed === 1,
         tz: tz || "AoE",
         confYear,
@@ -589,7 +593,7 @@
       view: getInitialView(),  // overview | timeline | calendar | table
       calMonth: 1,       // 1..5
       sort: "date_asc",  // date_asc | rank_date | confirmed_first | abbr_asc
-      tableSort: { key: "deadline", dir: 1 },
+      tableSort: { key: "earliest", dir: 1 },
       modalId: null
     };
 
@@ -672,7 +676,7 @@
           if (key === "confirmed") { va = a.confirmed ? 1 : 0; vb = b.confirmed ? 1 : 0; }
           if (va < vb) return -1 * dir;
           if (va > vb) return 1 * dir;
-          return a.deadline.localeCompare(b.deadline);
+          return a.earliest.localeCompare(b.earliest) || a.deadline.localeCompare(b.deadline);
         });
       } else if (mode === "rank_date") {
         list.sort((a, b) => (a.rank !== b.rank ? (a.rank === "A" ? -1 : 1) : a.deadline.localeCompare(b.deadline)));
@@ -1348,11 +1352,10 @@
 
       const sortArrow = key => state.tableSort.key === key ? (state.tableSort.dir === 1 ? " ↑" : " ↓") : "";
       const cols = [
-        { key: "deadline", label: "论文截稿" },
+        { key: "earliest", label: "截稿时间" },
         { key: "abbrShort", label: "会议" },
         { key: "rank", label: "等级" },
-        { key: "catShort", label: "领域" },
-        { key: "abs", label: "摘要截稿" }
+        { key: "catShort", label: "领域" }
       ];
 
       container.innerHTML = `
@@ -1376,8 +1379,8 @@
                       <button type="button" data-fav="${esc(item.abbrShort)}" class="text-sm cursor-pointer ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${isFav ? '★' : '☆'}</button>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap font-mono font-semibold text-[var(--foreground)]">
-                      <span>${item.deadline}</span>${item.confirmed ? '' : '<span class="ml-1.5 px-1 py-0.5 rounded font-sans font-medium badge-estimated">预计</span>'}
-                      <div class="text-xs font-normal text-[var(--muted-foreground)]">${esc(item.tz)}</div>
+                      <span>${item.earliest}</span>${item.confirmed ? '' : '<span class="ml-1.5 px-1 py-0.5 rounded font-sans font-medium badge-estimated">预计</span>'}
+                      <div class="text-xs font-sans font-normal text-[var(--muted-foreground)]">${item.earliestKind === '摘要' ? `摘要 · 全文 ${item.deadline.slice(5)} · ${esc(item.tz)}` : `全文 · ${esc(item.tz)}`}</div>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap cursor-pointer" data-open-id="${item.id}">
                       <span class="abbr-hover font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition" style="border-bottom: 1px dotted var(--muted-foreground);" data-full="${esc(item.abbr !== item.abbrShort ? `${item.full} (${item.abbr})` : item.full)}" aria-label="${esc(item.full)}">${esc(item.abbrShort)}</span>
@@ -1386,7 +1389,6 @@
                       <span class="px-1.5 py-0.5 rounded font-semibold ${item.rank === 'A' ? 'badge-a' : 'badge-b'}">CCF-${item.rank}</span>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${esc(item.catShort)}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${item.abs || "—"}</td>
                     <td class="py-2.5 px-3 min-w-[200px] cursor-pointer" data-open-id="${item.id}">
                       <div class="flex flex-wrap gap-1">${badges || '<span class="text-[var(--muted-foreground)]">无硬性限投/审稿</span>'}</div>
                     </td>
