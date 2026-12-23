@@ -1363,7 +1363,6 @@
                 <th class="py-2.5 px-3 w-8">★</th>
                 ${cols.map(c => `<th data-tsort="${c.key}" class="py-2.5 px-3 font-semibold whitespace-nowrap cursor-pointer hover:text-[var(--primary)] select-none">${c.label}${sortArrow(c.key)}</th>`).join("")}
                 <th class="py-2.5 px-3 font-semibold whitespace-nowrap">关键投稿限制</th>
-                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">轮次 / 会议时间地点</th>
                 <th class="py-2.5 px-3 font-semibold whitespace-nowrap text-right">操作</th>
               </tr>
             </thead>
@@ -1388,12 +1387,8 @@
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${esc(item.catShort)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${item.abs || "—"}</td>
-                    <td class="py-2.5 px-3 min-w-[160px] max-w-[240px] cursor-pointer" data-open-id="${item.id}">
+                    <td class="py-2.5 px-3 min-w-[200px] cursor-pointer" data-open-id="${item.id}">
                       <div class="flex flex-wrap gap-1">${badges || '<span class="text-[var(--muted-foreground)]">无硬性限投/审稿</span>'}</div>
-                    </td>
-                    <td class="py-2.5 px-3 min-w-[150px] max-w-[210px] text-[var(--muted-foreground)]">
-                      <div class="truncate">${esc(item.round)}${item.place !== 'TBD' ? ` · ${esc(item.place)}` : ''}</div>
-                      ${item.confDate !== 'TBD' ? `<div class="truncate">${esc(item.confDate)}</div>` : ''}
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-right space-x-2">
                       <button type="button" data-open-id="${item.id}" class="text-[var(--link)] hover:underline cursor-pointer font-medium">投稿要求</button>
