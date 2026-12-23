@@ -378,9 +378,9 @@
             <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">领域:</span>
             <div id="domainChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
           </div>
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">限制:</span>
-            <div id="policyChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+          <div class="flex items-start gap-1.5 pb-0.5">
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1 pt-1">限制:</span>
+            <div id="policyChips" class="flex flex-wrap items-center gap-2"></div>
           </div>
         </div>
       </section>
@@ -389,7 +389,7 @@
       <section class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
         <div class="flex flex-wrap items-center gap-2">
           <span id="resultMeta" class="font-medium text-[var(--foreground)] tabular-nums">显示 -- 条截稿记录</span>
-          <span class="hidden sm:inline">·</span>
+          <span class="hidden sm:inline lg:hidden">·</span>
           <div class="flex lg:hidden items-center gap-2">
             <button type="button" class="export-csv-btn text-[var(--link)] hover:underline cursor-pointer">导出 CSV</button>
             <button type="button" class="export-ics-btn text-[var(--link)] hover:underline cursor-pointer">导出 .ics</button>
@@ -414,6 +414,9 @@
       </main>
     </div>
   </div>
+
+  <!-- Floating Full-Name Hover Tooltip for Compact Table Abbreviations -->
+  <div id="abbrTooltip" role="tooltip" class="hidden fixed z-50 pointer-events-none max-w-sm px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-lg text-xs leading-snug"></div>
 
   <!-- Conference Submission Policy Popup Card -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5" style="background: rgba(0,0,0,0.58);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -575,7 +578,12 @@
       status: "ALL",     // ALL | confirmed | estimated
       month: 0,          // 0 = all, 1..5
       domain: "ALL",     // ALL | DS | ...
-      policyFilter: "ALL", // ALL | has_limit | mandatory_reviewer | needs_sponsor | non_double_blind
+      policy: {
+        cap: "ALL",      // ALL | yes | no
+        reviewer: "ALL", // ALL | yes | no
+        sponsor: "ALL",  // ALL | yes | no
+        blind: "ALL"     // ALL | double | non_double
+      },
       favOnly: false,
       view: getInitialView(),  // overview | timeline | calendar | table
       calMonth: 1,       // 1..5
@@ -594,16 +602,35 @@
       if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function matchesPolicyFilter(item, pf) {
-      if (pf === "ALL") return true;
+    function isNonDoubleBlind(p) {
+      const bl = p?.review_preprint?.blind || "";
+      return bl.includes("单盲") || bl.includes("非匿名") || bl.includes("可选") || bl.includes("混合");
+    }
+
+    function matchesPolicyDim(item, dim, val) {
+      if (val === "ALL") return true;
       const p = item.policy;
       if (!p) return false;
-      if (pf === "has_limit") return p.submission_cap?.has_limit === true;
-      if (pf === "mandatory_reviewer") return p.reviewer_duty?.mandatory === true;
-      if (pf === "needs_sponsor") return p.sponsor_eligibility?.needs_sponsor === true;
-      if (pf === "non_double_blind") {
-        const bl = p.review_preprint?.blind || "";
-        return bl.includes("单盲") || bl.includes("非匿名") || bl.includes("可选") || bl.includes("混合");
+      if (dim === "cap") {
+        return val === "yes" ? p.submission_cap?.has_limit === true : p.submission_cap?.has_limit === false;
+      }
+      if (dim === "reviewer") {
+        return val === "yes" ? p.reviewer_duty?.mandatory === true : p.reviewer_duty?.mandatory === false;
+      }
+      if (dim === "sponsor") {
+        return val === "yes" ? p.sponsor_eligibility?.needs_sponsor === true : p.sponsor_eligibility?.needs_sponsor === false;
+      }
+      if (dim === "blind") {
+        const nonDouble = isNonDoubleBlind(p);
+        return val === "non_double" ? nonDouble : !nonDouble;
+      }
+      return true;
+    }
+
+    function matchesAllPolicies(item, ignoreDim = null) {
+      for (const dim of ["cap", "reviewer", "sponsor", "blind"]) {
+        if (dim === ignoreDim) continue;
+        if (!matchesPolicyDim(item, dim, state.policy[dim])) return false;
       }
       return true;
     }
@@ -611,13 +638,14 @@
     function matchesFilters(item, opts = {}) {
       const ignoreMonth = opts.ignoreMonth || false;
       const ignoreDomain = opts.ignoreDomain || false;
-      const ignorePolicy = opts.ignorePolicy || false;
+      const ignorePolicyDim = opts.ignorePolicyDim || null;
+      const ignoreAllPolicies = opts.ignoreAllPolicies || false;
       if (state.rank !== "ALL" && item.rank !== state.rank) return false;
       if (state.status === "confirmed" && !item.confirmed) return false;
       if (state.status === "estimated" && item.confirmed) return false;
       if (!ignoreMonth && state.month !== 0 && item.month !== state.month) return false;
       if (!ignoreDomain && state.domain !== "ALL" && item.cat !== state.domain) return false;
-      if (!ignorePolicy && !matchesPolicyFilter(item, state.policyFilter)) return false;
+      if (!ignoreAllPolicies && !matchesAllPolicies(item, ignorePolicyDim)) return false;
       if (state.favOnly && !favSet.has(item.abbrShort)) return false;
       if (state.search) {
         const q = state.search.toLowerCase();
@@ -831,21 +859,69 @@
         });
       });
 
-      // Policy quick filter chips
-      const basePol = DATA.filter(x => matchesFilters(x, { ignorePolicy: true }));
-      const polOpts = [
-        { key: "ALL", label: "全部政策" },
-        { key: "has_limit", label: `🔢 有限投篇数 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "has_limit"))).total})` },
-        { key: "mandatory_reviewer", label: `⚖️ 强制审稿义务 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "mandatory_reviewer"))).total})` },
-        { key: "needs_sponsor", label: `🛡️ 需担保人背书 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "needs_sponsor"))).total})` },
-        { key: "non_double_blind", label: `👁️ 单盲/非双盲 (${uniqueConfStats(basePol.filter(x => matchesPolicyFilter(x, "non_double_blind"))).total})` }
+      // Combinable tri-state policy filter controls (supports filtering WITH or WITHOUT each restriction)
+      const polGroups = [
+        {
+          dim: "cap",
+          label: "🔢 限投篇数",
+          options: [
+            { val: "ALL", text: "不限" },
+            { val: "yes", text: "有限" },
+            { val: "no", text: "无限" }
+          ]
+        },
+        {
+          dim: "reviewer",
+          label: "⚖️ 强制审稿",
+          options: [
+            { val: "ALL", text: "不限" },
+            { val: "yes", text: "强制" },
+            { val: "no", text: "免审" }
+          ]
+        },
+        {
+          dim: "sponsor",
+          label: "🛡️ 担保背书",
+          options: [
+            { val: "ALL", text: "不限" },
+            { val: "yes", text: "需担保" },
+            { val: "no", text: "免担保" }
+          ]
+        },
+        {
+          dim: "blind",
+          label: "🙈 盲审",
+          options: [
+            { val: "ALL", text: "不限" },
+            { val: "double", text: "双盲" },
+            { val: "non_double", text: "单盲/混合" }
+          ]
+        }
       ];
-      document.getElementById("policyChips").innerHTML = polOpts.map(item => `
-        <button type="button" data-pchip="${item.key}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.policyFilter === item.key ? 'pill-active' : 'pill-idle'}">${esc(item.label)}</button>
-      `).join("");
-      document.querySelectorAll("[data-pchip]").forEach(btn => {
+
+      document.getElementById("policyChips").innerHTML = polGroups.map(g => {
+        const base = DATA.filter(x => matchesFilters(x, { ignorePolicyDim: g.dim }));
+        const cur = state.policy[g.dim];
+        const btns = g.options.map(o => {
+          const active = cur === o.val;
+          const cnt = o.val === "ALL" ? "" : `(${uniqueConfStats(base.filter(x => matchesPolicyDim(x, g.dim, o.val))).total})`;
+          const activeStyle = active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+          return `<button type="button" data-pdim="${g.dim}" data-pval="${o.val}" class="px-2 py-0.5 rounded transition cursor-pointer whitespace-nowrap ${activeStyle}">${o.text}${cnt ? `<span class="ml-0.5 tabular-nums opacity-80">${cnt}</span>` : ""}</button>`;
+        }).join("");
+        const groupBorder = cur !== "ALL" ? "border-[var(--primary)]" : "border-[var(--border)]";
+        return `
+          <div class="inline-flex items-center gap-1 rounded-lg border ${groupBorder} bg-[var(--background)] px-1.5 py-0.5 text-xs">
+            <span class="text-[var(--muted-foreground)] whitespace-nowrap pr-0.5">${g.label}</span>
+            <div class="inline-flex items-center gap-0.5">${btns}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-pdim]").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.policyFilter = btn.dataset.pchip;
+          state.policy[btn.dataset.pdim] = btn.dataset.pval;
           renderAll();
         });
       });
@@ -885,42 +961,55 @@
       if (!container) return;
       const cards = [
         {
-          key: "has_limit",
+          dim: "cap",
           icon: "🔢",
-          title: "设硬性限投篇数",
-          count: uniqueConfStats(ovList.filter(x => matchesPolicyFilter(x, "has_limit"))).total,
+          title: "投稿篇数上限",
+          yesLabel: "有限投",
+          noLabel: "无限投",
+          yesCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "yes"))).total,
+          noCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "no"))).total,
           desc: "如 ATC 限2篇、EuroSys/LICS 限3篇、SIGKDD/CAV 限5篇、SIGCOMM/IJCAI 限8篇、ICALP 分数限投",
-          badgeCls: "badge-estimated"
+          yesCls: "badge-estimated"
         },
         {
-          key: "mandatory_reviewer",
+          dim: "reviewer",
           icon: "⚖️",
           title: "强制审稿 / 连坐机制",
-          count: uniqueConfStats(ovList.filter(x => matchesPolicyFilter(x, "mandatory_reviewer"))).total,
+          yesLabel: "须审稿",
+          noLabel: "免审稿",
+          yesCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "reviewer", "yes"))).total,
+          noCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "reviewer", "no"))).total,
           desc: "如 ICML、NeurIPS、SIGGRAPH 2027、MICCAI、SIGMETRICS、VLDB、OOPSLA、SIGCOMM 等违约拒稿或扣额度",
-          badgeCls: "badge-a"
+          yesCls: "badge-a"
         },
         {
-          key: "needs_sponsor",
+          dim: "sponsor",
           icon: "🛡️",
-          title: "需论文担保人背书",
-          count: uniqueConfStats(ovList.filter(x => matchesPolicyFilter(x, "needs_sponsor"))).total,
+          title: "论文担保人背书",
+          yesLabel: "需担保",
+          noLabel: "免担保",
+          yesCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "yes"))).total,
+          noCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "no"))).total,
           desc: "ACL / EMNLP（ARR 2026.10+ 新政）：每篇须绑定 1 名合格服务贡献者担保背书，否则进入抽签池",
-          badgeCls: "badge-urgent"
+          yesCls: "badge-urgent"
         }
       ];
       container.innerHTML = cards.map(c => `
-        <button type="button" data-jump-policy="${c.key}" class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${c.icon} ${c.title}</span>
-            <span class="text-xs px-2 py-0.5 rounded-md font-bold tabular-nums ${c.badgeCls}">${c.count} 个会议</span>
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${c.icon} ${c.title}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.desc}</p>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.desc}</p>
-        </button>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button type="button" data-jump-pdim="${c.dim}" data-jump-pval="yes" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition ${c.yesCls}">${c.yesLabel} ${c.yesCount} 个 →</button>
+            <button type="button" data-jump-pdim="${c.dim}" data-jump-pval="no" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">${c.noLabel} ${c.noCount} 个 →</button>
+          </div>
+        </div>
       `).join("");
-      container.querySelectorAll("[data-jump-policy]").forEach(btn => {
+      container.querySelectorAll("[data-jump-pdim]").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.policyFilter = btn.dataset.jumpPolicy;
+          state.policy = { cap: "ALL", reviewer: "ALL", sponsor: "ALL", blind: "ALL" };
+          state.policy[btn.dataset.jumpPdim] = btn.dataset.jumpPval;
           state.month = 0;
           state.domain = "ALL";
           navigateView("timeline");
@@ -955,6 +1044,32 @@
         </button>
       `).join("");
       bindItemInteractions(container);
+      bindAbbrTooltips(container);
+    }
+
+    function bindAbbrTooltips(root) {
+      const tip = document.getElementById("abbrTooltip");
+      if (!tip) return;
+      const positionTip = e => {
+        const pad = 12;
+        const tw = tip.offsetWidth || 260;
+        const th = tip.offsetHeight || 36;
+        let x = e.clientX + 12;
+        let y = e.clientY + 14;
+        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        tip.style.left = `${x}px`;
+        tip.style.top = `${y}px`;
+      };
+      root.querySelectorAll(".abbr-hover").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          tip.textContent = el.dataset.full || "";
+          tip.classList.remove("hidden");
+          positionTip(e);
+        });
+        el.addEventListener("mousemove", positionTip);
+        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+      });
     }
 
     function countdownBadgeHTML(item) {
@@ -1049,6 +1164,32 @@
       }).join("");
 
       bindItemInteractions(container);
+      bindAbbrTooltips(container);
+    }
+
+    function bindAbbrTooltips(root) {
+      const tip = document.getElementById("abbrTooltip");
+      if (!tip) return;
+      const positionTip = e => {
+        const pad = 12;
+        const tw = tip.offsetWidth || 260;
+        const th = tip.offsetHeight || 36;
+        let x = e.clientX + 12;
+        let y = e.clientY + 14;
+        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        tip.style.left = `${x}px`;
+        tip.style.top = `${y}px`;
+      };
+      root.querySelectorAll(".abbr-hover").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          tip.textContent = el.dataset.full || "";
+          tip.classList.remove("hidden");
+          positionTip(e);
+        });
+        el.addEventListener("mousemove", positionTip);
+        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+      });
     }
 
     function renderCalendar(list) {
@@ -1143,6 +1284,32 @@
         });
       });
       bindItemInteractions(container);
+      bindAbbrTooltips(container);
+    }
+
+    function bindAbbrTooltips(root) {
+      const tip = document.getElementById("abbrTooltip");
+      if (!tip) return;
+      const positionTip = e => {
+        const pad = 12;
+        const tw = tip.offsetWidth || 260;
+        const th = tip.offsetHeight || 36;
+        let x = e.clientX + 12;
+        let y = e.clientY + 14;
+        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        tip.style.left = `${x}px`;
+        tip.style.top = `${y}px`;
+      };
+      root.querySelectorAll(".abbr-hover").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          tip.textContent = el.dataset.full || "";
+          tip.classList.remove("hidden");
+          positionTip(e);
+        });
+        el.addEventListener("mousemove", positionTip);
+        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+      });
     }
 
     function renderTable(list) {
@@ -1187,9 +1354,8 @@
                       ${item.deadline}
                       <div class="text-xs font-normal text-[var(--muted-foreground)]">${esc(item.tz)}</div>
                     </td>
-                    <td class="py-2.5 px-3 min-w-[170px] max-w-[240px] cursor-pointer" data-open-id="${item.id}">
-                      <div class="font-bold text-[var(--foreground)]">${esc(item.abbr)}</div>
-                      <div class="text-xs text-[var(--muted-foreground)] truncate" title="${esc(item.full)}">${esc(item.full)}</div>
+                    <td class="py-2.5 px-3 whitespace-nowrap cursor-pointer" data-open-id="${item.id}">
+                      <span class="abbr-hover font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition" style="border-bottom: 1px dotted var(--muted-foreground);" data-full="${esc(item.abbr !== item.abbrShort ? `${item.full} (${item.abbr})` : item.full)}" aria-label="${esc(item.full)}">${esc(item.abbrShort)}</span>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap">
                       <span class="px-1.5 py-0.5 rounded font-semibold ${item.rank === 'A' ? 'badge-a' : 'badge-b'}">CCF-${item.rank}</span>
@@ -1227,6 +1393,32 @@
         });
       });
       bindItemInteractions(container);
+      bindAbbrTooltips(container);
+    }
+
+    function bindAbbrTooltips(root) {
+      const tip = document.getElementById("abbrTooltip");
+      if (!tip) return;
+      const positionTip = e => {
+        const pad = 12;
+        const tw = tip.offsetWidth || 260;
+        const th = tip.offsetHeight || 36;
+        let x = e.clientX + 12;
+        let y = e.clientY + 14;
+        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        tip.style.left = `${x}px`;
+        tip.style.top = `${y}px`;
+      };
+      root.querySelectorAll(".abbr-hover").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          tip.textContent = el.dataset.full || "";
+          tip.classList.remove("hidden");
+          positionTip(e);
+        });
+        el.addEventListener("mousemove", positionTip);
+        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+      });
     }
 
     function bindItemInteractions(root) {
@@ -1336,6 +1528,8 @@
     }
 
     function openModal(id) {
+      const tip = document.getElementById("abbrTooltip");
+      if (tip) tip.classList.add("hidden");
       const item = DATA.find(x => x.id === id);
       if (!item) return;
       state.modalId = id;
@@ -1558,7 +1752,7 @@
       state.status = "ALL";
       state.month = 0;
       state.domain = "ALL";
-      state.policyFilter = "ALL";
+      state.policy = { cap: "ALL", reviewer: "ALL", sponsor: "ALL", blind: "ALL" };
       state.favOnly = false;
       state.sort = "date_asc";
       document.getElementById("searchInput").value = "";
