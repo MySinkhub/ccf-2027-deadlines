@@ -1325,8 +1325,7 @@
         { key: "abbrShort", label: "会议" },
         { key: "rank", label: "等级" },
         { key: "catShort", label: "领域" },
-        { key: "abs", label: "摘要截稿" },
-        { key: "confirmed", label: "状态" }
+        { key: "abs", label: "摘要截稿" }
       ];
 
       container.innerHTML = `
@@ -1351,7 +1350,7 @@
                       <button type="button" data-fav="${esc(item.abbrShort)}" class="text-sm cursor-pointer ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${isFav ? '★' : '☆'}</button>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap font-mono font-semibold text-[var(--foreground)]">
-                      ${item.deadline}
+                      <span>${item.deadline}</span>${item.confirmed ? '' : '<span class="ml-1.5 px-1 py-0.5 rounded font-sans font-medium badge-estimated">预计</span>'}
                       <div class="text-xs font-normal text-[var(--muted-foreground)]">${esc(item.tz)}</div>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap cursor-pointer" data-open-id="${item.id}">
@@ -1362,10 +1361,7 @@
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${esc(item.catShort)}</td>
                     <td class="py-2.5 px-3 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${item.abs || "—"}</td>
-                    <td class="py-2.5 px-3 whitespace-nowrap">
-                      <span class="px-1.5 py-0.5 rounded font-medium ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '2027已确认' : '往年参考'}</span>
-                    </td>
-                    <td class="py-2.5 px-3 min-w-[160px] max-w-[230px] cursor-pointer" data-open-id="${item.id}">
+                    <td class="py-2.5 px-3 min-w-[160px] max-w-[240px] cursor-pointer" data-open-id="${item.id}">
                       <div class="flex flex-wrap gap-1">${badges || '<span class="text-[var(--muted-foreground)]">无硬性限投/审稿</span>'}</div>
                     </td>
                     <td class="py-2.5 px-3 min-w-[150px] max-w-[210px] text-[var(--muted-foreground)]">
