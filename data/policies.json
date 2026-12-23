@@ -21,7 +21,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须绑定1名合格服务贡献者（每人限担保2篇，每篇审最多5篇），失职连坐desk reject",
-      "detail": "每篇投稿（含重投）须指定1名合格服务贡献者（须符合ARR最新发表与领域匹配资格；2027年1月起仅凭非NLP顶会达标者仅限在对应跨学科Track担保）。每人单周期最多为2篇投稿担保，每担保1篇须评审最多5篇（或作AC元审8篇），即最高10篇评审；贡献者须在投稿截止后48小时内在OpenReview提交确认表，逾期稿件转入抽签池。遇紧急情况须由贡献者自行寻找合格替代者，否则其担保及共同署名的所有投稿均会被desk reject；被认定“极不负责任”（含违规用AI审稿）的审稿人将被连坐desk reject其担保及本人论文，并可能被暂停ARR资格或禁投ACL系列会议。"
+      "detail": "每篇投稿（含重投）须指定1名合格服务贡献者（须符合ARR最新发表与领域匹配资格；2027年1月起仅凭非NLP顶会达标者仅限在对应跨学科Track担保）。每人单周期最多为2篇投稿担保，每担保1篇须评审最多5篇（或作AC元审8篇），即最高10篇评审；贡献者须在投稿截止后48小时内在OpenReview提交确认表，逾期稿件转入抽签池。遇紧急情况须由贡献者自行寻找合格替代者，否则其担保及共同署名的所有投稿均会被desk reject；被认定“极不负责任”（含违规用AI审稿）的审稿人将被连坐desk reject其担保及本人论文，并可能被暂停ARR资格或禁投ACL系列会议。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "strict_block",
+      "qual_summary": "须符合 ARR 发表与领域匹配资格的服务贡献者（可为外部非作者，每人每期限担保 2 篇；跨领域仅限对应 Track）",
+      "newcomer_summary": "🚫 无合格担保人将转入剩余容量抽签池（未抽中直接 Desk Reject）",
+      "qual_badge": "无合格担保进抽签"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -60,7 +65,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制审稿义务（每位审稿人上限4篇，违规可致论文Desk Reject）",
-      "detail": "投稿即自动视为志愿为 ACM MM 担任审稿人（每位审稿人分配上限 r=4 篇）。若任一合著者拒不接受审稿、逾期未提交审稿、提交严重低质量审稿意见，或被程序主席认定存在明显由 AI 生成的审稿意见（仅允许用 AI 润色审稿语言），程序主席有权将相关投稿直接 Desk Reject。"
+      "detail": "投稿即自动视为志愿为 ACM MM 担任审稿人（每位审稿人分配上限 r=4 篇）。若任一合著者拒不接受审稿、逾期未提交审稿、提交严重低质量审稿意见，或被程序主席认定存在明显由 AI 生成的审稿意见（仅允许用 AI 润色审稿语言），程序主席有权将相关投稿直接 Desk Reject。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "无硬性博士或发表数门槛：投稿即视为合著者志愿审稿（每人上限 4 篇）",
+      "newcomer_summary": "✅ 不卡新手资历，但分配后拒审/逾期/AI 代审可致 Desk Reject",
+      "qual_badge": "须审稿(≤4篇)·不卡资历"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -99,7 +109,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未要求投稿作者承担强制审稿或提名审稿人义务；评审主要由程序委员会（PC）成员完成。"
+      "detail": "官方 CFP 未要求投稿作者承担强制审稿或提名审稿人义务；评审主要由程序委员会（PC）成员完成。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -138,7 +153,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者承担审稿义务；审稿由PC分两轮进行（含早拒通知、作者回应期及Minor Revision匿名Shepherding）。"
+      "detail": "官方CFP未规定投稿作者承担审稿义务；审稿由PC分两轮进行（含早拒通知、作者回应期及Minor Revision匿名Shepherding）。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -176,7 +196,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ASE 2027 官方 CFP 未要求投稿作者承担强制审稿或候补审稿义务。"
+      "detail": "ASE 2027 官方 CFP 未要求投稿作者承担强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -215,7 +240,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP与投稿说明未对投稿作者设定强制审稿义务。采用两轮审稿加文本Rebuttal机制，一轮未入选稿件在首轮通知日后即可改投他会。"
+      "detail": "官方CFP与投稿说明未对投稿作者设定强制审稿义务。采用两轮审稿加文本Rebuttal机制，一轮未入选稿件在首轮通知日后即可改投他会。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -254,7 +284,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务；评审由 PC、扩展审稿委员会（ERC）及少量外部专家完成。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务；评审由 PC、扩展审稿委员会（ERC）及少量外部专家完成。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -292,7 +327,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿条款。"
+      "detail": "官方 CFP 未设作者强制审稿条款。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -331,7 +371,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制后备审稿人制度（每篇须至少1名资深作者注册TPMS，敷衍审稿可拒稿）",
-      "detail": "实行“后备审稿人（Reserve Reviewer）”制度：每篇投稿必须至少指定 1 名资深作者（获博士学位满 5 年，或担任大学教职/科研与工业实验室同等级指导岗位），在表单登记并须用相同邮箱注册 TPMS 且上传 5–10 篇代表作用于匹配；仅当论文全无资深作者或已有资深作者任 CAV 2027 PC 时豁免。同一人可代表多篇但可能承担更多审稿量；提交低质量敷衍审稿可导致关联投稿被 Desk Reject。"
+      "detail": "实行“后备审稿人（Reserve Reviewer）”制度：每篇投稿必须至少指定 1 名资深作者（获博士学位满 5 年，或担任大学教职/科研与工业实验室同等级指导岗位），在表单登记并须用相同邮箱注册 TPMS 且上传 5–10 篇代表作用于匹配；仅当论文全无资深作者或已有资深作者任 CAV 2027 PC 时豁免。同一人可代表多篇但可能承担更多审稿量；提交低质量敷衍审稿可导致关联投稿被 Desk Reject。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "资深作者须获 PhD 满 5 年，或担任大学教职/科研与工业实验室同等指导岗位（注册 TPMS）",
+      "newcomer_summary": "✅ 全员无资深作者或已有资深作者任本届 PC 时自动豁免",
+      "qual_badge": "PhD满5年/教职·新手可免"
     },
     "review_preprint": {
       "blind": "常规双盲 / 工具与应用单盲",
@@ -370,7 +415,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未对投稿作者设置强制审稿义务。"
+      "detail": "官方 CFP 未对投稿作者设置强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲（非匿名且公开投稿）",
@@ -409,7 +459,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者必须承担互惠或强制审稿义务；审稿由各Track Program Committee及Associate Track Chairs承担，并引入R0初筛（Triaging）机制。"
+      "detail": "官方CFP未规定投稿作者必须承担互惠或强制审稿义务；审稿由各Track Program Committee及Associate Track Chairs承担，并引入R0初筛（Triaging）机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -448,7 +503,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP与TCHES章程未对投稿作者设定强制审稿义务；通过初筛的投稿由至少3名TCHES编委进行双盲审稿，并设有Rebuttal环节。"
+      "detail": "官方CFP与TCHES章程未对投稿作者设定强制审稿义务；通过初筛的投稿由至少3名TCHES编委进行双盲审稿，并设有Rebuttal环节。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -487,7 +547,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "Full Research Track每篇须在EasyChair提名至少1名作者担任审稿人，未提名直接desk reject",
-      "detail": "CIKM 2026 Full Research Track明确规定：每篇投稿必须在EasyChair提交时从作者中提名至少1人参与会议审稿，未提名审稿人的论文将直接被desk reject。审稿人须遵守ACM同行评审政策，严禁使用AI系统代写审稿意见。"
+      "detail": "CIKM 2026 Full Research Track明确规定：每篇投稿必须在EasyChair提交时从作者中提名至少1人参与会议审稿，未提名审稿人的论文将直接被desk reject。审稿人须遵守ACM同行评审政策，严禁使用AI系统代写审稿意见。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "无硬性博士或发表数门槛：EasyChair 提交时从作者中提名至少 1 人担任审稿人即可",
+      "newcomer_summary": "✅ 不卡资历，但 EasyChair 未提名审稿人将直接 Desk Reject",
+      "qual_badge": "须提名1作者审稿·不卡资历"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -526,7 +591,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -564,7 +634,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿条款。"
+      "detail": "官方 CFP 未设作者强制审稿条款。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（轻量）",
@@ -603,7 +678,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 与作者指南未要求投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 与作者指南未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -642,7 +722,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方未设作者强制审稿义务或连坐拒稿机制",
-      "detail": "COLT 2027官方CFP未规定作者强制互惠审稿义务，而是通过上述动态限投机制控制审稿总量。"
+      "detail": "COLT 2027官方CFP未规定作者强制互惠审稿义务，而是通过上述动态限投机制控制审稿总量。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（对AC不盲）",
@@ -680,7 +765,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿要求。"
+      "detail": "官方 CFP 未设作者强制审稿要求。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -718,7 +808,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "CP 2026 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "CP 2026 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -757,7 +852,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未要求投稿作者承担审稿义务。审稿分为四阶段：初筛（prescreening）、一轮审稿、rebuttal与二轮审稿。"
+      "detail": "官方CFP未要求投稿作者承担审稿义务。审稿分为四阶段：初筛（prescreening）、一轮审稿、rebuttal与二轮审稿。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -796,7 +896,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制后备审稿人义务：每篇投稿须至少一名资深作者承诺审理最多3篇投稿",
-      "detail": "CSF 2027实行“Reserve Reviewer（后备审稿人）”强制政策：每篇投稿必须至少指定一名资深作者（定义：2024年前获博士学位，或2024年前曾任全职工业界职位且2024年后未在常规学位项目就读），承诺在PC Chairs征召时于当轮或后续轮次按期审理最多3篇论文并参与讨论（3篇上限按个人跨全届所有周期计算，而非按投稿篇数累加）。被列为后备审稿人的作者必须具备更新的免费TPMS账号并提供DBLP与Google Scholar链接。仅在（1）全部作者均为非资深作者，或（2）至少一名作者已是CSF 2027 PC成员时可豁免。"
+      "detail": "CSF 2027实行“Reserve Reviewer（后备审稿人）”强制政策：每篇投稿必须至少指定一名资深作者（定义：2024年前获博士学位，或2024年前曾任全职工业界职位且2024年后未在常规学位项目就读），承诺在PC Chairs征召时于当轮或后续轮次按期审理最多3篇论文并参与讨论（3篇上限按个人跨全届所有周期计算，而非按投稿篇数累加）。被列为后备审稿人的作者必须具备更新的免费TPMS账号并提供DBLP与Google Scholar链接。仅在（1）全部作者均为非资深作者，或（2）至少一名作者已是CSF 2027 PC成员时可豁免。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "资深作者须 2024 年前获 PhD，或 2024 年前任全职工业界职位且未在读学位（注册 TPMS）",
+      "newcomer_summary": "✅ 全员为非资深作者或含本届 PC 成员时自动豁免",
+      "qual_badge": "2024年前PhD·新手可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -835,7 +940,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 与 FAQ 未将审稿义务与作者投稿绑定。"
+      "detail": "官方 CFP 与 FAQ 未将审稿义务与作者投稿绑定。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -874,7 +984,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须提名1名合格互惠审稿人（≥3篇主流AI发表），未按期完成或消极讨论可致对应稿件desk reject",
-      "detail": "每篇投稿只要存在合格作者，就必须从中提名1名互惠审稿人（资格标准：在主流AI会议或期刊发表过至少3篇论文，且能评审该论文领域）。被提名者须按期完成所有分配评审并积极参与rebuttal阅读、讨论及回复SPC；未经批准豁免而未履职者，可构成对对应投稿直接desk reject的理由。"
+      "detail": "每篇投稿只要存在合格作者，就必须从中提名1名互惠审稿人（资格标准：在主流AI会议或期刊发表过至少3篇论文，且能评审该论文领域）。被提名者须按期完成所有分配评审并积极参与rebuttal阅读、讨论及回复SPC；未经批准豁免而未履职者，可构成对对应投稿直接desk reject的理由。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "在主流 AI 会议或期刊发表 ≥3 篇论文且领域匹配",
+      "newcomer_summary": "✅ 仅存在合格作者时须提名 1 人；全员无达标者可申请豁免",
+      "qual_badge": "≥3篇AI发表·可申豁免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -913,7 +1028,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须提交≥1名合格作者OpenReview ID承诺审稿；审稿明显不合格或违规可能导致该审稿人论文被拒",
-      "detail": "实行互惠审稿（Authors Commit to Reviewing）：每篇投稿须提供至少1名合格作者的OpenReview ID作为潜在PC成员（资格要求：已获博士学位，或处于博士最后一年且已在ECML PKDD或ICML/ICLR/NeurIPS/AAAI/IJCAI等A/A*级DM/ML顶会发表至少2篇论文；已接受PC/AC/组委会职务者或全员均不达标者免于额外指派）。若审稿人在互惠审稿中提交明显不合格意见或违反学术诚信，可能导致其本人作为作者的投稿被拒。"
+      "detail": "实行互惠审稿（Authors Commit to Reviewing）：每篇投稿须提供至少1名合格作者的OpenReview ID作为潜在PC成员（资格要求：已获博士学位，或处于博士最后一年且已在ECML PKDD或ICML/ICLR/NeurIPS/AAAI/IJCAI等A/A*级DM/ML顶会发表至少2篇论文；已接受PC/AC/组委会职务者或全员均不达标者免于额外指派）。若审稿人在互惠审稿中提交明显不合格意见或违反学术诚信，可能导致其本人作为作者的投稿被拒。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "已获博士学位，或处于博士最后一年且在 ECML-PKDD/ICML/ICLR/NeurIPS/AAAI/IJCAI 等 A/A* 顶会发表 ≥2 篇",
+      "newcomer_summary": "✅ 全员均不达标者自动免于额外指派，不卡投稿",
+      "qual_badge": "PhD/2篇顶会·新手可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -951,7 +1071,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "2027 新增强制同意候补审稿政策（投稿超预期时可抽调每篇至多 1 名作者审稿）",
-      "detail": "ECOOP 2027 明确将“同意 Reserve Reviewer 政策”列为投稿条件之一：一旦投稿量远超预期，大会保留要求每篇投稿至多一名作者参与审稿的权利；PC 主席将综合考量作者资历、近期社区服务及特殊困难选定人选，被选作者除正当豁免外须履行审稿义务。"
+      "detail": "ECOOP 2027 明确将“同意 Reserve Reviewer 政策”列为投稿条件之一：一旦投稿量远超预期，大会保留要求每篇投稿至多一名作者参与审稿的权利；PC 主席将综合考量作者资历、近期社区服务及特殊困难选定人选，被选作者除正当豁免外须履行审稿义务。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "后备审稿人机制：投稿量超预期时大会可按需抽调每篇至多 1 名合著者",
+      "newcomer_summary": "✅ 非每篇强制指派，不设高发表/博士硬门槛卡新手投稿",
+      "qual_badge": "按需候补审稿·不卡新手"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -990,7 +1115,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "会议论文轨无强制审稿义务；期刊轨提示作者可能被编委联系审稿（无强制连坐罚则）",
-      "detail": "Conference Papers轨未设强制审稿要求；Journal Papers轨说明投稿作者“将被考虑作为其他投稿的审稿人并可能受Programme Editors联系”，但未设定强制绑定指标或失职拒稿连坐机制。"
+      "detail": "Conference Papers轨未设强制审稿要求；Journal Papers轨说明投稿作者“将被考虑作为其他投稿的审稿人并可能受Programme Editors联系”，但未设定强制绑定指标或失职拒稿连坐机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲/单盲（分Track）",
@@ -1029,7 +1159,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方CFP未设作者强制互惠审稿义务",
-      "detail": "EDBT 2027 Research Track CFP未规定投稿作者必须担任审稿人或提名互惠审稿人，无连坐机制。"
+      "detail": "EDBT 2027 Research Track CFP未规定投稿作者必须担任审稿人或提名互惠审稿人，无连坐机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -1068,7 +1203,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿条款。"
+      "detail": "官方 CFP 未设作者强制审稿条款。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1106,7 +1246,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "全员审稿义务与严厉追责（EMNLP 2026失职禁投下轮ARR；2026.10起ARR升级为绑定担保人+连坐desk reject）",
-      "detail": "EMNLP 2026 CFP要求全体作者在投稿后48小时内完成审稿人注册并履职，被判定“极不负责任”的审稿人将被取消下一ARR周期的投稿与commit资格。自2026年10月起，ARR（作为后续EMNLP 2027唯一评审入口）进一步升级为每篇须绑定合格服务贡献者（每人限担保2篇、每篇审最多5篇，48小时内确认），遇突发未找替代者或被判极不负责任将连坐desk reject其担保及共同署名的全部投稿。"
+      "detail": "EMNLP 2026 CFP要求全体作者在投稿后48小时内完成审稿人注册并履职，被判定“极不负责任”的审稿人将被取消下一ARR周期的投稿与commit资格。自2026年10月起，ARR（作为后续EMNLP 2027唯一评审入口）进一步升级为每篇须绑定合格服务贡献者（每人限担保2篇、每篇审最多5篇，48小时内确认），遇突发未找替代者或被判极不负责任将连坐desk reject其担保及共同署名的全部投稿。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "strict_block",
+      "qual_summary": "经由 ARR（2026.10+ 新政）：须绑定 1 名符合 ARR 发表资格的服务贡献者（每人每期限担保 2 篇）",
+      "newcomer_summary": "🚫 无合格担保人将转入抽签池（未抽中直接 Desk Reject）",
+      "qual_badge": "无合格担保进抽签"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1145,7 +1290,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 与 ESWEEK 作者指南未设作者强制审稿条款。"
+      "detail": "官方 CFP 与 ESWEEK 作者指南未设作者强制审稿条款。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1183,7 +1333,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -1221,7 +1376,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ESEM 2026 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "ESEM 2026 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1259,7 +1419,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者必须承担审稿任务。"
+      "detail": "官方CFP未规定投稿作者必须承担审稿任务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -1297,7 +1462,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ETAPS 2027 联合 CFP 及各子会页面均未要求投稿作者承担强制审稿或候补审稿义务。"
+      "detail": "ETAPS 2027 联合 CFP 及各子会页面均未要求投稿作者承担强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "混合（ESOP/FoSSaCS双盲；TACAS/iFS仅常规研究类双盲）",
@@ -1336,7 +1506,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -1375,7 +1550,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务；评审主要由 PC 成员及少量外部审稿人完成。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务；评审主要由 PC 成员及少量外部审稿人完成。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1414,7 +1594,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务；评审由 PC 及必要时的外部审稿人完成。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务；评审由 PC 及必要时的外部审稿人完成。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1452,7 +1637,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "FM 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "FM 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "混合（常规与进展短文双盲，工具与案例研究单盲）",
@@ -1490,7 +1680,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -1528,7 +1723,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未将审稿义务与作者投稿资格绑定。"
+      "detail": "官方 CFP 未将审稿义务与作者投稿资格绑定。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（轻量）",
@@ -1567,7 +1767,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP与投稿指南未规定投稿作者承担审稿任务；审稿采用期刊式评审加Rebuttal机制。"
+      "detail": "官方CFP与投稿指南未规定投稿作者承担审稿任务；审稿采用期刊式评审加Rebuttal机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1606,7 +1811,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方征稿启事未要求投稿作者承担强制审稿义务。"
+      "detail": "官方征稿启事未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲（非匿名）",
@@ -1645,7 +1855,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1683,7 +1898,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "HotOS 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "HotOS 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1721,7 +1941,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿条款。"
+      "detail": "官方 CFP 未设作者强制审稿条款。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1760,7 +1985,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制按投稿比例承担审稿义务（无正当理由拒审或低质审稿可致拒稿）",
-      "detail": "要求所有作者按投稿数量比例参与审稿（结合专业方向与利益冲突）；若个别合著者因病假、产假等正当理由无法审稿，须在投稿表单中说明。若合著者无正当理由拒不参与审稿或审稿质量极低，关联投稿可能不经学术评审直接被拒。"
+      "detail": "要求所有作者按投稿数量比例参与审稿（结合专业方向与利益冲突）；若个别合著者因病假、产假等正当理由无法审稿，须在投稿表单中说明。若合著者无正当理由拒不参与审稿或审稿质量极低，关联投稿可能不经学术评审直接被拒。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "无硬性博士或发表数门槛：全体作者按投稿比例承担审稿（病假/产假等正当理由可说明）",
+      "newcomer_summary": "✅ 不卡新手资历，但无正当理由拒审或低质审稿可致拒稿",
+      "qual_badge": "按比例审稿·不卡资历"
     },
     "review_preprint": {
       "blind": "双盲（轻量，定稿后转单盲）",
@@ -1799,7 +2029,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1838,7 +2073,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方CFP未设作者强制审稿义务",
-      "detail": "ICCBR 2027官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐罚则。"
+      "detail": "ICCBR 2027官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐罚则。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -1877,7 +2117,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "全体合格作者强制审稿，逾期未审或被判“极不负责任/AI审稿”将连坐desk reject其全部投稿",
-      "detail": "除已担任会议其他组织职务或刚入行/跨领域豁免者外，所有具备资格的作者均须担任审稿人。若审稿人逾期未提交分配的审稿意见，或被AC标记并经PC核实为“极不负责任”（如一句话敷衍、明显忽略正文、或违规使用LLM生成/翻译审稿意见），PC有权将其作为作者参与的全部投稿直接desk reject，且会在逾期预警阶段通知其共同作者。此外，ICCV会与其他相关顶会PC私下共享审稿人履职与准时率数据。"
+      "detail": "除已担任会议其他组织职务或刚入行/跨领域豁免者外，所有具备资格的作者均须担任审稿人。若审稿人逾期未提交分配的审稿意见，或被AC标记并经PC核实为“极不负责任”（如一句话敷衍、明显忽略正文、或违规使用LLM生成/翻译审稿意见），PC有权将其作为作者参与的全部投稿直接desk reject，且会在逾期预警阶段通知其共同作者。此外，ICCV会与其他相关顶会PC私下共享审稿人履职与准时率数据。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "全体具备 CV 领域审稿资格的作者均须入审稿池（违约/敷衍连坐拒稿）",
+      "newcomer_summary": "✅ 刚入行新人或跨领域首次投稿者可获豁免",
+      "qual_badge": "合格作者须审·新人可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1916,7 +2161,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方研究赛道 CFP 未要求投稿作者承担强制审稿义务。"
+      "detail": "官方研究赛道 CFP 未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -1955,7 +2205,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方CFP未设作者强制审稿义务",
-      "detail": "ICDT 2027官方CFP未规定投稿作者必须担任审稿人，无互惠审稿或连坐机制。"
+      "detail": "ICDT 2027官方CFP未规定投稿作者必须担任审稿人，无互惠审稿或连坐机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（常规轨）/单盲（Action轨）",
@@ -1993,7 +2248,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "2027 新增强制候补审稿义务（须至少 1 名资深作者登记并注册 TPMS，否则可桌拒）",
-      "detail": "ICFP 2027 首次实施 Reserve Reviewer Policy：每篇投稿须至少指定一名“资深作者”（2022 年及以前取得博士学位）在投稿表填报并注册 TPMS（上传 5–10 篇代表作），未遵守可能导致桌拒。豁免条件：论文无资深作者；至少 1 名资深作者已是本届 PC 成员；或全部资深作者满足——SIGPLAN 新人（PLDI/POPL/OOPSLA/ICFP 累计少于 3 篇）、2027–2028 年担任主要 SIGPLAN 会议主席、或截稿前至少 3 天获 PC 主席批准的特殊豁免。一人可担任多篇论文的候补审稿人（审稿邀请将按比例增加）。"
+      "detail": "ICFP 2027 首次实施 Reserve Reviewer Policy：每篇投稿须至少指定一名“资深作者”（2022 年及以前取得博士学位）在投稿表填报并注册 TPMS（上传 5–10 篇代表作），未遵守可能导致桌拒。豁免条件：论文无资深作者；至少 1 名资深作者已是本届 PC 成员；或全部资深作者满足——SIGPLAN 新人（PLDI/POPL/OOPSLA/ICFP 累计少于 3 篇）、2027–2028 年担任主要 SIGPLAN 会议主席、或截稿前至少 3 天获 PC 主席批准的特殊豁免。一人可担任多篇论文的候补审稿人（审稿邀请将按比例增加）。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "资深作者须 2022 年及以前获 PhD 且 SIGPLAN 四大顶会累计 ≥3 篇（注册 TPMS）",
+      "newcomer_summary": "✅ 无资深作者或资深作者属 SIGPLAN 新人（<3 篇）均自动豁免",
+      "qual_badge": "2022年前PhD+3篇·新手可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2031,7 +2291,12 @@
     "reviewer_duty": {
       "mandatory": null,
       "summary": "视CMT内审稿参与政策要求指定作者审稿人（官网暂未公布硬性罚则）",
-      "detail": "ICME 2027《Initial Author Instructions》明确列出投稿前准备事项包含“指定作者审稿人信息（如 ICME 2027 审稿参与政策要求）”，但官网公开页面尚未公布具体强制审稿篇数或未履约 Desk Reject 罚则，具体是否强制执行以 CMT 2027 表单政策为准。"
+      "detail": "ICME 2027《Initial Author Instructions》明确列出投稿前准备事项包含“指定作者审稿人信息（如 ICME 2027 审稿参与政策要求）”，但官网公开页面尚未公布具体强制审稿篇数或未履约 Desk Reject 罚则，具体是否强制执行以 CMT 2027 表单政策为准。",
+      "has_qual_threshold": null,
+      "newcomer_impact": "unknown",
+      "qual_summary": "官网提及准备指定作者审稿人信息，但未公开具体资历门槛与罚则（详见 CMT 2027 表单）",
+      "newcomer_summary": "ℹ️ 官网公开页未写明是否卡新手或有拒稿罚则，请以 CMT 表单为准",
+      "qual_badge": "审稿政策详见CMT"
     },
     "review_preprint": {
       "blind": "双盲（Demo轨单盲）",
@@ -2070,7 +2335,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须指定1名合格互惠审稿人（每人最多覆盖6篇），投≥3篇者强制任PC，失职连坐desk reject",
-      "detail": "每篇含合格作者的投稿须在摘要注册时指定1名作者担任互惠审稿人（资格要求：在摘要截止前已在ICML/NeurIPS/ICLR/UAI/AISTATS/JMLR/TMLR/ACL/EMNLP/EACL/NAACL/AACL/CL/TACL/COLM/CVPR/ICCV/ECCV/TPAMI/AAAI/IJCAI/JAIR/3DV/ICRA/IROS/RSS/CoRL/KDD/COLT等指定顶会/期刊录用至少1篇正式论文，workshop/短文/demo不计）。单名作者最多可被指定为6篇投稿的互惠审稿人；署名≥3篇的作者必须担任PC/AC/SAC。指定审稿人未按期交稿或提交极低质量审稿意见，PC可desk reject其所负责的全部投稿；有合格作者却未指定者亦可被desk reject。"
+      "detail": "每篇含合格作者的投稿须在摘要注册时指定1名作者担任互惠审稿人（资格要求：在摘要截止前已在ICML/NeurIPS/ICLR/UAI/AISTATS/JMLR/TMLR/ACL/EMNLP/EACL/NAACL/AACL/CL/TACL/COLM/CVPR/ICCV/ECCV/TPAMI/AAAI/IJCAI/JAIR/3DV/ICRA/IROS/RSS/CoRL/KDD/COLT等指定顶会/期刊录用至少1篇正式论文，workshop/短文/demo不计）。单名作者最多可被指定为6篇投稿的互惠审稿人；署名≥3篇的作者必须担任PC/AC/SAC。指定审稿人未按期交稿或提交极低质量审稿意见，PC可desk reject其所负责的全部投稿；有合格作者却未指定者亦可被desk reject。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "capped",
+      "qual_summary": "须在 ICML/NeurIPS/ICLR/ACL/CVPR/AAAI/IJCAI/KDD 等指定顶会/顶刊录用 ≥1 篇正式长文（每人限覆 6 篇）",
+      "newcomer_summary": "⚠️ 全员无审稿资格团队限投 1 篇；个人不具审稿资格限投 2 篇（投 ≥3 篇强制任 PC）",
+      "qual_badge": "须≥1篇顶会·无资格限1篇"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2109,7 +2379,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制审稿服务（每篇须提名1名有顶会顶刊记录的CMT作者审稿）",
-      "detail": "每篇投稿须至少提名 1 名合格作者在受 TPC 主席邀请时为 ICMR 2027 审稿，表单须提交该作者姓名、已注册的 CMT 邮箱及至少 1 个公开学术主页（Google Scholar/DBLP/ORCID/OpenReview）以核验在官方列明的多媒体/CV/ML/图形学/机器人/NLP 顶会顶刊的发表资质；仅特殊情况且提前获 TPC 主席批准方可豁免。"
+      "detail": "每篇投稿须至少提名 1 名合格作者在受 TPC 主席邀请时为 ICMR 2027 审稿，表单须提交该作者姓名、已注册的 CMT 邮箱及至少 1 个公开学术主页（Google Scholar/DBLP/ORCID/OpenReview）以核验在官方列明的多媒体/CV/ML/图形学/机器人/NLP 顶会顶刊的发表资质；仅特殊情况且提前获 TPC 主席批准方可豁免。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "strict_block",
+      "qual_summary": "须在官方列明的多媒体/CV/ML/图形学/机器人/NLP 顶会顶刊有发表记录（须附 Scholar/DBLP/ORCID 核验）",
+      "newcomer_summary": "🚫 无自动新手豁免；仅特殊情况且须提前获 TPC 主席审批方可豁免",
+      "qual_badge": "审稿须顶会记录·无自动豁免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2148,7 +2423,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者承担审稿任务；审稿采用领域主席引导、Rebuttal及录用后全面Shepherding机制。"
+      "detail": "官方CFP未规定投稿作者承担审稿任务；审稿采用领域主席引导、Rebuttal及录用后全面Shepherding机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2187,7 +2467,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2225,7 +2510,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ICSME 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "ICSME 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2263,7 +2553,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ICSOC 2026 官方 CFP 未要求投稿作者承担强制审稿或候补审稿义务。"
+      "detail": "ICSOC 2026 官方 CFP 未要求投稿作者承担强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2301,7 +2596,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ICWS 2027 / IEEE SERVICES 2027 官方作者指南未设置投稿作者强制审稿义务。"
+      "detail": "ICWS 2027 / IEEE SERVICES 2027 官方作者指南未设置投稿作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2340,7 +2640,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方CFP未设作者强制审稿义务",
-      "detail": "ICWSM 2027官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐机制。"
+      "detail": "ICWSM 2027官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（Full/Poster）/单盲（Demo/Dataset）",
@@ -2379,7 +2684,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务（2027新增每篇志愿提名1名外部审稿人槽位）",
-      "detail": "不强制绑定审稿义务；2027 年在 PCS 表单新增每篇 1 个外部审稿人志愿提名槽位，鼓励每篇论文从曾发表过 VIS 且非 PC/非初级审稿人的合著者中提名 1 人志愿审稿，并允许作者另行可选推荐 1–3 名无冲突外部审稿人。"
+      "detail": "不强制绑定审稿义务；2027 年在 PCS 表单新增每篇 1 个外部审稿人志愿提名槽位，鼓励每篇论文从曾发表过 VIS 且非 PC/非初级审稿人的合著者中提名 1 人志愿审稿，并允许作者另行可选推荐 1–3 名无冲突外部审稿人。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲/单盲可选",
@@ -2418,7 +2728,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "Main Track每篇须指定1名合格作者任互惠审稿人（≥5篇指定AI顶会全文，每人限覆2篇），失职连坐desk reject",
-      "detail": "IJCAI 2027在Main Track强制实行Reciprocal Reviewing（Special Tracks暂不适用）：每篇投稿须在全文截止前指定1名合格作者担任互惠审稿人或申请豁免（资格标准：在IJCAI/AAAI/ECAI/AAMAS/KR/NeurIPS/ICML/ICLR/ACL/EMNLP/CVPR/ICCV/ECCV/UAI/AISTATS/COLT/ICAPS/KDD/AIJ合计发表至少5篇全文，或已任当届PC/SPC/AC）。每位作者最多只能为2篇投稿充当指定审稿人；仅当全员无合格者或全部合格者已达2篇上限时方可申请豁免（经PC核查）。未指定、虚报豁免、或指定审稿人在Phase 1/Phase 2逾期未完成审稿/元审任务，其覆盖的对应投稿将直接被desk reject。"
+      "detail": "IJCAI 2027在Main Track强制实行Reciprocal Reviewing（Special Tracks暂不适用）：每篇投稿须在全文截止前指定1名合格作者担任互惠审稿人或申请豁免（资格标准：在IJCAI/AAAI/ECAI/AAMAS/KR/NeurIPS/ICML/ICLR/ACL/EMNLP/CVPR/ICCV/ECCV/UAI/AISTATS/COLT/ICAPS/KDD/AIJ合计发表至少5篇全文，或已任当届PC/SPC/AC）。每位作者最多只能为2篇投稿充当指定审稿人；仅当全员无合格者或全部合格者已达2篇上限时方可申请豁免（经PC核查）。未指定、虚报豁免、或指定审稿人在Phase 1/Phase 2逾期未完成审稿/元审任务，其覆盖的对应投稿将直接被desk reject。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "在指定 AI 顶会/AIJ 合计发表 ≥5 篇全文（或已任当届 PC/SPC/AC；每人限覆 2 篇）",
+      "newcomer_summary": "✅ 全员无达标者或达标者均满 2 篇上限时，可申请豁免（经 PC 核查）",
+      "qual_badge": "≥5篇AI顶会·可申豁免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2457,7 +2772,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者承担审稿任务（2027新增Round 2短期Rebuttal环节）。"
+      "detail": "官方CFP未规定投稿作者承担审稿任务（2027新增Round 2短期Rebuttal环节）。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2496,7 +2816,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制审稿义务（有合著者符合ISCA标准则至少1人须审稿并履约，否则拒稿）",
-      "detail": "只要论文合著者中至少有 1 人满足 ISCA 审稿人资质（须曾在指定语音/NLP 顶会顶刊发表，且满足博士学位、1 篇指定期刊一作、3 篇指定会议一作、一作引用≥100、h≥7 且 i10≥10 或 Fellow/AC 推荐中的至少 2 项），就必须有至少 1 名合著者担任 Interspeech 2027 审稿人并完成不少于邀请函要求的全部审稿任务；录用终稿时须填报履约合著者，未满足要求者论文将被拒稿。"
+      "detail": "只要论文合著者中至少有 1 人满足 ISCA 审稿人资质（须曾在指定语音/NLP 顶会顶刊发表，且满足博士学位、1 篇指定期刊一作、3 篇指定会议一作、一作引用≥100、h≥7 且 i10≥10 或 Fellow/AC 推荐中的至少 2 项），就必须有至少 1 名合著者担任 Interspeech 2027 审稿人并完成不少于邀请函要求的全部审稿任务；录用终稿时须填报履约合著者，未满足要求者论文将被拒稿。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "ISCA 资质：曾发指定语音/NLP 顶会顶刊，且满足 PhD / 1篇期刊一作 / 3篇会议一作 / 引用≥100 / h≥7 等至少 2 项",
+      "newcomer_summary": "✅ 仅当合著者中至少 1 人达标时须有人履约审稿；全员不达标不触发强制义务",
+      "qual_badge": "ISCA双项达标·全员不达标可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2535,7 +2860,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制审稿义务（投稿时每篇须1名资深作者/PI注册审至少3篇）",
-      "detail": "作者指南明确规定：每篇投稿必须由一名资深作者或课题组负责人（Senior Author / PI）在投稿时于 PCS 系统注册承担至少 3 篇论文的审稿任务；未履行该义务可能导致关联投稿被从 ISMAR 撤除。"
+      "detail": "作者指南明确规定：每篇投稿必须由一名资深作者或课题组负责人（Senior Author / PI）在投稿时于 PCS 系统注册承担至少 3 篇论文的审稿任务；未履行该义务可能导致关联投稿被从 ISMAR 撤除。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "无硬性博士或顶会篇数门槛：由作者团队自行指定 1 名资深作者/PI 在 PCS 注册审至少 3 篇",
+      "newcomer_summary": "✅ 官网明确由作者自行决定谁作资深作者，不设高发表硬门槛（但不给纯学生豁免）",
+      "qual_badge": "自定1人审3篇·不卡资历"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2574,7 +2904,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -2613,7 +2948,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方CFP未设作者强制审稿义务",
-      "detail": "ISS 2026官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐罚则。"
+      "detail": "ISS 2026官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐罚则。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（Papers）/单盲（Posters & Demos）",
@@ -2651,7 +2991,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ISSRE 2027 通过从 PC 中选定的 Rapid Response Reviewers 应对评审延误，未对投稿作者设置强制审稿义务。"
+      "detail": "ISSRE 2027 通过从 PC 中选定的 Rapid Response Reviewers 应对评审延误，未对投稿作者设置强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2689,7 +3034,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "ISSTA 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务（TPMS 仅用于 PC 审稿人论文匹配）。"
+      "detail": "ISSTA 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务（TPMS 仅用于 PC 审稿人论文匹配）。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2728,7 +3078,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方Research Track CFP未设作者强制审稿义务",
-      "detail": "ISWC 2026官方Research Track CFP未要求投稿作者担任审稿人，无互惠审稿或连坐罚则。"
+      "detail": "ISWC 2026官方Research Track CFP未要求投稿作者担任审稿人，无互惠审稿或连坐罚则。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2767,7 +3122,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲（非匿名）",
@@ -2806,7 +3166,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未要求投稿作者承担强制审稿义务。"
+      "detail": "官方CFP未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2845,7 +3210,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方CFP未设作者强制审稿义务",
-      "detail": "KR 2026官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐机制。"
+      "detail": "KR 2026官方CFP未要求投稿作者担任审稿人，无互惠审稿或连坐机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2883,7 +3253,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "LCTES 2026 官方 CFP 未要求投稿作者承担强制审稿或候补审稿义务。"
+      "detail": "LCTES 2026 官方 CFP 未要求投稿作者承担强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2921,7 +3296,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未要求作者承担强制审稿任务。"
+      "detail": "官方 CFP 未要求作者承担强制审稿任务。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "capped",
+      "qual_summary": "无强制审稿义务；但审查作者团队是否含 LICS 既往发表作者",
+      "newcomer_summary": "⚠️ 全员无 LICS 既往发表记录的论文每人限投 1 篇（普通限 3 篇）",
+      "qual_badge": "纯新人团队限投1篇"
     },
     "review_preprint": {
       "blind": "单盲",
@@ -2960,7 +3340,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "极严强制审稿绑定（1审稿人代表1篇、AC代表3篇，每人审3–5篇，违约全稿拒且拉黑）",
-      "detail": "每篇论文须由至少 1 名经 PC 审核合格的合著者（须曾以一作在 MICCAI/MedIA/IEEE TMI/CVPR 等相关顶会顶刊发表）于截稿前在 CMT 接受审稿邀请，并在截稿后 24 小时内完成 CMT 资料与 TPMS 账号设置（上传 2–5 篇论文），每人须审 3–5 篇；1 名普通审稿人仅能代表 1 篇投稿，1 名 AC 最多代表 3 篇。仅当全员申请审稿均被官方判定不合格、或合格作者均已代表他稿且其余作者申请均不合格时自动豁免（“无时间/精力不足”绝不豁免）。未完成绑定、未设好 TPMS、拒审、敷衍审稿、缺席讨论或将审稿稿件上传外部 LLM 者，其名下全部 MICCAI 2027 投稿可遭 Desk Reject 并被列入黑名单。"
+      "detail": "每篇论文须由至少 1 名经 PC 审核合格的合著者（须曾以一作在 MICCAI/MedIA/IEEE TMI/CVPR 等相关顶会顶刊发表）于截稿前在 CMT 接受审稿邀请，并在截稿后 24 小时内完成 CMT 资料与 TPMS 账号设置（上传 2–5 篇论文），每人须审 3–5 篇；1 名普通审稿人仅能代表 1 篇投稿，1 名 AC 最多代表 3 篇。仅当全员申请审稿均被官方判定不合格、或合格作者均已代表他稿且其余作者申请均不合格时自动豁免（“无时间/精力不足”绝不豁免）。未完成绑定、未设好 TPMS、拒审、敷衍审稿、缺席讨论或将审稿稿件上传外部 LLM 者，其名下全部 MICCAI 2027 投稿可遭 Desk Reject 并被列入黑名单。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "须曾以第一作者在 MICCAI/MedIA/IEEE TMI/CVPR 等相关顶会/顶刊发表（1 普通审稿人仅覆 1 篇、AC 覆 3 篇）",
+      "newcomer_summary": "✅ 全员申请审稿均被官方判定不合格时自动豁免（但合格者拒审或“无时间”绝不豁免）",
+      "qual_badge": "须一作顶会·全员不达标可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -2999,7 +3384,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方投稿指南未规定投稿作者承担强制审稿义务。"
+      "detail": "官方投稿指南未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（常规）/单盲（工业）",
@@ -3037,7 +3427,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3075,7 +3470,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "MODELS 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "MODELS 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "混合（Foundations赛道双盲，Practice赛道单盲）",
@@ -3114,7 +3514,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制互惠审稿：每篇投稿须指定一名资深作者评审同轮最多3篇投稿",
-      "detail": "MobiCom 2027新增互惠审稿（Reciprocal Reviewing）制度：每篇投稿在提交时必须指定最资深的作者（one senior author）担任审稿作者，并提供联系方式、单位与研究领域；该审稿作者须在同轮审稿中按照与TPC成员相同的时间表、质量标准及保密规则评审最多3篇投稿。若该作者已在当轮MobiCom 2027 TPC任职，则自动满足此义务；若所有作者确均无法审稿，须在投稿时主动联系Program Chairs说明特殊情况。"
+      "detail": "MobiCom 2027新增互惠审稿（Reciprocal Reviewing）制度：每篇投稿在提交时必须指定最资深的作者（one senior author）担任审稿作者，并提供联系方式、单位与研究领域；该审稿作者须在同轮审稿中按照与TPC成员相同的时间表、质量标准及保密规则评审最多3篇投稿。若该作者已在当轮MobiCom 2027 TPC任职，则自动满足此义务；若所有作者确均无法审稿，须在投稿时主动联系Program Chairs说明特殊情况。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "strict_block",
+      "qual_summary": "须指定团队中最资深作者（one senior author）按 TPC 标准审理最多 3 篇",
+      "newcomer_summary": "🚫 未设自动豁免；若全员均无法审稿须主动联系 PC 主席说明特殊情况",
+      "qual_badge": "须指定资深作者审稿"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3153,7 +3558,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP与投稿说明未对投稿作者设定强制审稿义务。"
+      "detail": "官方CFP与投稿说明未对投稿作者设定强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "可选匿名（单盲或双盲）",
@@ -3192,7 +3602,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "明确规定所有合格投稿作者默认同意参与审稿（CFP未列明具体限额或连坐拒稿条款）",
-      "detail": "MobileHCI 2027官方CFP“Review Responsibility”明确声明：凡向MobileHCI 2027投稿，所有具备资格的作者即默认同意为会议评审流程贡献审稿服务。但页面未明文规定单人覆盖篇数上限或失职连坐desk reject细则。"
+      "detail": "MobileHCI 2027官方CFP“Review Responsibility”明确声明：凡向MobileHCI 2027投稿，所有具备资格的作者即默认同意为会议评审流程贡献审稿服务。但页面未明文规定单人覆盖篇数上限或失职连坐desk reject细则。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "无硬性博士或发表数门槛：所有具备资格的投稿作者默认同意参与审稿",
+      "newcomer_summary": "✅ 未设硬性门槛或连坐拒稿条款，不卡新手",
+      "qual_badge": "默认审稿责任·无连坐"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3231,7 +3646,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者必须承担审稿任务；每轮分两阶段（Round 1早拒筛选 + Round 2深度审稿、Rebuttal及交互讨论）由TPC评审。"
+      "detail": "官方CFP未规定投稿作者必须承担审稿任务；每轮分两阶段（Round 1早拒筛选 + Round 2深度审稿、Rebuttal及交互讨论）由TPC评审。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3269,7 +3689,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者承担审稿任务。"
+      "detail": "官方CFP未规定投稿作者承担审稿任务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3308,7 +3733,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未要求投稿作者承担强制审稿任务（仅规定秋季轮给出One-Shot Revision意见的PC成员须在次年担任外部审稿人跟进修改稿）。2027年新增基于引言的初筛（Prescreening）环节。"
+      "detail": "官方CFP未要求投稿作者承担强制审稿任务（仅规定秋季轮给出One-Shot Revision意见的PC成员须在次年担任外部审稿人跟进修改稿）。2027年新增基于引言的初筛（Prescreening）环节。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3347,7 +3777,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制互惠审稿（有合格作者须提名1人），失职审稿人/AC全体合著者禁看意见，严重失职或违规用AI审稿连坐拒稿",
-      "detail": "NeurIPS 2026实行互惠审稿：每篇含合格作者的投稿须提名1名作者审稿（资格标准为在NeurIPS/ICLR/ICML/CVPR/ICCV/ECCV/ACL/EMNLP/AAAI/IJCAI/KDD/UAI/COLT/TMLR/JMLR等同行评审ML相关顶会/期刊有至少2篇一作或5篇合著正式论文，workshop不计）。实行“Responsible Reviewing & AC'ing”连坐机制：审稿人作者或AC作者未完成全部分配的审稿/元审任务前，其本人及所有合著者均无法查看自己投稿的审稿意见（最长锁至rebuttal结束前两天）；严重敷衍、失职或未经授权使用LLM审稿（官方在PDF嵌入隐藏水印排查，2026年连坐desk reject 550篇投稿）将在meta-review阶段对其本人投稿实施desk reject。"
+      "detail": "NeurIPS 2026实行互惠审稿：每篇含合格作者的投稿须提名1名作者审稿（资格标准为在NeurIPS/ICLR/ICML/CVPR/ICCV/ECCV/ACL/EMNLP/AAAI/IJCAI/KDD/UAI/COLT/TMLR/JMLR等同行评审ML相关顶会/期刊有至少2篇一作或5篇合著正式论文，workshop不计）。实行“Responsible Reviewing & AC'ing”连坐机制：审稿人作者或AC作者未完成全部分配的审稿/元审任务前，其本人及所有合著者均无法查看自己投稿的审稿意见（最长锁至rebuttal结束前两天）；严重敷衍、失职或未经授权使用LLM审稿（官方在PDF嵌入隐藏水印排查，2026年连坐desk reject 550篇投稿）将在meta-review阶段对其本人投稿实施desk reject。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "在 ML 相关主流顶会/顶刊有 ≥2 篇一作或 ≥5 篇合著正式论文（workshop 不计）",
+      "newcomer_summary": "✅ 仅含合格作者的投稿须提名 1 人；全员不达标不卡投稿",
+      "qual_badge": "2一作/5合著·新手可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3385,7 +3820,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制候补审稿义务（每篇须至少 1 名资深作者登记并注册 TPMS，否则可桌拒）",
-      "detail": "执行 Reserve Reviewer Policy：每篇投稿须至少由一名资深作者（PhD 毕业满 5 年或教职/实验室同等岗位）在投稿表登记并注册 TPMS（上传或提供 5–10 篇代表作链接），未遵守或提交敷衍审稿（low-effort reviews）均可能导致其关联投稿被桌拒。豁免情形：论文无资深作者；至少 1 名资深作者已是本届 RC 成员；或全部资深作者满足以下之一——SIGPLAN/SIGSOFT 新人（在 PLDI/POPL/OOPSLA/ICFP/ICSE/FSE/ISSTA 累计发表少于 3 篇）、2026–2028 年担任主要 SIGPLAN 会议主席、或截稿前至少 3 天获 RC 主席批准的特殊情况。同一人可担任多篇合著论文的候补审稿人。"
+      "detail": "执行 Reserve Reviewer Policy：每篇投稿须至少由一名资深作者（PhD 毕业满 5 年或教职/实验室同等岗位）在投稿表登记并注册 TPMS（上传或提供 5–10 篇代表作链接），未遵守或提交敷衍审稿（low-effort reviews）均可能导致其关联投稿被桌拒。豁免情形：论文无资深作者；至少 1 名资深作者已是本届 RC 成员；或全部资深作者满足以下之一——SIGPLAN/SIGSOFT 新人（在 PLDI/POPL/OOPSLA/ICFP/ICSE/FSE/ISSTA 累计发表少于 3 篇）、2026–2028 年担任主要 SIGPLAN 会议主席、或截稿前至少 3 天获 RC 主席批准的特殊情况。同一人可担任多篇合著论文的候补审稿人。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "capped",
+      "qual_summary": "资深作者须 PhD 毕业满 5 年或教职/实验室同等岗位，且 SIGPLAN/SIGSOFT 顶会累计 ≥3 篇",
+      "newcomer_summary": "⚠️ 全员无资深作者可豁免审稿，但每轮无资深作者稿件最多限投 2 篇（普通限 5 篇）",
+      "qual_badge": "须PhD满5年·无资深限2篇"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3424,7 +3864,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3463,7 +3908,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲（非匿名）",
@@ -3502,7 +3952,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3541,7 +3996,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者必须承担审稿任务（PC面向社区开放自荐）；每篇投稿由至少3名审稿人双盲评审。"
+      "detail": "官方CFP未规定投稿作者必须承担审稿任务（PC面向社区开放自荐）；每篇投稿由至少3名审稿人双盲评审。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3579,7 +4039,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "RE 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。"
+      "detail": "RE 2027 官方 CFP 未设置投稿作者强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3617,7 +4082,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "常规无强制审稿义务（仅极端超负荷时PC主席可按需从作者中招募初审人）",
-      "detail": "常规情况下不强制作者审稿；但 2026 年 10 月更新的 IEEE TCRTS 透明政策规定，仅当预计 PC 审稿负荷远超常态时，PC 主席可启动两轮评审并可从作者群体中招募额外审稿人协助第一轮评审。"
+      "detail": "常规情况下不强制作者审稿；但 2026 年 10 月更新的 IEEE TCRTS 透明政策规定，仅当预计 PC 审稿负荷远超常态时，PC 主席可启动两轮评审并可从作者群体中招募额外审稿人协助第一轮评审。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3656,7 +4126,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "2027新增互惠审稿：每篇须在全文截止前指定1名合格合著者作为潜在审稿人（无达标者须申请豁免）",
-      "detail": "RecSys 2027正式引入Reciprocal Reviewing：每篇投稿须在全文截止前指定1名合格共同作者作为潜在审稿人（资格要求：在推荐系统或ML/IR/DM/HCI等相关领域的认可会议/期刊发表至少1篇同行评审全文，或具备同等研究/审稿资历；已是当届PC成员者可直接提名）。若全员均不达标，须向PC主席申请豁免并获批准。PC主席将视投稿总量按需抽调被提名者审稿（被提名不必然派稿），并核验其资质。"
+      "detail": "RecSys 2027正式引入Reciprocal Reviewing：每篇投稿须在全文截止前指定1名合格共同作者作为潜在审稿人（资格要求：在推荐系统或ML/IR/DM/HCI等相关领域的认可会议/期刊发表至少1篇同行评审全文，或具备同等研究/审稿资历；已是当届PC成员者可直接提名）。若全员均不达标，须向PC主席申请豁免并获批准。PC主席将视投稿总量按需抽调被提名者审稿（被提名不必然派稿），并核验其资质。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "在推荐系统/ML/IR/DM/HCI 认可会议或期刊发表 ≥1 篇全文（或同等研究资历）",
+      "newcomer_summary": "✅ 全员不达标可向 PC 主席申请豁免（被提名者按需抽调，不必然派稿）",
+      "qual_badge": "≥1篇相关全文·可申豁免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3694,7 +4169,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "SAS 2026 CFP 及 SAS 2027 页面均未设置投稿作者强制审稿或候补审稿义务（SAS 2027 仅面向社区自愿征集 Artifact Evaluation 委员提名/自荐）。"
+      "detail": "SAS 2026 CFP 及 SAS 2027 页面均未设置投稿作者强制审稿或候补审稿义务（SAS 2027 仅面向社区自愿征集 Artifact Evaluation 委员提名/自荐）。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "混合（常规论文双盲，NEAT论文单盲）",
@@ -3733,7 +4213,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -3772,7 +4257,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。"
+      "detail": "官方 CFP 未规定投稿作者承担强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3811,7 +4301,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲（海报单盲）",
@@ -3850,7 +4345,12 @@
     "reviewer_duty": {
       "mandatory": null,
       "summary": "公开信息未见作者强制审稿或连坐条款，因SIAM官网页面受限，请以当届CFP为准",
-      "detail": "在已公开的SDM 2025/2026 CFP摘要及OpenReview元数据中未发现强制互惠审稿或连坐拒稿要求；鉴于SIAM官网完整CFP页面无法直接抓取核验，设mandatory为null，请以当届CFP为准。"
+      "detail": "在已公开的SDM 2025/2026 CFP摘要及OpenReview元数据中未发现强制互惠审稿或连坐拒稿要求；鉴于SIAM官网完整CFP页面无法直接抓取核验，设mandatory为null，请以当届CFP为准。",
+      "has_qual_threshold": null,
+      "newcomer_impact": "unknown",
+      "qual_summary": "公开信息未见强制审稿或审稿人资历要求（SIAM 官网页面受限，请以当届 CFP 为准）",
+      "newcomer_summary": "ℹ️ 未见新手限制，建议投稿前核对 SIAM 官网完整 CFP",
+      "qual_badge": "详见当届CFP"
     },
     "review_preprint": {
       "blind": "三盲",
@@ -3888,7 +4388,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3927,7 +4432,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制互惠审稿：每篇投稿须提名一名愿承担外部评审的作者（除特殊情况须有博士学位）",
-      "detail": "SIGCOMM 2027实行强制互惠审稿（Reciprocal Reviewers）：所有投稿必须在投稿表中指定一名愿意为大会提供外部评审的作者。该互惠审稿人不属于正式PC，但可能被指派审理与其投稿篇数同等数量的论文；除特殊情况外，互惠审稿人必须拥有博士学位（PhD）。"
+      "detail": "SIGCOMM 2027实行强制互惠审稿（Reciprocal Reviewers）：所有投稿必须在投稿表中指定一名愿意为大会提供外部评审的作者。该互惠审稿人不属于正式PC，但可能被指派审理与其投稿篇数同等数量的论文；除特殊情况外，互惠审稿人必须拥有博士学位（PhD）。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "strict_block",
+      "qual_summary": "除特殊情况外，互惠审稿人必须拥有博士学位（PhD），最多审与其投稿数同等篇数",
+      "newcomer_summary": "🚫 未设纯学生团队自动豁免，须属“特殊情况”另行说明",
+      "qual_badge": "审稿人须持PhD"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -3966,7 +4476,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "2027新增强制全员审稿承诺（投N篇最多审N篇，绝无例外）",
-      "detail": "2027 年新增硬性要求：所有合著者必须在 2027-01-29 22:00 UTC 前逐一在 Linklings 验证确认愿意为 SIGGRAPH 2027 技术论文项目担任审稿人（提交 N 篇论文的作者可能被要求审阅最多 N 篇）。任一合著者未按期确认、或后续未完成指派审稿任务，均直接导致投稿被 Desk Reject，绝无例外亦不延期。"
+      "detail": "2027 年新增硬性要求：所有合著者必须在 2027-01-29 22:00 UTC 前逐一在 Linklings 验证确认愿意为 SIGGRAPH 2027 技术论文项目担任审稿人（提交 N 篇论文的作者可能被要求审阅最多 N 篇）。任一合著者未按期确认、或后续未完成指派审稿任务，均直接导致投稿被 Desk Reject，绝无例外亦不延期。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "无博士学位或过往顶会篇数硬门槛：全员合著者（含博士生）在 Linklings 填专长并确认审稿承诺（投 N 最多审 N）",
+      "newcomer_summary": "✅ 不卡新手资历，但任一合著者逾期未确认或拒审将直接 Desk Reject",
+      "qual_badge": "全员审稿·不卡资历"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4005,7 +4520,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "Full Paper强制互惠审稿（每人最多提名2次/审10篇），极不负责任/AI审稿可致当届拒稿及未来SIGIR禁投",
-      "detail": "Full Paper Track每篇投稿须提名1名合格作者担任PC成员（已在当届接受PC邀请者可计入），每被提名1次预计审5篇，每人最多被提名2次（审最多10篇）。摘要截止后将核查被提名者在SIGIR或相关顶会（如CIKM、ECIR、EMNLP、WSDM、WWW、RecSys、SIGIR-AP、CCIR）的发表记录；若不合格或超额且团队无法改派，论文可能转入抽签池。严禁审稿人使用AI生成审稿意见；逾期、空洞、侮辱性或LLM生成的“极不负责任”审稿将上报SIGIR执委会，涉事作者当届SIGIR 2027投稿可被desk reject，并可能被禁止向未来SIGIR主办会议投稿。"
+      "detail": "Full Paper Track每篇投稿须提名1名合格作者担任PC成员（已在当届接受PC邀请者可计入），每被提名1次预计审5篇，每人最多被提名2次（审最多10篇）。摘要截止后将核查被提名者在SIGIR或相关顶会（如CIKM、ECIR、EMNLP、WSDM、WWW、RecSys、SIGIR-AP、CCIR）的发表记录；若不合格或超额且团队无法改派，论文可能转入抽签池。严禁审稿人使用AI生成审稿意见；逾期、空洞、侮辱性或LLM生成的“极不负责任”审稿将上报SIGIR执委会，涉事作者当届SIGIR 2027投稿可被desk reject，并可能被禁止向未来SIGIR主办会议投稿。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "strict_block",
+      "qual_summary": "须在 SIGIR / CIKM / ECIR / EMNLP / WSDM / WWW / RecSys 等指定相关顶会有发表记录（每人最多被提名 2 篇）",
+      "newcomer_summary": "🚫 摘要截止后核查发表记录；不合格或超额且无法改派可能转入抽签池",
+      "qual_badge": "审稿资格不合格进抽签"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4044,7 +4564,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须提名≥1名合格作者审稿（≥3篇顶会），投≥3篇者自动入池；失职连坐desk reject全部投稿且禁看意见",
-      "detail": "研究轨每篇投稿必须提名至少1名合格作者担任审稿人（资格为在KDD或相关会议发表至少3篇论文；若全员无达标者则提名最合适作者供PC审核）；此外，单轮署名≥3篇论文的作者可被自动注册为审稿人（已在KDD任审稿人/AC/SAC者除外）。若作者名单中有合格者却未提名，或被指定/自动拉入的审稿人未恰当履行审稿义务，将构成desk reject该人所共同署名全部论文的理由；若逾期未审，涉事作者及所有合著者在rebuttal期间将被锁闭、无法查看自己论文的审稿意见直至完成审稿。"
+      "detail": "研究轨每篇投稿必须提名至少1名合格作者担任审稿人（资格为在KDD或相关会议发表至少3篇论文；若全员无达标者则提名最合适作者供PC审核）；此外，单轮署名≥3篇论文的作者可被自动注册为审稿人（已在KDD任审稿人/AC/SAC者除外）。若作者名单中有合格者却未提名，或被指定/自动拉入的审稿人未恰当履行审稿义务，将构成desk reject该人所共同署名全部论文的理由；若逾期未审，涉事作者及所有合著者在rebuttal期间将被锁闭、无法查看自己论文的审稿意见直至完成审稿。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "capped",
+      "qual_summary": "须在 KDD 或相关顶会发表 ≥3 篇论文（单轮署名 ≥3 篇者自动入审稿池）",
+      "newcomer_summary": "⚠️ 全员不达标可提名最合适作者供 PC 审核，且无顶会发表记录新人每轮限投 1 篇（普通限 5 篇）",
+      "qual_badge": "须≥3篇顶会·新人限1篇"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4083,7 +4608,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制互惠审稿义务（2027 秋/冬周期新增，违规直接拒稿）",
-      "detail": "SIGMETRICS 2027 秋季与冬季截稿新增强制互惠审稿（Reciprocal Reviewing）要求：每篇投稿须提名 1 名资深共同作者（研究资历相当于助理教授及以上，且在相关领域顶会/期刊发表过至少 2 篇同行评审论文）担任审稿人。若存在合格共同作者却未提名，或被提名人未令人满意地履行审稿职责（如缺交或敷衍低质），对应投稿将被直接拒稿。仅共同作者中含现任 TPC 成员或全员无资深作者的投稿豁免。"
+      "detail": "SIGMETRICS 2027 秋季与冬季截稿新增强制互惠审稿（Reciprocal Reviewing）要求：每篇投稿须提名 1 名资深共同作者（研究资历相当于助理教授及以上，且在相关领域顶会/期刊发表过至少 2 篇同行评审论文）担任审稿人。若存在合格共同作者却未提名，或被提名人未令人满意地履行审稿职责（如缺交或敷衍低质），对应投稿将被直接拒稿。仅共同作者中含现任 TPC 成员或全员无资深作者的投稿豁免。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "资深合著者须具助理教授及以上资历，且在相关领域顶会/期刊发表 ≥2 篇",
+      "newcomer_summary": "✅ 全员无资深作者或含现任 TPC 成员时自动豁免",
+      "qual_badge": "助教+2篇顶会·新手可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4122,7 +4652,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "单轮投满3篇的作者可能被邀加入PC审稿，若拒绝邀请则当轮最后一篇投稿被desk reject",
-      "detail": "SIGMOD 2028不要求普通单篇投稿绑定审稿人，但针对高产作者设立条件触发式强制审稿条款：在同一周期内提交3篇论文的作者可能会收到加入PC担任审稿人的邀请；若该作者拒绝审稿邀请，其当轮提交的最后一篇（第3篇）论文将被直接desk reject。"
+      "detail": "SIGMOD 2028不要求普通单篇投稿绑定审稿人，但针对高产作者设立条件触发式强制审稿条款：在同一周期内提交3篇论文的作者可能会收到加入PC担任审稿人的邀请；若该作者拒绝审稿邀请，其当轮提交的最后一篇（第3篇）论文将被直接desk reject。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "no_threshold",
+      "qual_summary": "普通 1–2 篇投稿无审稿义务；仅单轮投满 3 篇的高产作者可能被邀加入 PC 审稿",
+      "newcomer_summary": "✅ 普通作者与新手团队完全不受审稿资格限制",
+      "qual_badge": "仅单轮投3篇触发审稿"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4160,7 +4695,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "SOSP 2026 官方 CFP 说明审稿主要由 PC 成员及有限外部审稿人完成，未要求投稿作者承担强制审稿或候补审稿义务。"
+      "detail": "SOSP 2026 官方 CFP 说明审稿主要由 PC 成员及有限外部审稿人完成，未要求投稿作者承担强制审稿或候补审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4199,7 +4739,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无强制审稿义务",
-      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务（审稿匹配可能使用 TPMS）。"
+      "detail": "官方 CFP 未要求投稿作者承担强制审稿义务（审稿匹配可能使用 TPMS）。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "轻量级双盲",
@@ -4237,7 +4782,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方 CFP 未设作者强制审稿义务。"
+      "detail": "官方 CFP 未设作者强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4275,7 +4825,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未规定投稿作者承担审稿任务。"
+      "detail": "官方CFP未规定投稿作者承担审稿任务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4314,7 +4869,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "强制后备审稿人义务（2026 新增，失职可桌拒该作者全稿）",
-      "detail": "SoCC 2026 新增强制“Reserve Reviewer”政策：每篇投稿须指定至少 1 名资深作者（获博士学位满 5 年及以上）登记为后备审稿人，并用同邮箱注册 TPMS（新用户须上传 5–10 篇既往论文），不合规可致桌拒。若后备审稿人被征召后表现“高度不负责任”（如无故拒审或使用 LLM 代审），PC 主席有权桌拒该人名下所有投稿并通报共同作者。仅全员无资深作者、已有资深作者任 PC、或全部资深作者属领域新人（顶会不足 3 篇）/担任相关顶会主席/提前 3 天获准例外者豁免。"
+      "detail": "SoCC 2026 新增强制“Reserve Reviewer”政策：每篇投稿须指定至少 1 名资深作者（获博士学位满 5 年及以上）登记为后备审稿人，并用同邮箱注册 TPMS（新用户须上传 5–10 篇既往论文），不合规可致桌拒。若后备审稿人被征召后表现“高度不负责任”（如无故拒审或使用 LLM 代审），PC 主席有权桌拒该人名下所有投稿并通报共同作者。仅全员无资深作者、已有资深作者任 PC、或全部资深作者属领域新人（顶会不足 3 篇）/担任相关顶会主席/提前 3 天获准例外者豁免。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "资深作者须获 PhD 满 5 年且在相关顶会发表 ≥3 篇（注册 TPMS）",
+      "newcomer_summary": "✅ 全员无资深作者，或资深作者属领域新人（顶会 <3 篇）均自动豁免",
+      "qual_badge": "PhD满5年+3篇·新手可免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4353,7 +4913,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP与投稿说明未对投稿作者设定强制审稿义务。"
+      "detail": "官方CFP与投稿说明未对投稿作者设定强制审稿义务。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "单盲",
@@ -4392,7 +4957,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须提名1名合格作者审稿（每人最多覆5篇，投≥3篇强制任PC）；失职连坐desk reject其全部投稿且未审完禁看自己意见",
-      "detail": "UAI 2027实行严格互惠审稿：(1) 每篇须提名1名合格作者担任审稿人或AC/SAC（资格要求：在UAI/ICML/NeurIPS/ICLR/AISTATS/JMLR/TMLR/CVPR/AAAI/IJCAI/AIJ/JAIR/KDD/COLT有至少1篇录用发表，依据OpenReview档案核定）；(2) 同一作者最多被5篇投稿提名为互惠审稿人；(3) 凡署名≥3篇投稿的作者强制在PC（审稿人/AC/SAC）或组委会任职；(4) 全员无达标者可申请豁免，但每人限豁免1次。若审稿人未能恰当履职，其作为作者署名的全部投稿均面临desk reject风险；且审稿人在完成所有分配评审前，无法查看自己投稿的审稿意见。"
+      "detail": "UAI 2027实行严格互惠审稿：(1) 每篇须提名1名合格作者担任审稿人或AC/SAC（资格要求：在UAI/ICML/NeurIPS/ICLR/AISTATS/JMLR/TMLR/CVPR/AAAI/IJCAI/AIJ/JAIR/KDD/COLT有至少1篇录用发表，依据OpenReview档案核定）；(2) 同一作者最多被5篇投稿提名为互惠审稿人；(3) 凡署名≥3篇投稿的作者强制在PC（审稿人/AC/SAC）或组委会任职；(4) 全员无达标者可申请豁免，但每人限豁免1次。若审稿人未能恰当履职，其作为作者署名的全部投稿均面临desk reject风险；且审稿人在完成所有分配评审前，无法查看自己投稿的审稿意见。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "capped",
+      "qual_summary": "须在 UAI/ICML/NeurIPS/ICLR/AISTATS/CVPR/AAAI/IJCAI/KDD 等有 ≥1 篇录用发表（每人限覆 5 篇）",
+      "newcomer_summary": "⚠️ 全员不达标可申请豁免，但每位作者仅享 1 次无合格审稿人豁免",
+      "qual_badge": "须≥1篇顶会·仅1次豁免"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4431,7 +5001,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "官方未设作者强制审稿义务或连坐机制",
-      "detail": "UIST 2026官方CFP与Author Guide未规定投稿作者必须担任审稿人或提名互惠审稿人，无审稿连坐惩罚机制。"
+      "detail": "UIST 2026官方CFP与Author Guide未规定投稿作者必须担任审稿人或提名互惠审稿人，无审稿连坐惩罚机制。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4470,7 +5045,12 @@
     "reviewer_duty": {
       "mandatory": false,
       "summary": "无作者强制审稿义务",
-      "detail": "官方CFP未要求投稿作者承担审稿义务（PC通过RMS系统公开征集自荐）。"
+      "detail": "官方CFP未要求投稿作者承担审稿义务（PC通过RMS系统公开征集自荐）。",
+      "has_qual_threshold": false,
+      "newcomer_impact": "none",
+      "qual_summary": "无需作者承担审稿义务，无审稿人资历要求",
+      "newcomer_summary": "✅ 对新手/学生团队无任何审稿资格门槛",
+      "qual_badge": ""
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4509,7 +5089,12 @@
     "reviewer_duty": {
       "mandatory": null,
       "summary": "公开指南未明确规定作者强制审稿义务或连坐机制，请以当届IMWUT/PCS政策为准",
-      "detail": "UbiComp官网与公开可查的IMWUT流程说明中未见强制互惠审稿或拒稿连坐条款，但因ACM DL完整IMWUT作者指南页面无法直接抓取全文，是否含软性审稿承诺请以当届PCS提交表单为准。"
+      "detail": "UbiComp官网与公开可查的IMWUT流程说明中未见强制互惠审稿或拒稿连坐条款，但因ACM DL完整IMWUT作者指南页面无法直接抓取全文，是否含软性审稿承诺请以当届PCS提交表单为准。",
+      "has_qual_threshold": null,
+      "newcomer_impact": "unknown",
+      "qual_summary": "公开信息未见强制审稿或审稿人资历要求（请以当届 IMWUT/PCS 说明为准）",
+      "newcomer_summary": "ℹ️ 未见新手限制，请以当届 IMWUT/PCS 表单为准",
+      "qual_badge": "详见IMWUT/PCS"
     },
     "review_preprint": {
       "blind": "双盲",
@@ -4548,7 +5133,12 @@
     "reviewer_duty": {
       "mandatory": true,
       "summary": "每篇须提名≥1名合格作者入Light Load Reviewer池；违约将扣减所有合著者年度投稿额度1篇",
-      "detail": "每篇投稿须从作者中提名至少1名合格审稿人（要求此前在SIGMOD、VLDB、ICDE、EDBT或CIDR发表至少2篇研究论文；若全员均未达标，则提名最接近条件的作者供EiC考量）。主编按需从中抽调担任Light Load Reviewer（每月最多审1篇，每篇投稿累计最多审3篇；多次被提名者可能分配更多）。若被提名者未按期提供资质/时间信息，或未在截止前提交非敷衍的高质量审稿意见，该论文所有共同作者的年度投稿上限各扣减1篇；再犯或严重违约将由EiC施加更重处罚。"
+      "detail": "每篇投稿须从作者中提名至少1名合格审稿人（要求此前在SIGMOD、VLDB、ICDE、EDBT或CIDR发表至少2篇研究论文；若全员均未达标，则提名最接近条件的作者供EiC考量）。主编按需从中抽调担任Light Load Reviewer（每月最多审1篇，每篇投稿累计最多审3篇；多次被提名者可能分配更多）。若被提名者未按期提供资质/时间信息，或未在截止前提交非敷衍的高质量审稿意见，该论文所有共同作者的年度投稿上限各扣减1篇；再犯或严重违约将由EiC施加更重处罚。",
+      "has_qual_threshold": true,
+      "newcomer_impact": "exempt",
+      "qual_summary": "曾在 SIGMOD / VLDB / ICDE / EDBT / CIDR 发表 ≥2 篇研究论文",
+      "newcomer_summary": "✅ 全员未达标时提名最接近条件的作者供主编考量，不直接拒稿",
+      "qual_badge": "≥2篇DB顶会·不达标择优报备"
     },
     "review_preprint": {
       "blind": "单盲",

@@ -580,7 +580,8 @@
       domain: "ALL",     // ALL | DS | ...
       policy: {
         cap: "ALL",      // ALL | yes | no
-        reviewer: "ALL", // ALL | yes | no
+        qual: "ALL",     // ALL | yes (设审稿人资历门槛) | no (无资历门槛)
+        newcomer: "ALL", // ALL | blocked (无达标者会卡/抽签/限投) | friendly (不卡新手)
         sponsor: "ALL",  // ALL | yes | no
         blind: "ALL"     // ALL | double | non_double
       },
@@ -614,8 +615,13 @@
       if (dim === "cap") {
         return val === "yes" ? p.submission_cap?.has_limit === true : p.submission_cap?.has_limit === false;
       }
-      if (dim === "reviewer") {
-        return val === "yes" ? p.reviewer_duty?.mandatory === true : p.reviewer_duty?.mandatory === false;
+      if (dim === "qual") {
+        return val === "yes" ? p.reviewer_duty?.has_qual_threshold === true : p.reviewer_duty?.has_qual_threshold === false;
+      }
+      if (dim === "newcomer") {
+        const imp = p.reviewer_duty?.newcomer_impact;
+        if (val === "blocked") return imp === "strict_block" || imp === "capped";
+        if (val === "friendly") return imp === "exempt" || imp === "no_threshold" || imp === "none";
       }
       if (dim === "sponsor") {
         return val === "yes" ? p.sponsor_eligibility?.needs_sponsor === true : p.sponsor_eligibility?.needs_sponsor === false;
@@ -628,7 +634,7 @@
     }
 
     function matchesAllPolicies(item, ignoreDim = null) {
-      for (const dim of ["cap", "reviewer", "sponsor", "blind"]) {
+      for (const dim of ["cap", "qual", "newcomer", "sponsor", "blind"]) {
         if (dim === ignoreDim) continue;
         if (!matchesPolicyDim(item, dim, state.policy[dim])) return false;
       }
@@ -649,7 +655,7 @@
       if (state.favOnly && !favSet.has(item.abbrShort)) return false;
       if (state.search) {
         const q = state.search.toLowerCase();
-        const pTxt = item.policy ? `${item.policy.highlights?.join(" ")} ${item.policy.submission_cap?.summary} ${item.policy.sponsor_eligibility?.summary} ${item.policy.reviewer_duty?.summary}` : "";
+        const pTxt = item.policy ? `${item.policy.highlights?.join(" ")} ${item.policy.submission_cap?.summary} ${item.policy.sponsor_eligibility?.summary} ${item.policy.reviewer_duty?.qual_summary} ${item.policy.reviewer_duty?.newcomer_summary} ${item.policy.reviewer_duty?.summary}` : "";
         const hay = `${item.abbr} ${item.full} ${item.catFull} ${item.place} ${item.round} ${item.note} ${item.pub} ${pTxt}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -859,8 +865,26 @@
         });
       });
 
-      // Combinable tri-state policy filter controls (supports filtering WITH or WITHOUT each restriction)
+      // Combinable tri-state policy filter controls (focus on reviewer qualifications & newcomer impact)
       const polGroups = [
+        {
+          dim: "qual",
+          label: "🎓 审稿人资历",
+          options: [
+            { val: "ALL", text: "不限" },
+            { val: "yes", text: "设门槛" },
+            { val: "no", text: "无门槛" }
+          ]
+        },
+        {
+          dim: "newcomer",
+          label: "🌱 纯新手/无达标者",
+          options: [
+            { val: "ALL", text: "不限" },
+            { val: "blocked", text: "会卡/限投" },
+            { val: "friendly", text: "不卡新手" }
+          ]
+        },
         {
           dim: "cap",
           label: "🔢 限投篇数",
@@ -868,15 +892,6 @@
             { val: "ALL", text: "不限" },
             { val: "yes", text: "有限" },
             { val: "no", text: "无限" }
-          ]
-        },
-        {
-          dim: "reviewer",
-          label: "⚖️ 强制审稿",
-          options: [
-            { val: "ALL", text: "不限" },
-            { val: "yes", text: "强制" },
-            { val: "no", text: "免审" }
           ]
         },
         {
@@ -946,8 +961,16 @@
         const capTag = (p.highlights || []).find(h => h.includes("限") || h.includes("篇") || h.includes("权重")) || "有限投篇数";
         tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">🔢 ${esc(capTag)}</span>`);
       }
-      if (p.reviewer_duty?.mandatory === true) {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-a">⚖️ 强制审稿</span>`);
+      const rd = p.reviewer_duty || {};
+      const imp = rd.newcomer_impact;
+      if (imp === "strict_block") {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">🚫 ${esc(rd.qual_badge || "硬卡审稿资历")}</span>`);
+      } else if (imp === "capped") {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">⚠️ ${esc(rd.qual_badge || "无资格限投")}</span>`);
+      } else if (imp === "exempt") {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-b">🎓 ${esc(rd.qual_badge || "设资历·新手可免")}</span>`);
+      } else if (imp === "no_threshold") {
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-neutral">👤 ${esc(rd.qual_badge || "须审稿·不卡资历")}</span>`);
       }
       const bl = p.review_preprint?.blind || "";
       if (bl.includes("单盲") || bl.includes("非匿名")) {
@@ -959,57 +982,61 @@
     function renderPolicyOverviewStrip(ovList) {
       const container = document.getElementById("policyOverviewStrip");
       if (!container) return;
-      const cards = [
-        {
-          dim: "cap",
-          icon: "🔢",
-          title: "投稿篇数上限",
-          yesLabel: "有限投",
-          noLabel: "无限投",
-          yesCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "yes"))).total,
-          noCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "no"))).total,
-          desc: "如 ATC 限2篇、EuroSys/LICS 限3篇、SIGKDD/CAV 限5篇、SIGCOMM/IJCAI 限8篇、ICALP 分数限投",
-          yesCls: "badge-estimated"
-        },
-        {
-          dim: "reviewer",
-          icon: "⚖️",
-          title: "强制审稿 / 连坐机制",
-          yesLabel: "须审稿",
-          noLabel: "免审稿",
-          yesCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "reviewer", "yes"))).total,
-          noCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "reviewer", "no"))).total,
-          desc: "如 ICML、NeurIPS、SIGGRAPH 2027、MICCAI、SIGMETRICS、VLDB、OOPSLA、SIGCOMM 等违约拒稿或扣额度",
-          yesCls: "badge-a"
-        },
-        {
-          dim: "sponsor",
-          icon: "🛡️",
-          title: "论文担保人背书",
-          yesLabel: "需担保",
-          noLabel: "免担保",
-          yesCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "yes"))).total,
-          noCount: uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "no"))).total,
-          desc: "ACL / EMNLP（ARR 2026.10+ 新政）：每篇须绑定 1 名合格服务贡献者担保背书，否则进入抽签池",
-          yesCls: "badge-urgent"
-        }
-      ];
-      container.innerHTML = cards.map(c => `
+      const capYes = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "yes"))).total;
+      const capNo = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "no"))).total;
+      const qualBlocked = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "newcomer", "blocked"))).total;
+      const qualExempt = uniqueConfStats(ovList.filter(x => x.policy?.reviewer_duty?.newcomer_impact === "exempt")).total;
+      const qualNo = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "qual", "no"))).total;
+      const sponYes = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "yes"))).total;
+      const sponNo = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "no"))).total;
+
+      container.innerHTML = `
         <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
           <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${c.icon} ${c.title}</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${c.desc}</p>
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">🎓 审稿人资历门槛与新手豁免</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">区分真正卡/限新手团队（如 SIGCOMM 须PhD、ACL/SIGIR 抽签、ICML/KDD/LICS 新人限1篇）与设门槛但全员不达标可豁免（如 ECML-PKDD、CAV、NeurIPS）</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <button type="button" data-jump-pdim="${c.dim}" data-jump-pval="yes" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition ${c.yesCls}">${c.yesLabel} ${c.yesCount} 个 →</button>
-            <button type="button" data-jump-pdim="${c.dim}" data-jump-pval="no" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">${c.noLabel} ${c.noCount} 个 →</button>
+            <button type="button" data-jump-preset="newcomer_blocked" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-urgent">卡/限新手 ${qualBlocked} →</button>
+            <button type="button" data-jump-preset="qual_exempt" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-b">设门槛可免 ${qualExempt} →</button>
+            <button type="button" data-jump-preset="qual_none" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">无资历门槛 ${qualNo} →</button>
           </div>
         </div>
-      `).join("");
-      container.querySelectorAll("[data-jump-pdim]").forEach(btn => {
+
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">🔢 投稿篇数上限</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">如 ATC 限2篇、EuroSys/LICS 限3篇、SIGKDD/CAV 限5篇、SIGCOMM/IJCAI 限8篇、ICALP 分数限投</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button type="button" data-jump-preset="cap_yes" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-estimated">有限投 ${capYes} 个 →</button>
+            <button type="button" data-jump-preset="cap_no" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">无限投 ${capNo} 个 →</button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">🛡️ 论文担保人背书</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">ACL / EMNLP（ARR 2026.10+ 新政）：每篇须绑定 1 名合格服务贡献者担保背书，否则进入抽签池</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button type="button" data-jump-preset="sponsor_yes" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-urgent">需担保 ${sponYes} 个 →</button>
+            <button type="button" data-jump-preset="sponsor_no" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">免担保 ${sponNo} 个 →</button>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-jump-preset]").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.policy = { cap: "ALL", reviewer: "ALL", sponsor: "ALL", blind: "ALL" };
-          state.policy[btn.dataset.jumpPdim] = btn.dataset.jumpPval;
+          state.policy = { cap: "ALL", qual: "ALL", newcomer: "ALL", sponsor: "ALL", blind: "ALL" };
+          const pre = btn.dataset.jumpPreset;
+          if (pre === "newcomer_blocked") state.policy.newcomer = "blocked";
+          else if (pre === "qual_exempt") { state.policy.qual = "yes"; state.policy.newcomer = "friendly"; }
+          else if (pre === "qual_none") state.policy.qual = "no";
+          else if (pre === "cap_yes") state.policy.cap = "yes";
+          else if (pre === "cap_no") state.policy.cap = "no";
+          else if (pre === "sponsor_yes") state.policy.sponsor = "yes";
+          else if (pre === "sponsor_no") state.policy.sponsor = "no";
           state.month = 0;
           state.domain = "ALL";
           navigateView("timeline");
@@ -1439,6 +1466,16 @@
       return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">ℹ️ 详见官网</span>`;
     }
 
+    function reviewerQualBadge(rd) {
+      const imp = rd?.newcomer_impact;
+      if (imp === "strict_block") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-urgent shrink-0">🚫 硬卡资历/抽签</span>`;
+      if (imp === "capped") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-estimated shrink-0">⚠️ 不达标限投/限次</span>`;
+      if (imp === "exempt") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-confirmed shrink-0">✅ 设门槛·新手可免</span>`;
+      if (imp === "no_threshold") return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">👤 须审稿·不卡资历</span>`;
+      if (imp === "none") return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-confirmed shrink-0">✅ 无资历门槛</span>`;
+      return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">ℹ️ 详见官网</span>`;
+    }
+
     function renderPolicyCardSection(p) {
       if (!p) {
         return `<div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">暂未加载到该会议的详细投稿政策，请点击下方链接查阅会议官方 CFP。</div>`;
@@ -1449,11 +1486,29 @@
         return `<span class="text-xs px-2 py-0.5 rounded-full font-medium ${isWarn ? 'badge-estimated' : 'badge-neutral'}">${esc(tag)}</span>`;
       }).join("");
 
+      const rd = p.reviewer_duty || {};
+      const qualCalloutHtml = (rd.qual_summary || rd.newcomer_summary) ? `
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-2.5 space-y-1 text-xs">
+          ${rd.qual_summary ? `<div><span class="text-[var(--muted-foreground)]">资历门槛：</span><strong class="text-[var(--foreground)]">${esc(rd.qual_summary)}</strong></div>` : ""}
+          ${rd.newcomer_summary ? `<div><span class="text-[var(--muted-foreground)]">全员不达标：</span><span class="font-medium text-[var(--foreground)]">${esc(rd.newcomer_summary)}</span></div>` : ""}
+        </div>
+      ` : "";
+
       const blocks = [
+        {
+          icon: "🎓",
+          title: "审稿人资格与新手豁免",
+          badge: reviewerQualBadge(rd),
+          extraHtml: qualCalloutHtml,
+          summary: rd.summary,
+          detail: rd.detail,
+          emphasis: rd.newcomer_impact === "strict_block" || rd.newcomer_impact === "capped"
+        },
         {
           icon: "🔢",
           title: "投稿篇数上限",
           badge: policyStatusBadge(p.submission_cap?.has_limit, "有篇数上限", "无硬性上限"),
+          extraHtml: "",
           summary: p.submission_cap?.summary,
           detail: p.submission_cap?.detail,
           emphasis: p.submission_cap?.has_limit === true
@@ -1462,22 +1517,16 @@
           icon: "🛡️",
           title: "担保人 / 准入资格",
           badge: policyStatusBadge(p.sponsor_eligibility?.needs_sponsor, "需担保/背书", "无需担保人"),
+          extraHtml: "",
           summary: p.sponsor_eligibility?.summary,
           detail: p.sponsor_eligibility?.detail,
           emphasis: p.sponsor_eligibility?.needs_sponsor === true
         },
         {
-          icon: "⚖️",
-          title: "强制审稿义务与连坐",
-          badge: policyStatusBadge(p.reviewer_duty?.mandatory, "强制审稿", "无强制义务"),
-          summary: p.reviewer_duty?.summary,
-          detail: p.reviewer_duty?.detail,
-          emphasis: p.reviewer_duty?.mandatory === true
-        },
-        {
           icon: "🙈",
           title: "盲审机制与预印本 (arXiv)",
           badge: `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">${esc(p.review_preprint?.blind || "双盲")}</span>`,
+          extraHtml: "",
           summary: p.review_preprint?.summary,
           detail: p.review_preprint?.detail,
           emphasis: false
@@ -1486,6 +1535,7 @@
           icon: "🔒",
           title: "作者名单锁定与重投冷静期",
           badge: "",
+          extraHtml: "",
           summary: p.author_resubmission?.summary,
           detail: p.author_resubmission?.detail,
           emphasis: false
@@ -1494,6 +1544,7 @@
           icon: "🎫",
           title: "参会注册、开源制品与 AI 政策",
           badge: "",
+          extraHtml: "",
           summary: p.attendance_misc?.summary,
           detail: p.attendance_misc?.detail,
           emphasis: false
@@ -1514,7 +1565,7 @@
                   <span class="text-xs font-bold text-[var(--foreground)]">${b.icon} ${b.title}</span>
                   ${b.badge}
                 </div>
-                <p class="text-xs font-semibold text-[var(--foreground)] leading-snug">${esc(b.summary || "详见官网 CFP")}</p>
+                ${b.extraHtml || `<p class="text-xs font-semibold text-[var(--foreground)] leading-snug">${esc(b.summary || "详见官网 CFP")}</p>`}
                 ${b.detail ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(b.detail)}</p>` : ""}
               </div>
             `).join("")}
@@ -1619,7 +1670,7 @@
     }
 
     function exportCSV(items) {
-      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","限投上限","担保与准入资格","强制审稿义务","盲审与预印本","作者锁定与重投","参会与AI政策","官网","CFP依据"];
+      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","审稿人资历门槛","全员不达标后果","限投上限","担保与准入资格","盲审与预印本","作者锁定与重投","参会与AI政策","官网","CFP依据"];
       const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [header.map(q).join(",")];
       for (const x of items) {
@@ -1627,10 +1678,10 @@
         lines.push([
           x.abbr, x.full, `CCF-${x.rank}`, x.catFull, x.deadline, x.abs, x.tz,
           x.confirmed ? "2027已确认" : "往年参考", x.round, x.confYear, x.confDate, x.place,
+          p.reviewer_duty?.qual_summary || "", p.reviewer_duty?.newcomer_summary || "",
           p.submission_cap?.summary || "", p.sponsor_eligibility?.summary || "",
-          p.reviewer_duty?.summary || "", p.review_preprint?.summary || "",
-          p.author_resubmission?.summary || "", p.attendance_misc?.summary || "",
-          x.link, p.cfp_url || ""
+          p.review_preprint?.summary || "", p.author_resubmission?.summary || "",
+          p.attendance_misc?.summary || "", x.link, p.cfp_url || ""
         ].map(q).join(","));
       }
       triggerDownload("ccf_ab_jan_may_2027.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
@@ -1748,7 +1799,7 @@
       state.status = "ALL";
       state.month = 0;
       state.domain = "ALL";
-      state.policy = { cap: "ALL", reviewer: "ALL", sponsor: "ALL", blind: "ALL" };
+      state.policy = { cap: "ALL", qual: "ALL", newcomer: "ALL", sponsor: "ALL", blind: "ALL" };
       state.favOnly = false;
       state.sort = "date_asc";
       document.getElementById("searchInput").value = "";
