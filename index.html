@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 年 1–5 月 CCF A/B 类会议截稿看板</title>
+  <meta name="description" content="2027 年 1–5 月 CCF 第七版（2026）A/B 类国际学术会议截稿可视化看板，支持时间轴、月历、表格三视图与北京时间换算、CSV/.ics 导出。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='26'%3ECCF%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #334155;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #e11d48;
+      --chart-2: #2563eb;
+      --chart-3: #0d9488;
+      --chart-4: #7c3aed;
+      --chart-5: #d97706;
+      --chart-6: #0284c7;
+    }
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #131c31;
+      --sidebar: #0f172a;
+      --border: #1e293b;
+      --card-border: #243247;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #cbd5e1;
+      --accent: #1e3a8a;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #fb7185;
+      --chart-2: #60a5fa;
+      --chart-3: #2dd4bf;
+      --chart-4: #a78bfa;
+      --chart-5: #fbbf24;
+      --chart-6: #38bdf8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    .badge-a {
+      background: color-mix(in srgb, var(--chart-1) 15%, transparent);
+      color: var(--chart-1);
+      border: 1px solid color-mix(in srgb, var(--chart-1) 35%, transparent);
+    }
+    .badge-b {
+      background: color-mix(in srgb, var(--chart-2) 15%, transparent);
+      color: var(--chart-2);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 35%, transparent);
+    }
+    .badge-confirmed {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .badge-estimated {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border: 1px dashed color-mix(in srgb, var(--warning) 48%, transparent);
+    }
+    .badge-urgent {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .badge-neutral {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--card-border);
+    }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-idle {
+      background: var(--card);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    .pill-idle:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .cal-pill-a {
+      background: color-mix(in srgb, var(--chart-1) 14%, transparent);
+      color: var(--foreground);
+      border-left: 3px solid var(--chart-1);
+    }
+    .cal-pill-b {
+      background: color-mix(in srgb, var(--chart-2) 14%, transparent);
+      color: var(--foreground);
+      border-left: 3px solid var(--chart-2);
+    }
+    .cal-pill-est {
+      border-style: dashed;
+      border-width: 1px 1px 1px 3px;
+      border-top-color: var(--card-border);
+      border-right-color: var(--card-border);
+      border-bottom-color: var(--card-border);
+      opacity: 0.9;
+    }
+    .bar-hover:hover { filter: brightness(1.08); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">2027 年 1–5 月 CCF A/B 类会议截稿看板</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full font-medium badge-confirmed">CCF 第七版 (2026)</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          基准日期 <span id="baseDateText" class="font-mono text-[var(--foreground)]">2026-12-24</span> · 融合 CCF 官方目录、ccfddl（2026-12-23）与 2027 官网 CFP · 明确区分「2027 已确认」与「往年规律预计」
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnTheme" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer" title="切换浅色/深色主题">
+          🌙 深色
+        </button>
+        <button id="btnExportCsv" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+          导出 CSV
+        </button>
+        <button id="btnExportIcs" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+          导出日历 (.ics)
+        </button>
+        <button id="btnReset" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+          重置筛选
+        </button>
+        <a href="https://github.com/MySinkhub/ccf-2027-deadlines" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
+          GitHub ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="统计概览">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
+        <div class="text-xs text-[var(--muted-foreground)]">当前匹配会议（去重）</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpiConfs" class="text-2xl font-bold tabular-nums text-[var(--foreground)]">--</span>
+          <span id="kpiRounds" class="text-xs text-[var(--muted-foreground)] tabular-nums">共 -- 个截稿轮次</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
+        <div class="text-xs text-[var(--muted-foreground)]">CCF 等级构成（去重会议）</div>
+        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+          <span id="kpiA" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-a tabular-nums">A 类 --</span>
+          <span id="kpiB" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-b tabular-nums">B 类 --</span>
+        </div>
+        <div class="mt-2 h-1.5 w-full rounded-full overflow-hidden bg-[var(--secondary)] flex">
+          <div id="kpiBarA" class="h-full transition-all" style="background: var(--chart-1); width: 30%;"></div>
+          <div id="kpiBarB" class="h-full transition-all" style="background: var(--chart-2); width: 70%;"></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between">
+        <div class="text-xs text-[var(--muted-foreground)]">截稿日期确认度（按轮次）</div>
+        <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+          <span id="kpiConfStatus" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-confirmed tabular-nums">已确认 --</span>
+          <span id="kpiEstStatus" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-estimated tabular-nums">往年参考 --</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)] truncate" id="kpiConfirmHint">5 月会议 CFP 多在 1–3 月发布</div>
+      </div>
+
+      <button id="kpiNextCard" type="button" class="text-left bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-3.5 flex flex-col justify-between transition cursor-pointer">
+        <div class="flex items-center justify-between gap-2 w-full">
+          <span class="text-xs text-[var(--muted-foreground)]">最近已确认截稿</span>
+          <span id="kpiNextCountdown" class="text-xs font-semibold px-2 py-0.5 rounded-md badge-urgent tabular-nums">--</span>
+        </div>
+        <div class="mt-1.5 flex items-baseline justify-between gap-2 w-full min-w-0">
+          <span id="kpiNextTitle" class="text-base font-bold text-[var(--foreground)] truncate">--</span>
+          <span id="kpiNextDate" class="text-xs font-mono text-[var(--muted-foreground)] shrink-0 tabular-nums">--</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Visual Charts Panel -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <!-- Monthly Stacked Bar Chart (SVG) -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between min-w-0">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">1–5 月截稿轮次分布</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击月份柱条可快速联动筛选</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>A 类</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-2)"></span>B 类</span>
+          </div>
+        </div>
+        <div id="monthChartWrap" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Domain Breakdown -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 min-w-0">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">10 大专业领域分布（去重会议数）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击任意领域切换筛选 · 已按当前等级与状态条件实时统计</p>
+          </div>
+          <button id="btnClearDomain" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer shrink-0">清除领域</button>
+        </div>
+        <div id="domainChartWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <!-- Primary row -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[200px]">
+          <input id="searchInput" type="search" placeholder="搜索会议简称、全称、地点或备注（如 ICML / SIGMOD / Hong Kong）..."
+            class="w-full text-xs sm:text-sm px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <!-- Rank selector -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="CCF 等级">
+          <button data-rank="ALL" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部 A/B</button>
+          <button data-rank="A" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-A</button>
+          <button data-rank="B" class="rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">CCF-B</button>
+        </div>
+
+        <!-- Status selector -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="确认状态">
+          <button data-status="ALL" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">全部</button>
+          <button data-status="confirmed" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">2027 已确认</button>
+          <button data-status="estimated" class="status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">往年参考</button>
+        </div>
+
+        <!-- Favorites toggle -->
+        <button id="btnFavOnly" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border pill-idle transition cursor-pointer whitespace-nowrap">
+          ★ 收藏 (<span id="favCount">0</span>)
+        </button>
+
+        <!-- Mobile secondary filter toggle -->
+        <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">
+          月份/领域筛选 ▾
+        </button>
+      </div>
+
+      <!-- Secondary row: Months & Domains -->
+      <div id="secondaryFilters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">月份:</span>
+          <div id="monthChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">领域:</span>
+          <div id="domainChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View Tabs & Result Meta -->
+    <section class="flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--card)] text-xs overflow-x-auto whitespace-nowrap" role="tablist">
+        <button data-view="timeline" class="view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer">📅 时间轴视图</button>
+        <button data-view="calendar" class="view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer">🗓️ 1–5 月历视图</button>
+        <button data-view="table" class="view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer">📋 完整表格</button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+        <span id="resultMeta" class="tabular-nums">显示 -- 条截稿记录</span>
+        <label id="sortWrap" class="inline-flex items-center gap-1.5">
+          <span>排序:</span>
+          <select id="sortSelect" class="text-xs px-2 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+            <option value="date_asc">截稿日期 ↑（最早优先）</option>
+            <option value="rank_date">CCF 等级（A 优先）</option>
+            <option value="confirmed_first">已确认优先</option>
+            <option value="abbr_asc">会议简称 A–Z</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Main Content Views -->
+    <main id="mainStage" class="min-w-0">
+      <div id="viewTimeline" class="space-y-5"></div>
+      <div id="viewCalendar" class="hidden space-y-3"></div>
+      <div id="viewTable" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden"></div>
+    </main>
+
+    <!-- Methodology & Exclusion Notes -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-2">
+      <details>
+        <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">
+          数据口径、核验说明与已排除会议清单（点击展开）
+        </summary>
+        <div class="mt-3 space-y-2 leading-relaxed">
+          <p><strong class="text-[var(--foreground)]">1. 等级标准：</strong>严格依据中国计算机学会官网发布的 <strong>第七版《中国计算机学会推荐国际学术会议和期刊目录》（2026 年 3 月 31 日正式版，4 月 9 日勘误更新）</strong>。第七版中 ICLR 为 AI A 类、IJCAI 调整为 AI B 类、USENIX ATC 更名为 ACM SIGOPS ATC。</p>
+          <p><strong class="text-[var(--foreground)]">2. 截稿日期来源：</strong>综合 <code>ccfddl/ccf-deadlines</code>（同步至 2026-12-23）与 2027 官网 CFP 补充核验（已补全 KDD 2027 第 2 轮、CRYPTO 2027、FM 2027、CogSci 2027、I3D 2027、SGP 2027 双轮、PODC 2027、ICALP 2027 Track A、ICWS 2027、EMSOFT 2027、CODES+ISSS 2027）。</p>
+          <p><strong class="text-[var(--foreground)]">3. 「往年参考」说明：</strong>由于截至 2026 年 12 月底，4–5 月（尤其是 5 月）的多数会议尚未发布 2027 正式 CFP，看板根据 2025/2026 年同一轮次日期映射为参考位置并标注虚线标签，投稿前请务必以会议官网为准。对于多轮投稿会议（如 VLDB、SIGMOD、CCS、ESORICS、CHES、SGP、UbiComp/IMWUT），1–5 月内的各轮次均独立呈现。</p>
+          <p><strong class="text-[var(--foreground)]">4. 已核实并排除的 CCF A/B 会议（不在 2027 年 1–5 月截稿）：</strong>
+            <strong>ECCV</strong>、<strong>PPSN</strong>（偶数双年会，下届为 2028）；
+            <strong>GROUP</strong>（下届 2029，截稿在 2027 下半年）；
+            <strong>ICSE</strong>（2027/2028 起改回夏季 6 月单轮）；
+            <strong>PODS</strong>（6 月/12 月）；
+            <strong>Middleware</strong>（12 月/6 月）；
+            <strong>CGO</strong>（6 月/9 月）；
+            <strong>ICCD</strong>（6 月）；
+            <strong>AAMAS</strong>、<strong>NAACL</strong>、<strong>ICS</strong>（2027 届截稿已于 2026 年底结束）；
+            <strong>CSCW</strong>（已切换为 PACM HCI 持续滚动审稿制，无固定单一截稿日）。
+          </p>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" style="background: rgba(0,0,0,0.55);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 id="modalTitle" class="text-lg font-bold text-[var(--foreground)]"></h3>
+            <span id="modalRank" class="text-xs px-2 py-0.5 rounded-md font-semibold"></span>
+            <span id="modalStatus" class="text-xs px-2 py-0.5 rounded-md font-semibold"></span>
+          </div>
+          <p id="modalFullName" class="text-xs text-[var(--muted-foreground)] leading-snug"></p>
+        </div>
+        <button id="btnCloseModal" type="button" class="text-sm px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modalBody" class="space-y-3 text-xs sm:text-sm"></div>
+
+      <div id="modalActions" class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]"></div>
+    </div>
+  </div>
+
+  <script>
+    // Domain metadata (CCF 7th Edition 2026)
+    const DOMAINS = {
+      DS: { short: "体系结构/并行/存储", full: "计算机体系结构/并行与分布计算/存储系统" },
+      NW: { short: "计算机网络", full: "计算机网络" },
+      SC: { short: "网络与信息安全", full: "网络与信息安全" },
+      SE: { short: "软件工程/系统/语言", full: "软件工程/系统软件/程序设计语言" },
+      DB: { short: "数据库/数据挖掘/检索", full: "数据库/数据挖掘/内容检索" },
+      CT: { short: "计算机科学理论", full: "计算机科学理论" },
+      CG: { short: "图形学与多媒体", full: "计算机图形学与多媒体" },
+      AI: { short: "人工智能", full: "人工智能" },
+      HI: { short: "人机交互与普适计算", full: "人机交互与普适计算" },
+      MX: { short: "交叉/综合/新兴", full: "交叉/综合/新兴" }
+    };
+    const DOMAIN_ORDER = ["DS","SE","SC","CG","DB","AI","CT","NW","HI","MX"];
+    const MONTHS = [1, 2, 3, 4, 5];
+    const BASE_TODAY = "2026-12-24";
+
+    // Verified dataset: [id, abbr, full, rank, cat, deadline, abstract, confirmed(1/0), tz, confYear, confDate, place, round, note, refDate, link, dblp, pub]
+    const RAW_ROWS = [
+      [1,"VLDB","International Conference on Very Large Data Bases","A","DB","2027-01-01","2026-12-25",1,"PT",2027,"August 23 - August 27, 2027","Athens, Greece","1月滚动轮","","","https://www.vldb.org/2027/","http://dblp.uni-trier.de/db/conf/vldb/","Morgan Kaufmann/ACM"],
+      [2,"ACL","Annual Meeting of the Association for Computational Linguistics","A","AI","2027-01-04","",1,"UTC-12",2027,"August 20-22, 2027","Kyoto, Japan","ARR 截稿","ARR Submission","","https://2027.aclweb.org/","http://dblp.uni-trier.de/db/conf/acl/","ACL"],
+      [3,"ESORICS","European Symposium on Research in Computer Security","B","SC","2027-01-08","",1,"AoE",2027,"September 13-15, 2027","Vienna, Austria","冬季轮 (Winter)","Winter","","https://www.esorics2027.org/","https://dblp.uni-trier.de/db/conf/esorics/index.html","Springer"],
+      [4,"ICME","IEEE International Conference on Multimedia & Expo","B","CG","2027-01-10","",1,"AoE",2027,"July 13-17, 2027","Xiamen, China","","","","https://2027.ieeeicme.org/","http://dblp.uni-trier.de/db/conf/icmcs/","IEEE"],
+      [5,"ISSTA","International Symposium on Software Testing and Analysis","A","SE","2027-01-11","2027-01-08",1,"AoE",2027,"September 7-10, 2027","Singapore","","","","https://conf.researchr.org/home/issta-2027","http://dblp.uni-trier.de/db/conf/issta/","ACM"],
+      [6,"IJCAI","International Joint Conference on Artificial Intelligence","B","AI","2027-01-11","2027-01-04",1,"AoE",2027,"August 7-13, 2027","Kyoto, Japan","","Separate satellite event: August 15-17, 2027, Hengqin, China","","https://2027.ijcai.org/","http://dblp.uni-trier.de/db/conf/ijcai/","Morgan Kaufmann"],
+      [7,"NOSSDAV","International Workshop on Network and Operating System Support for Digital Audio and Video","B","NW","2027-01-11","",1,"AoE",2027,"April 2, 2027","Ghent, Belgium","","","","https://nossdav.org/2027/","http://dblp.uni-trier.de/db/conf/nossdav/","ACM"],
+      [8,"SIGMETRICS","International Conference on Measurement and Modeling of Computer Systems","B","DS","2027-01-11","2027-01-04",1,"AoE",2027,"June 7-10, 2027","Atlanta, Georgia, USA","冬季轮 (Winter)","winter round","","https://www.sigmetrics.org/sigmetrics2027/","http://dblp.uni-trier.de/db/conf/sigmetrics/","ACM"],
+      [9,"ICDCS","IEEE International Conference on Distributed Computing Systems","B","DS","2027-01-13","2027-01-06",1,"AoE",2027,"July 5-8, 2027","Melbourne, Australia","","","","https://icdcs2027.icdcs.org/","http://dblp.uni-trier.de/db/conf/icdcs/","IEEE"],
+      [10,"ISMB","International conference on Intelligent Systems for Molecular Biology","B","MX","2027-01-14","",1,"AoE",2027,"July 18-22, 2027","Copenhagen, Denmark","Proceedings Track","Proceedings; conditional acceptance Mar 2, revised papers due Mar 18, 2027","","https://www.iscb.org/ismbeccb2027/","https://dblp.org/db/conf/ismb/index.html","Oxford Journals"],
+      [11,"CCS","ACM Conference on Computer and Communications Security","A","SC","2027-01-15","2027-01-11",1,"AoE",2027,"October 11-15, 2027","Atlanta, USA","第 1 轮 (Cycle 1)","Cycle 1","","https://www.sigsac.org/ccs/CCS2027/","http://dblp.uni-trier.de/db/conf/ccs/","ACM"],
+      [12,"CHES","International Conference on Cryptographic Hardware and Embedded Systems","B","SC","2027-01-15","",1,"AoE",2027,"September 6 - 9, 2027","Cancún, Mexico","TCHES 季度轮","Schedule for TCHES Volume 2027/3","","https://ches.iacr.org/2027/","https://dblp.uni-trier.de/db/conf/ches/index.html","Springer"],
+      [13,"ICWSM","The International AAAI Conference on Web and Social Media","B","HI","2027-01-15","",1,"AoE",2027,"","Edinburgh, Scotland","第 3 轮 (Cycle 3)","3rd Full-paper Deadline","","https://www.icwsm.org/2027/","https://dblp.org/db/conf/icwsm/index.html","AAAI"],
+      [14,"SIGMOD","ACM SIGMOD Conference","A","DB","2027-01-17","2027-01-10",1,"AoE",2028,"June 17-23, 2028","Seoul, South Korea","第 1 轮 (Cycle 1)","round 1","","https://2028.sigmod.org/","http://dblp.uni-trier.de/db/conf/sigmod/","ACM"],
+      [15,"HPDC","The International ACM Symposium on High-Performance Parallel and Distributed Computing","A","DS","2027-01-18","2027-01-11",1,"AoE",2027,"June 7-9, 2027","Atlanta, GA, USA","","","","https://hpdc.sci.utah.edu/2027/","http://dblp.uni-trier.de/db/conf/hpdc/","IEEE"],
+      [16,"ACM SIGOPS ATC（原USENIX ATC）","ACM SIGOPS Annual Technical Conference","A","DS","2027-01-19","",1,"AoE",2027,"June 28-July 1, 2027","Rennes, France","","","","https://atc.sigops.org/2027/","http://dblp.uni-trier.de/db/conf/usenix/index.html","ACM"],
+      [17,"CAV","International Conference on Computer Aided Verification","A","CT","2027-01-20","",1,"AoE",2027,"July 21-23, 2027","KIT, Amsterdam, The Netherlands","","","","https://conferences.i-cav.org/2027/","http://dblp.uni-trier.de/db/conf/cav/","Springer"],
+      [18,"LICS","ACM/IEEE Symposium on Logic in Computer Science","A","CT","2027-01-21","2027-01-14",1,"AoE",2027,"June 21-24, 2027","Montréal, Canada","","","","https://lics.siglog.org/lics27/","http://dblp.uni-trier.de/db/conf/lics/","IEEE"],
+      [19,"SIGIR","International ACM SIGIR Conference on Research and Development in Information Retrieval","A","DB","2027-01-21","2027-01-14",1,"AoE",2027,"July 20-22, 2027","San Jose, California, USA","","","","https://sigir2027.org/","http://dblp.uni-trier.de/db/conf/sigir/","ACM"],
+      [20,"ICML","International Conference on Machine Learning","A","AI","2027-01-22","2027-01-14",1,"AoE",2027,"August 2-4, 2027","Riocentro, Rio de Janeiro, Brazil","","","","https://icml.cc/Conferences/2027","http://dblp.uni-trier.de/db/conf/icml/","ACM"],
+      [21,"SIGKDD","ACM SIGKDD Conference on Knowledge Discovery and Data Mining","A","DB","2027-01-25","2027-01-18",1,"AoE",2027,"Aug 2027","","第 2 轮 (Winter Cycle)","KDD 2027 官网已确认第二轮截稿（摘要 2027-01-18）","","https://kdd2027.kdd.org/","http://dblp.uni-trier.de/db/conf/kdd/","ACM"],
+      [22,"USENIX Security","USENIX Security Symposium","A","SC","2027-01-26","2027-01-19",1,"UTC-12",2027,"August 11-13, 2027","Denver, CO, USA","第 2 轮 (Cycle 2)","Cycle 2 Deadline","","https://www.usenix.org/conference/usenixsecurity27","http://dblp.uni-trier.de/db/conf/uss/","USENIX Association"],
+      [23,"SIGGRAPH","ACM Special Interest Group on Computer Graphics","A","CG","2027-01-28","2027-01-21",1,"UTC+0",2027,"August 8 - 12, 2027","Anaheim, California","","Submissions form & conflicts / paper deadline (upload deadline Jan 29)","","https://s2027.siggraph.org/","http://dblp.uni-trier.de/db/conf/siggraph/index.html","ACM"],
+      [24,"CSFW","IEEE Computer Security Foundations Workshop","B","SC","2027-01-28","",1,"UTC-12",2027,"September 13-17, 2027","Tokyo, Japan","冬季轮 (Winter)","Winter","","https://www.ieee-security.org/TC/CSF2027/","https://dblp.uni-trier.de/db/conf/csfw/index.html","IEEE"],
+      [25,"COLT","Annual Conference on Computational Learning Theory","B","AI","2027-01-29","",1,"AoE",2027,"June 28 - July 2, 2027","Tokyo, Japan","","Expected rebuttal March 29 - April 2; author notification on or before May 3.","","https://learningtheory.org/colt2027/","http://dblp.uni-trier.de/db/conf/colt/","Springer"],
+      [26,"SPAA","ACM Symposium on Parallelism in Algorithms and Architectures","B","DS","2027-01-29","2027-01-22",1,"AoE",2027,"June 5 - June 11, 2027","Atlanta, GA, USA","第 2 轮 (Cycle 2)","Cycle 2","","https://spaa.acm.org/","http://dblp.uni-trier.de/db/conf/spaa/","ACM"],
+      [27,"ICMR","ACM SIGMM International Conference on Multimedia Retrieval","B","CG","2027-01-31","",1,"UTC-12",2027,"June 7-10, 2027","Singapore","","","","https://www.icmr2027.org/","http://dblp.uni-trier.de/db/conf/mir/","ACM"],
+      [28,"UbiComp","ACM international joint conference on Pervasive and Ubiquitous Computing","A","HI","2027-02-01","",0,"AoE",2027,"Oct 3–7, 2027","Seoul, Republic of Korea","第 1 轮 (Cycle 1)","IMWUT 期刊季度截稿（往年固定为 2 月 1 日、5 月 1 日）","2026-02-01","https://sigchi.org/events/ubicomp-2027/","https://dblp.uni-trier.de/db/conf/huc/","ACM"],
+      [29,"VLDB","International Conference on Very Large Data Bases","A","DB","2027-02-01","2027-01-25",1,"PT",2027,"August 23 - August 27, 2027","Athens, Greece","2月滚动轮","","","https://www.vldb.org/2027/","http://dblp.uni-trier.de/db/conf/vldb/","Morgan Kaufmann/ACM"],
+      [30,"CogSci","Annual Meeting of the Cognitive Science Society","B","MX","2027-02-01","",1,"AoE",2027,"Jul 2027","","","CogSci 2027 官网已确认截稿日期","","https://cognitivesciencesociety.org/cogsci-2027/","https://dblp.uni-trier.de/db/conf/cogsci/","Psychology Press"],
+      [31,"HotOS","USENIX Workshop on Hot Topics in Operating Systems","B","SE","2027-02-01","",1,"AoE",2027,"May 24-26, 2027","Burghausen, Bavaria, Germany","","","","https://sigops.org/s/conferences/hotos/2027/","http://dblp.uni-trier.de/db/conf/hotos/","USENIX"],
+      [32,"IWQoS","IEEE/ACM International Workshop on Quality of Service","B","NW","2027-02-01","2027-01-25",1,"UTC-5",2027,"June 7-9, 2027","Atlanta, Georgia, United States","","","","https://iwqos2027.ieee-iwqos.org/","http://dblp.uni-trier.de/db/conf/iwqos/","IEEE"],
+      [33,"SIGCOMM","ACM International Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication","A","NW","2027-02-02","",1,"AoE",2027,"August 8 - 12, 2027","Bangkok, Thailand","","","","https://conferences.sigcomm.org/sigcomm/2027/","http://dblp.uni-trier.de/db/conf/sigcomm/index.html","ACM"],
+      [34,"EDBT","International Conference on Extending Database Technology","B","DB","2027-02-04","",0,"AoE",2028,"","","","","2026-02-04","https://edbticdt2027.github.io/","http://dblp.uni-trier.de/db/conf/edbt/","Springer"],
+      [35,"I3D","ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games","B","CG","2027-02-04","",1,"AoE",2027,"May 2027","","","I3D 2027 官网已确认（ccfddl 暂未收录）","","https://i3dsymposium.org/2027/","http://dblp.uni-trier.de/db/conf/si3d/","ACM"],
+      [36,"SGP","Eurographics Symposium on Geometry Processing","B","CG","2027-02-04","2027-02-02",1,"AoE",2027,"Summer 2027","","第 1 轮 (Round 1)","SGP 2027 双轮截稿第一轮（摘要 2027-02-02）","","https://sgp2027.github.io/","http://dblp.uni-trier.de/db/conf/sgp/","Wiley/Blackwell"],
+      [37,"CCC","Conference on Computational Complexity","B","CT","2027-02-05","",1,"AoE",2027,"July 19-22, 2027","Seattle, Washington, USA","","","","https://computationalcomplexity.org/Archive/2027/cfp.html","http://dblp.uni-trier.de/db/conf/coco/","IEEE"],
+      [38,"SPM","Symposium on Solid and Physical Modeling","B","CG","2027-02-07","2027-01-31",1,"AoE",2027,"June 21-25, 2027","Singapore","","First review notification: Mar 26, 2027; revised paper due: Apr 23, 2027","","https://spmconf2027.github.io/","http://dblp.uni-trier.de/db/conf/sma/","SMA/Elsevier"],
+      [39,"PODC","ACM Symposium on Principles of Distributed Computing","B","DS","2027-02-08","2027-02-02",1,"AoE",2027,"Summer 2027","","","PODC 2027 官网已确认（摘要 2027-02-02）","","https://www.podc.org/podc2027/","http://dblp.uni-trier.de/db/conf/podc/","ACM"],
+      [40,"ICALP","International Colloquium on Automata, Languages and Programming","B","CT","2027-02-10","",1,"AoE",2027,"Jul 5–9, 2027","Kraków, Poland","Track A","ICALP 2027 Track A 官网已确认（Track B 第一轮为 2026-09）","","https://icalp.uj.edu.pl/","http://dblp.uni-trier.de/db/conf/icalp/","Springer"],
+      [41,"INTERSPEECH","Conference of the International Speech Communication Association","B","CG","2027-02-10","",1,"UTC+0",2027,"August 29 - September 2, 2027","São Paulo, Brazil","","Regular papers; rebuttal April 13-20, 2027","","https://interspeech2027.org/","http://dblp.uni-trier.de/db/conf/interspeech/index.html","ISCA"],
+      [42,"CRYPTO","International Cryptology Conference","A","SC","2027-02-11","2027-02-04",1,"AoE",2027,"Aug 2027","Santa Barbara, CA, USA","","CRYPTO 2027 官网已确认（强制注册 2027-02-04）","","https://crypto.iacr.org/2027/","http://dblp.uni-trier.de/db/conf/crypto/","Springer"],
+      [43,"ECOOP","European Conference on Object-Oriented Programming","B","SE","2027-02-11","",1,"AoE",2027,"June 28 - July 2, 2027","Turin, Italy","第 2 轮 (Cycle 2)","Submission R2","","https://2027.ecoop.org/","http://dblp.uni-trier.de/db/conf/ecoop/","AITO"],
+      [44,"ISS","ACM International Conference on Interactive Surfaces and Spaces","B","HI","2027-02-12","",0,"AoE",2027,"","","冬季轮 (Winter)","","2026-02-12","https://iss.acm.org/2026/","http://dblp.uni-trier.de/db/conf/tabletop/","ACM"],
+      [45,"SoCC","ACM Symposium on Cloud Computing","B","DS","2027-02-13","2027-02-06",0,"AoE",2027,"","","第 1 轮 (Cycle 1)","","2026-02-13","https://acmsocc.org/2026/","http://dblp.uni-trier.de/db/conf/cloud/","ACM"],
+      [46,"MobileHCI","ACM International Conference on Mobile Human-Computer Interaction","B","HI","2027-02-17","2027-02-10",1,"AoE",2027,"September 20-23, 2027","Limassol, Cyprus","","","","https://mobilehci.acm.org/2027/","http://dblp.uni-trier.de/db/conf/mhci/","ACM"],
+      [47,"CADE","Conference on Automated Deduction","B","CT","2027-02-22","2027-02-15",1,"AoE",2027,"August 22-25, 2027","Nijmegen, Netherlands","","","","https://fscd-cade.science.ru.nl/","http://dblp.uni-trier.de/db/conf/cade/","Springer"],
+      [48,"SAT","International Conference on Theory and Applications of Satisfiability Testing","B","CT","2027-02-22","2027-02-15",1,"AoE",2027,"July 5-9, 2027","Barcelona, Spain","","","","https://satisfiability.org/SAT27/","http://dblp.uni-trier.de/db/conf/sat/","Springer"],
+      [49,"ICFP","ACM SIGPLAN International Conference on Function Programming","B","SE","2027-02-25","",1,"AoE",2027,"September 26 - October 1, 2027","Nijmegen, Netherlands","","","","https://icfp27.sigplan.org/","http://dblp.uni-trier.de/db/conf/icfp/","ACM"],
+      [50,"MICCAI","International Conference on Medical Image Computing and Computer-Assisted Intervention","B","MX","2027-02-25","2027-02-11",1,"PT",2027,"September 28-30, 2027","Auckland, New Zealand","","","","https://conferences.miccai.org/2027/en/","https://dblp.org/db/conf/miccai/index.html","Springer"],
+      [51,"ICSME","International Conference on Software Maintenance and Evolution","B","SE","2027-02-26","2027-02-19",1,"AoE",2027,"September 7-11, 2027","Toronto, Canada","Research Track","Research Papers Track","","https://conf.researchr.org/home/icsme-2027","http://dblp.uni-trier.de/db/conf/icsm/","IEEE"],
+      [52,"UAI","Conference on Uncertainty in Artificial Intelligence","B","AI","2027-02-26","",1,"AoE",2027,"August 17-19, 2027","Toronto, Canada","","","","https://www.auai.org/uai2027/","http://dblp.uni-trier.de/db/conf/uai/","AUAI"],
+      [53,"VLDB","International Conference on Very Large Data Bases","A","DB","2027-03-01","2027-02-25",1,"PT",2027,"August 23 - August 27, 2027","Athens, Greece","3月滚动轮","","","https://www.vldb.org/2027/","http://dblp.uni-trier.de/db/conf/vldb/","Morgan Kaufmann/ACM"],
+      [54,"FSE","Fast Software Encryption","B","SC","2027-03-01","",0,"UTC-12",2028,"","","ToSC 季度轮","IACR ToSC 期刊季度截稿（往年固定为 3 月 1 日）","2025-03-01","https://fse.iacr.org/2026/","https://dblp.uni-trier.de/db/conf/fse/index.html","Springer"],
+      [55,"RE","IEEE International Requirements Engineering Conference","B","SE","2027-03-01","2027-02-22",1,"AoE",2027,"August 23-27, 2027","Milan, Italy","Research Track","Research Papers","","https://conf.researchr.org/home/RE-2027","http://dblp.uni-trier.de/db/conf/re/","IEEE"],
+      [56,"COCOON","International Computing and Combinatorics Conference","B","CT","2027-03-04","",0,"AoE",2027,"","","","","2026-03-04","https://event.ntu.edu.sg/cocoon2026","https://dblp.org/db/conf/cocoon/index.html","Springer"],
+      [57,"ECSCW","European Conference on Computer Supported Cooperative Work","B","HI","2027-03-06","",0,"AoE",2027,"July 5-9, 2027","Limassol, Cyprus","","","2026-03-06","https://ecscw.eusset.eu/2027/","http://dblp.uni-trier.de/db/conf/ecscw/","Springer"],
+      [58,"ICWS","IEEE International Conference on Web Services","B","SE","2027-03-08","",1,"AoE",2027,"Jul 2027","","","ICWS 2027 官网已确认截稿日期","","https://services.conferences.computer.org/2027/icws/","http://dblp.uni-trier.de/db/conf/icws/","IEEE"],
+      [59,"ASE","International Conference on Automated Software Engineering","A","SE","2027-03-10","2027-03-04",1,"AoE",2027,"October 24-28, 2027","El Paso, Texas, USA","","Early rejection May 19; initial notification June 10; major revision due July 8","","https://conf.researchr.org/home/ase-2027","http://dblp.uni-trier.de/db/conf/kbse/","IEEE/ACM"],
+      [60,"ICDT","International Conference on Database Theory","B","DB","2027-03-10","2027-03-03",0,"AoE",2028,"","","","","2026-03-10","https://edbticdt2027.github.io/","http://dblp.uni-trier.de/db/conf/icdt/","Springer"],
+      [61,"ICCV","International Conference on Computer Vision","A","AI","2027-03-11","2027-03-04",1,"AoE",2027,"October 5-7, 2027","Hong Kong, China","","","","https://iccv.thecvf.com/Conferences/2027","http://dblp.uni-trier.de/db/conf/iccv/","IEEE"],
+      [62,"ECML-PKDD","European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases","B","DB","2027-03-12","2027-03-05",1,"AoE",2027,"August 30 - September 3, 2027","Eindhoven, The Netherlands","Research Track","Research track","","https://ecmlpkdd.org/2027/","http://dblp.uni-trier.de/db/conf/ecml/","Springer"],
+      [63,"MobiCom","ACM International Conference on Mobile Computing and Networking","A","NW","2027-03-13","2027-03-06",0,"AoE",2027,"Oct 18-22, 2027","","冬季轮 (Winter)","官网冬季轮目前标注 TBD（往年为 3 月中旬）","2026-03-13","https://www.sigmobile.org/mobicom/2027/","http://dblp.uni-trier.de/db/conf/mobicom/","ACM"],
+      [64,"Euro-Par","European Conference on Parallel and Distributed Computing","B","DS","2027-03-13","2027-03-06",0,"AoE",2027,"Aug 23–27, 2027","Groningen, Netherlands","","","2026-03-13","https://2026.euro-par.org/","http://dblp.uni-trier.de/db/conf/europar/","Springer"],
+      [65,"CP","International Conference on Principles and Practice of Constraint Programming","B","SE","2027-03-14","2027-03-02",0,"AoE",2027,"","","","","2026-03-14","https://cp2026.a4cp.org/","http://dblp.uni-trier.de/db/conf/cp/","Springer"],
+      [66,"FAST","USENIX Conference on File and Storage Technologies","A","DS","2027-03-16","",1,"AoE",2028,"February 28-March 1, 2028","Seattle, WA, USA","春季轮 (Spring)","Spring deadline; USENIX preliminary CFP","","https://www.usenix.org/conference/fast28","http://dblp.uni-trier.de/db/conf/fast/","USENIX"],
+      [67,"ISMAR","International Symposium on Mixed and Augmented Reality","B","CG","2027-03-16","2027-03-09",0,"AoE",2027,"Oct 11–15, 2027","Kobe, Japan","","","2026-03-16","https://www.ieeeismar.net/2027/","http://dblp.uni-trier.de/db/conf/ismar/","IEEE/ACM"],
+      [68,"MoDELS","ACM/IEEE International Conference on Model Driven Engineering Languages and Systems","B","SE","2027-03-19","2027-03-12",1,"AoE",2027,"","Budapest, Hungary","","","","https://conf.researchr.org/home/models-2027","http://dblp.uni-trier.de/db/conf/models/","IEEE/ACM"],
+      [69,"LCTES","ACM SIGPLAN/SIGBED International Conference on Languages, Compilers and Tools for Embedded Systems","B","SE","2027-03-20","2027-03-13",0,"AoE",2027,"","","","","2026-03-20","https://pldi26.sigplan.org/home/LCTES-2026","http://dblp.uni-trier.de/db/conf/lctrts/","ACM"],
+      [70,"ICCBR","International Conference on Case-Based Reasoning","B","AI","2027-03-27","2027-03-20",0,"AoE",2027,"","","","","2026-03-27","https://2026.iccbr.org/","http://dblp.uni-trier.de/db/conf/iccbr/","Springer"],
+      [71,"CODES+ISSS","International Conference on Hardware/Software Co-design and System Synthesis","B","DS","2027-03-29","2027-03-22",1,"AoE",2027,"Oct 10–15, 2027","Long Beach, CA, USA","ESWEEK Journal Track","ESWEEK 2027 官网已确认（摘要 2027-03-22）","","https://esweek.org/","https://dblp.uni-trier.de/db/conf/codesisss/index.html","IEEE/ACM"],
+      [72,"EMSOFT","International Conference on Embedded Software","B","MX","2027-03-29","2027-03-22",1,"AoE",2027,"Oct 10–15, 2027","Long Beach, CA, USA","ESWEEK Journal Track","ESWEEK 2027 官网已确认（摘要 2027-03-22）","","https://esweek.org/","http://dblp.uni-trier.de/db/conf/emsoft/","IEEE/ACM/IFIP"],
+      [73,"IEEE VIS","IEEE Visualization Conference","A","CG","2027-03-31","2027-03-21",1,"AoE",2027,"November 7-12, 2027","Chicago, Illinois, USA","","","","https://ieeevis.org/year/2027/welcome/","http://dblp.uni-trier.de/db/conf/visualization/index.html","IEEE"],
+      [74,"ACM MM","ACM International Conference on Multimedia","A","CG","2027-04-01","2027-03-25",0,"AoE",2027,"Nov 8–12, 2027","Hong Kong SAR, China","","2027 会议定于香港举行，按往年规律预计 4 月上旬截稿","2026-04-01","https://2027.acmmm.org/","http://dblp.uni-trier.de/db/conf/mm/","ACM"],
+      [75,"FOCS","IEEE Annual Symposium on Foundations of Computer Science","A","CT","2027-04-01","",0,"UTC",2027,"","","","按往年规律预计 4 月初截稿","2026-04-01","https://sanjeevkhanna.org/FOCS2026_CFP.html","http://dblp.uni-trier.de/db/conf/focs/","IEEE"],
+      [76,"SC","International Conference for High Performance Computing, Networking, Storage, and Analysis","A","DS","2027-04-01","2027-03-25",1,"AoE",2027,"November 14-19, 2027","Denver, Colorado, USA","","","","https://sc27.supercomputing.org/","http://dblp.uni-trier.de/db/conf/sc/","IEEE"],
+      [77,"SOSP","ACM Symposium on Operating Systems Principles","A","SE","2027-04-01","2027-03-26",0,"AoE",2027,"","","","按往年规律预计 4 月初截稿（摘要约 3 月底）","2026-04-01","https://sigops.org/s/conferences/sosp/2026/index.html","http://dblp.uni-trier.de/db/conf/sosp/","ACM"],
+      [78,"VLDB","International Conference on Very Large Data Bases","A","DB","2027-04-01","2027-03-25",0,"UTC-8",2028,"","","4月滚动轮 (Vol.21)","PVLDB 每月 1 日滚动截稿（Vol.21 预计自 2027 年 4 月起）","2026-04-01","https://www.vldb.org/2027/","http://dblp.uni-trier.de/db/conf/vldb/","Morgan Kaufmann/ACM"],
+      [79,"MobiHoc","International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing","B","NW","2027-04-06","2027-03-30",0,"UTC-4",2027,"","","","","2025-04-06","https://www.sigmobile.org/mobihoc/2025/","http://dblp.uni-trier.de/db/conf/mobihoc/","IEEE/ACM"],
+      [80,"MICRO","IEEE/ACM International Symposium on Microarchitecture","A","DS","2027-04-07","2027-03-31",0,"UTC-4",2027,"","","","按往年规律预计 4 月上中旬截稿","2026-04-07","https://microarch.org/micro59/","https://dblp.uni-trier.de/db/conf/micro/index.html","IEEE/ACM"],
+      [81,"OOPSLA","Conference on Object-Oriented Programming Systems, Languages, and Applications","A","SE","2027-04-07","",1,"AoE",2027,"October 13-15, 2027","Prague, Czechia","第 2 轮 (Cycle 2)","Submission Deadline Round 2","","https://2027.splashcon.org/track/splashoopsla2027","http://dblp.uni-trier.de/db/conf/oopsla/","ACM"],
+      [82,"UIST","ACM Symposium on User Interface Software and Technology","A","HI","2027-04-07","2027-03-31",1,"AoE",2027,"October 27-29, 2027","Vienna, Austria","","","","https://uist.acm.org/2027/","http://dblp.uni-trier.de/db/conf/uist/","ACM"],
+      [83,"IMC","ACM Internet Measurement Conference","B","NW","2027-04-07","2027-03-31",1,"AoE",2027,"Oct 25-29, 2027","Atlanta, GA, USA","第 2 轮 (Cycle 2)","Cycle 2","","https://conferences.sigcomm.org/imc/2027/","http://dblp.uni-trier.de/db/conf/imc/","ACM/USENIX"],
+      [84,"HOT CHIPS","Hot Chips: A Symposium on High Performance Chips","B","DS","2027-04-08","",0,"AoE",2027,"","","","","2026-04-08","https://www.hotchips.org/","https://dblp.org/db/conf/hotchips/index.html","IEEE"],
+      [85,"RecSys","ACM Conference on Recommender Systems","B","DB","2027-04-08","2027-04-01",1,"AoE",2027,"August 23-27, 2027","Honolulu, Hawaii, USA","","","","https://recsys.acm.org/recsys27/","https://dblp.org/db/conf/recsys/index.html","ACM"],
+      [86,"SGP","Eurographics Symposium on Geometry Processing","B","CG","2027-04-08","2027-04-06",1,"AoE",2027,"Summer 2027","","第 2 轮 (Round 2)","SGP 2027 双轮截稿第二轮（摘要 2027-04-06）","","https://sgp2027.github.io/","http://dblp.uni-trier.de/db/conf/sgp/","Wiley/Blackwell"],
+      [87,"ICCAD","International Conference on Computer-Aided Design","B","DS","2027-04-14","2027-04-07",0,"UTC-12",2027,"","","","","2026-04-14","https://iccad.com/2026","http://dblp.uni-trier.de/db/conf/iccad/","IEEE/ACM"],
+      [88,"MSST","Mass Storage Systems and Technologies","B","DS","2027-04-14","",0,"UTC",2027,"May 17-21, 2027","","","2027 会议时间为 5 月，具体截稿日请以官网公告为准（参考 2026-04-14）","2026-04-14","https://www.msstconference.org/","http://dblp.uni-trier.de/db/conf/mss/","IEEE"],
+      [89,"ASPLOS","International Conference on Architectural Support for Programming Languages and Operating Systems","A","DS","2027-04-15","",0,"AoE",2028,"","","","往年 4 月春季轮；ASPLOS 2028 拟恢复年度单轮截稿，请关注官网公告","2026-04-15","https://www.asplos-conference.org/asplos2027/cfp/","http://dblp.uni-trier.de/db/conf/asplos/","ACM"],
+      [90,"FM","International Symposium on Formal Methods","A","SE","2027-04-15","2027-04-08",1,"AoE",2027,"Oct 18–22, 2027","Athens, Greece","","FM 2027 官网已确认（摘要 2027-04-08）","","https://conf.researchr.org/home/fm-2027","http://dblp.uni-trier.de/db/conf/fm/","FME"],
+      [91,"CHES","International Conference on Cryptographic Hardware and Embedded Systems","B","SC","2027-04-15","",1,"AoE",2027,"September 6 - 9, 2027","Cancún, Mexico","TCHES 季度轮","Schedule for TCHES Volume 2027/4","","https://ches.iacr.org/2027/","https://dblp.uni-trier.de/db/conf/ches/index.html","Springer"],
+      [92,"EGSR","Eurographics Symposium on Rendering","B","CG","2027-04-15","2027-04-08",0,"AoE",2027,"July 5-7, 2027","Lugano, Switzerland","","","2026-04-15","https://www.egsr2027.usi.ch/","http://dblp.uni-trier.de/db/conf/rt/","Wiley/Blackwell"],
+      [93,"RAID","International Symposium on Recent Advances in Intrusion Detection","B","SC","2027-04-16","",0,"AoE",2027,"","","","","2026-04-16","https://raid2026.org","https://dblp.uni-trier.de/db/conf/raid/index.html","Springer"],
+      [94,"SIGMOD","ACM SIGMOD Conference","A","DB","2027-04-17","2027-04-10",1,"AoE",2028,"June 17-23, 2028","Seoul, South Korea","第 2 轮 (Cycle 2)","round 2","","https://2028.sigmod.org/","http://dblp.uni-trier.de/db/conf/sigmod/","ACM"],
+      [95,"SCA","ACM SIGGRAPH/Eurographics Symposium on Computer Animation","B","CG","2027-04-17","2027-04-10",0,"UTC+0",2027,"","","","","2026-04-17","https://computeranimation.org/","http://dblp.uni-trier.de/db/conf/sca/index.html","ACM"],
+      [96,"SDM","SIAM International Conference on Data Mining","B","DB","2027-04-17","2027-04-10",0,"AoE",2027,"","","","","2026-04-17","https://www.siam.org/conferences-events/siam-conferences/sdm26/","http://dblp.uni-trier.de/db/conf/sdm/","SIAM"],
+      [97,"CCS","ACM Conference on Computer and Communications Security","A","SC","2027-04-19","2027-04-12",1,"AoE",2027,"October 11-15, 2027","Atlanta, USA","第 2 轮 (Cycle 2)","Cycle 2","","https://www.sigsac.org/ccs/CCS2027/","http://dblp.uni-trier.de/db/conf/ccs/","ACM"],
+      [98,"ESORICS","European Symposium on Research in Computer Security","B","SC","2027-04-20","",1,"AoE",2027,"September 13-15, 2027","Vienna, Austria","春季轮 (Spring)","Spring","","https://www.esorics2027.org/","https://dblp.uni-trier.de/db/conf/esorics/index.html","Springer"],
+      [99,"NSDI","Symposium on Network System Design and Implementation","A","NW","2027-04-23","2027-04-16",0,"UTC-4",2028,"May 9–11, 2028","","","双轮投稿制，2028 春季轮预计 4 月下旬截稿","2026-04-23","https://www.usenix.org/conferences/byname/178","http://dblp.uni-trier.de/db/conf/nsdi/","USENIX"],
+      [100,"ESA","European Symposium on Algorithms","B","CT","2027-04-23","2027-04-21",0,"AoE",2027,"","","","","2026-04-23","https://algo-conference.org/2026/esa/","http://dblp.uni-trier.de/db/conf/esa/","Springer"],
+      [101,"ISSRE","IEEE International Symposium on Software Reliability Engineering","B","SE","2027-04-24","2027-04-24",0,"AoE",2027,"October 19-22, 2027","Taipa, Macao SAR, China","","","2026-04-24","https://conf.researchr.org/home/issre-2027","http://dblp.uni-trier.de/db/conf/issre/","IEEE"],
+      [102,"ITC","International Test Conference","B","DS","2027-04-24","2027-03-20",0,"AoE",2027,"","","","","2026-04-24","https://www.itctestweek.org/","http://dblp.uni-trier.de/db/conf/itc/","IEEE"],
+      [103,"CONCUR","International Conference on Concurrency Theory","B","CT","2027-04-27","2027-04-20",0,"AoE",2027,"September 6-10, 2027","Lucca, Italy","","","2026-04-27","https://www.cs.vu.nl/~wanf/profactivities.html","http://dblp.uni-trier.de/db/conf/concur/","Springer"],
+      [104,"KR","International Conference on Principles of Knowledge Representation and Reasoning","B","AI","2027-04-28","2027-04-23",1,"AoE",2027,"September 21-24, 2027","Buenos Aires, Argentina","Main Track","Main track; author response period: June 15-18, 2027","","https://kr.org/KR2027/","http://dblp.uni-trier.de/db/conf/kr/","Morgan Kaufmann"],
+      [105,"ECAI","European Conference on Artificial Intelligence","B","AI","2027-04-30","2027-04-26",1,"AoE",2027,"October 4-7, 2027","Athens, Greece","Main Track","Main track; phase 1 notification June 11; author response June 26-30.","","https://ecai2027.org/","http://dblp.uni-trier.de/db/conf/ecai/","IOS Press"],
+      [106,"PACT","International Conference on Parallel Architectures and Compilation Techniques","B","DS","2027-04-30","2027-04-23",0,"AoE",2027,"","","","","2026-04-30","https://pact2026.github.io/","http://dblp.uni-trier.de/db/conf/IEEEpact/","IEEE/ACM"],
+      [107,"UbiComp","ACM international joint conference on Pervasive and Ubiquitous Computing","A","HI","2027-05-01","",0,"AoE",2027,"Oct 3–7, 2027","Seoul, Republic of Korea","第 2 轮 (Cycle 2)","IMWUT 期刊季度截稿（往年固定为 2 月 1 日、5 月 1 日）","2026-05-01","https://sigchi.org/events/ubicomp-2027/","https://dblp.uni-trier.de/db/conf/huc/","ACM"],
+      [108,"VLDB","International Conference on Very Large Data Bases","A","DB","2027-05-01","2027-04-25",0,"UTC-8",2028,"","","5月滚动轮 (Vol.21)","PVLDB 每月 1 日滚动截稿（Vol.21 预计自 2027 年 4 月起）","2026-05-01","https://www.vldb.org/2027/","http://dblp.uni-trier.de/db/conf/vldb/","Morgan Kaufmann/ACM"],
+      [109,"ICPP","International Conference on Parallel Processing","B","DS","2027-05-01","2027-04-24",0,"AoE",2027,"","","","","2026-05-01","https://icpp2026.github.io/","http://dblp.uni-trier.de/db/conf/icpp/","ACM"],
+      [110,"NDSS","Network and Distributed System Security Symposium","A","SC","2027-05-06","",0,"UTC-12",2028,"","","夏季轮 (Summer)","双轮投稿制，2028 夏季轮预计 5 月上旬截稿","2026-05-06","https://www.ndss-symposium.org/ndss2027/","http://dblp.uni-trier.de/db/conf/ndss/","ISOC"],
+      [111,"NeurIPS","Conference on Neural Information Processing Systems","A","AI","2027-05-07","2027-05-05",0,"UTC+0",2027,"","","","2027 CFP 尚未官宣，参考往年规律预计 5 月上中旬截稿","2026-05-07","https://neurips.cc/Conferences/2026","http://dblp.uni-trier.de/db/conf/nips/","MIT Press"],
+      [112,"CLUSTER","IEEE International Conference on Cluster Computing","B","DS","2027-05-07","2027-05-07",0,"AoE",2027,"","","","","2026-05-07","https://clustercomp.org/2026","https://dblp.uni-trier.de/db/conf/cluster/","IEEE"],
+      [113,"ISWC","IEEE International Semantic Web Conference","B","DB","2027-05-07","2027-05-02",0,"AoE",2027,"October 24-28, 2027","Montevideo, Uruguay","","","2026-05-07","https://iswc2027.semanticweb.org/","http://dblp.uni-trier.de/db/conf/semweb/","IEEE"],
+      [114,"SAS","International Static Analysis Symposium","B","SE","2027-05-07","2027-05-01",0,"AoE",2027,"","","","","2026-05-07","https://conf.researchr.org/home/splash-issta-2026/sas-2026","http://dblp.uni-trier.de/db/conf/sas/","Springer"],
+      [115,"SRDS","IEEE International Symposium on Reliable Distributed Systems","B","SC","2027-05-09","2027-05-02",0,"AoE",2027,"","","","","2025-05-09","https://srds-conference.org/2025/index.html","https://dblp.uni-trier.de/db/conf/srds/index.html","IEEE"],
+      [116,"ICSOC","International Conference on Service Oriented Computing","B","SE","2027-05-10","",0,"AoE",2027,"","","Early round","","2026-05-10","https://icsoc2026.it.p.lodz.pl/","http://dblp.uni-trier.de/db/conf/icsoc/","Springer"],
+      [117,"FMCAD","Formal Methods in Computer-Aided Design","B","CT","2027-05-11","2027-05-04",0,"AoE",2027,"","","","","2026-05-11","https://fmcad.forsyte.at/FMCAD26/","http://dblp.uni-trier.de/db/conf/fmcad/","ACM"],
+      [118,"EuroSys","European Conference on Computer Systems","A","DS","2027-05-14","2027-05-07",0,"AoE",2028,"","","春季轮 (Spring)","双轮投稿制，2028 春季轮预计 5 月中旬截稿","2026-05-14","https://2027.eurosys.org/","http://dblp.uni-trier.de/db/conf/eurosys/","ACM"],
+      [119,"ESEM","International Symposium on Empirical Software Engineering and Measurement","B","SE","2027-05-18","2027-05-11",0,"AoE",2027,"","","","","2026-05-18","https://conf.researchr.org/home/eseiw-2026","http://dblp.uni-trier.de/db/conf/esem/","IEEE/ACM"],
+      [120,"TCC","Theory of Cryptography Conference","B","SC","2027-05-19","",0,"AoE",2027,"","","","","2026-05-19","https://tcc.iacr.org/2026/","https://dblp.uni-trier.de/db/conf/tcc/index.html","Springer"],
+      [121,"ASIACRYPT","Annual International Conference on the Theory and Application of Cryptology and Information Security","B","SC","2027-05-22","",0,"UTC",2027,"","","","","2026-05-22","https://asiacrypt.iacr.org/2026/","https://dblp.uni-trier.de/db/conf/asiacrypt/index.html","Springer"],
+      [122,"ICNP","IEEE International Conference on Network Protocols","B","NW","2027-05-22","2027-05-15",0,"AoE",2027,"","","","","2026-05-22","https://icnp26.cs.ucr.edu/","http://dblp.uni-trier.de/db/conf/icnp/","IEEE"],
+      [123,"Performance","International Symposium on Computer Performance, Modeling, Measurements and Evaluation","B","DS","2027-05-22","2027-05-15",0,"AoE",2027,"","","","","2026-05-22","https://performance2026.github.io/call/","http://dblp.uni-trier.de/db/conf/performance/","ACM"],
+      [124,"CIKM","ACM International Conference on Information and Knowledge Management","B","DB","2027-05-23","2027-05-16",0,"AoE",2027,"Oct 25–29, 2027","Sydney, Australia","","2027 会议定于悉尼举行，按往年规律预计 5 月下旬截稿","2026-05-23","https://cikm2026.diag.uniroma1.it/","http://dblp.uni-trier.de/db/conf/cikm/","ACM"],
+      [125,"EMNLP","Conference on Empirical Methods in Natural Language Processing","B","AI","2027-05-25","",0,"UTC-12",2027,"","","ARR 截稿","经由 ACL Rolling Review (ARR) 5 月轮次投稿（参考往年 2026-05-25）","2026-05-25","https://2026.emnlp.org/","http://dblp.uni-trier.de/db/conf/emnlp/","ACL"],
+      [126,"RTSS","IEEE Real-Time Systems Symposium","A","MX","2027-05-26","2027-05-21",0,"AoE",2027,"","","","按往年规律预计 5 月下旬截稿","2026-05-26","http://2026.rtss.org/","http://dblp.uni-trier.de/db/conf/rtss/","IEEE"],
+      [127,"ACSAC","Annual Computer Security Applications Conference","B","SC","2027-05-26","",0,"UTC-12",2027,"","","","","2026-05-26","https://www.acsac.org/2026/","https://dblp.uni-trier.de/db/conf/acsac/index.html","IEEE"],
+      [128,"ETAPS","European Joint Conferences on Theory and Practice of Software","B","SE","2027-05-28","",0,"AoE",2028,"","","第 1 轮 (Cycle 1)","","2026-05-28","https://etaps.org/2027","http://dblp.uni-trier.de/db/conf/etaps/","Springer"]
+    ];
+
+    const DATA = RAW_ROWS.map(r => {
+      const [id, abbr, full, rank, cat, deadline, abs, confirmed, tz, confYear, confDate, place, round, note, refDate, link, dblp, pub] = r;
+      const [y, m, d] = deadline.split("-").map(Number);
+      const abbrShort = abbr.replace(/（.*?）|\(.*?\)/g, "").trim();
+      return {
+        id, abbr, abbrShort, full, rank, cat,
+        catShort: DOMAINS[cat].short,
+        catFull: DOMAINS[cat].full,
+        deadline, abs, month: m, day: d,
+        confirmed: confirmed === 1,
+        tz: tz || "AoE",
+        confYear,
+        confDate: confDate || "TBD",
+        place: place || "TBD",
+        round: round || "主会常规轮",
+        note: note || (confirmed === 1 ? "" : `2027 年截稿日尚未官宣，参考往年日期 ${refDate}`),
+        refDate, link, dblp, pub
+      };
+    });
+
+    // Timezone -> UTC offset hours for Beijing time (UTC+8) conversion
+    const TZ_OFFSET = {
+      "AoE": -12, "UTC-12": -12, "PT": -8, "UTC-8": -8,
+      "UTC-5": -5, "UTC-4": -4, "UTC": 0, "UTC+0": 0
+    };
+
+    function toBeijingTimeLabel(dateStr, tz) {
+      if (!dateStr) return "";
+      const off = TZ_OFFSET[tz] ?? -12;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const hourLocal = tz === "PT" ? 17 : 23;
+      const minLocal = tz === "PT" ? 0 : 59;
+      // Convert local deadline -> UTC ms -> UTC+8
+      const utcMs = Date.UTC(y, m - 1, d, hourLocal - off, minLocal);
+      const bj = new Date(utcMs + 8 * 3600 * 1000);
+      const pad = n => String(n).padStart(2, "0");
+      return `北京时间 ${bj.getUTCFullYear()}-${pad(bj.getUTCMonth()+1)}-${pad(bj.getUTCDate())} ${pad(bj.getUTCHours())}:${pad(bj.getUTCMinutes())}`;
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      // If system clock is around late 2026/2027 use live date, else fallback to BASE_TODAY
+      const y = now.getFullYear();
+      if (y >= 2026 && y <= 2027) {
+        const pad = n => String(n).padStart(2, "0");
+        return `${y}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+      }
+      return BASE_TODAY;
+    }
+
+    const TODAY_STR = getTodayDateStr();
+    document.getElementById("baseDateText").textContent = TODAY_STR;
+
+    function daysUntil(dateStr) {
+      const [y1, m1, d1] = TODAY_STR.split("-").map(Number);
+      const [y2, m2, d2] = dateStr.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    function weekdayCN(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const names = ["周日","周一","周二","周三","周四","周五","周六"];
+      return names[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    // Persistent Favorites
+    const FAV_KEY = "ccf_ab_2027_favs_v1";
+    let favSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      if (Array.isArray(saved)) favSet = new Set(saved);
+    } catch (_) {}
+
+    function saveFavs() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify([...favSet])); } catch (_) {}
+    }
+
+    // State
+    const state = {
+      search: "",
+      rank: "ALL",       // ALL | A | B
+      status: "ALL",     // ALL | confirmed | estimated
+      month: 0,          // 0 = all, 1..5
+      domain: "ALL",     // ALL | DS | ...
+      favOnly: false,
+      view: "timeline",  // timeline | calendar | table
+      calMonth: 1,       // 1..5
+      sort: "date_asc",  // date_asc | rank_date | confirmed_first | abbr_asc
+      tableSort: { key: "deadline", dir: 1 },
+      modalId: null
+    };
+
+    function matchesFilters(item, opts = {}) {
+      const ignoreMonth = opts.ignoreMonth || false;
+      const ignoreDomain = opts.ignoreDomain || false;
+      if (state.rank !== "ALL" && item.rank !== state.rank) return false;
+      if (state.status === "confirmed" && !item.confirmed) return false;
+      if (state.status === "estimated" && item.confirmed) return false;
+      if (!ignoreMonth && state.month !== 0 && item.month !== state.month) return false;
+      if (!ignoreDomain && state.domain !== "ALL" && item.cat !== state.domain) return false;
+      if (state.favOnly && !favSet.has(item.abbrShort)) return false;
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        const hay = `${item.abbr} ${item.full} ${item.catFull} ${item.place} ${item.round} ${item.note} ${item.pub}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function getFilteredSorted() {
+      const list = DATA.filter(x => matchesFilters(x));
+      const mode = state.view === "table" ? "table" : state.sort;
+      if (mode === "table") {
+        const { key, dir } = state.tableSort;
+        list.sort((a, b) => {
+          let va = a[key] ?? "", vb = b[key] ?? "";
+          if (key === "confirmed") { va = a.confirmed ? 1 : 0; vb = b.confirmed ? 1 : 0; }
+          if (va < vb) return -1 * dir;
+          if (va > vb) return 1 * dir;
+          return a.deadline.localeCompare(b.deadline);
+        });
+      } else if (mode === "rank_date") {
+        list.sort((a, b) => (a.rank !== b.rank ? (a.rank === "A" ? -1 : 1) : a.deadline.localeCompare(b.deadline)));
+      } else if (mode === "confirmed_first") {
+        list.sort((a, b) => (a.confirmed !== b.confirmed ? (a.confirmed ? -1 : 1) : a.deadline.localeCompare(b.deadline)));
+      } else if (mode === "abbr_asc") {
+        list.sort((a, b) => a.abbrShort.localeCompare(b.abbrShort) || a.deadline.localeCompare(b.deadline));
+      } else {
+        list.sort((a, b) => a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? a.abbrShort.localeCompare(b.abbrShort) : (a.rank === "A" ? -1 : 1)));
+      }
+      return list;
+    }
+
+    function uniqueConfStats(list) {
+      const map = new Map();
+      for (const x of list) {
+        const key = `${x.abbrShort}|${x.cat}`;
+        if (!map.has(key)) map.set(key, x.rank);
+      }
+      let a = 0, b = 0;
+      for (const r of map.values()) { if (r === "A") a++; else b++; }
+      return { total: map.size, a, b };
+    }
+
+    function renderKPIs(filtered) {
+      const u = uniqueConfStats(filtered);
+      document.getElementById("kpiConfs").textContent = u.total;
+      document.getElementById("kpiRounds").textContent = `共 ${filtered.length} 个截稿轮次`;
+      document.getElementById("kpiA").textContent = `A 类 ${u.a}`;
+      document.getElementById("kpiB").textContent = `B 类 ${u.b}`;
+      const pctA = u.total ? Math.round((u.a / u.total) * 100) : 0;
+      document.getElementById("kpiBarA").style.width = `${pctA}%`;
+      document.getElementById("kpiBarB").style.width = `${u.total ? 100 - pctA : 0}%`;
+
+      const confN = filtered.filter(x => x.confirmed).length;
+      const estN = filtered.length - confN;
+      document.getElementById("kpiConfStatus").textContent = `已确认 ${confN}`;
+      document.getElementById("kpiEstStatus").textContent = `往年参考 ${estN}`;
+      document.getElementById("favCount").textContent = favSet.size;
+
+      // Next upcoming confirmed deadline within current filter (or global if none)
+      const upcoming = filtered.filter(x => x.confirmed && daysUntil(x.deadline) >= 0)
+        .sort((a, b) => a.deadline.localeCompare(b.deadline))[0]
+        || filtered.filter(x => daysUntil(x.deadline) >= 0).sort((a, b) => a.deadline.localeCompare(b.deadline))[0];
+
+      const nextCard = document.getElementById("kpiNextCard");
+      if (upcoming) {
+        const diff = daysUntil(upcoming.deadline);
+        document.getElementById("kpiNextTitle").textContent = `${upcoming.abbrShort} (${upcoming.rank})`;
+        document.getElementById("kpiNextDate").textContent = upcoming.deadline;
+        document.getElementById("kpiNextCountdown").textContent = diff === 0 ? "今日截稿" : `剩余 ${diff} 天`;
+        nextCard.dataset.id = upcoming.id;
+      } else {
+        document.getElementById("kpiNextTitle").textContent = "无匹配记录";
+        document.getElementById("kpiNextDate").textContent = "--";
+        document.getElementById("kpiNextCountdown").textContent = "--";
+        delete nextCard.dataset.id;
+      }
+    }
+
+    function renderMonthChart() {
+      const base = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
+      const stats = MONTHS.map(m => {
+        const rows = base.filter(x => x.month === m);
+        const a = rows.filter(x => x.rank === "A").length;
+        const b = rows.filter(x => x.rank === "B").length;
+        const conf = rows.filter(x => x.confirmed).length;
+        return { m, a, b, total: a + b, conf };
+      });
+      const maxVal = Math.max(1, ...stats.map(s => s.total));
+      const W = 420, H = 190, padL = 16, padR = 16, padT = 28, padB = 42;
+      const chartH = H - padT - padB;
+      const colW = (W - padL - padR) / 5;
+      const barW = Math.min(44, colW * 0.54);
+
+      const barsSvg = stats.map((s, idx) => {
+        const cx = padL + colW * idx + colW / 2;
+        const x = cx - barW / 2;
+        const totalH = (s.total / maxVal) * chartH;
+        const hA = s.total ? (s.a / s.total) * totalH : 0;
+        const hB = totalH - hA;
+        const yTop = padT + chartH - totalH;
+        const yA = padT + chartH - hA;
+        const isActive = state.month === s.m;
+        const isDim = state.month !== 0 && !isActive;
+        const opacity = isDim ? 0.35 : 1;
+
+        return `
+          <g class="bar-hover cursor-pointer" data-month="${s.m}" style="opacity:${opacity}">
+            <rect x="${cx - colW*0.44}" y="${padT - 18}" width="${colW*0.88}" height="${chartH + 54}" rx="8"
+              fill="${isActive ? 'color-mix(in srgb, var(--primary) 10%, transparent)' : 'transparent'}"
+              stroke="${isActive ? 'var(--primary)' : 'transparent'}" stroke-width="1.5" />
+            <text x="${cx}" y="${Math.max(14, yTop - 6)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${s.total}</text>
+            ${hB > 0 ? `<rect x="${x}" y="${yTop}" width="${barW}" height="${hB}" rx="3" fill="var(--chart-2)" />` : ""}
+            ${hA > 0 ? `<rect x="${x}" y="${yA}" width="${barW}" height="${hA}" rx="3" fill="var(--chart-1)" />` : ""}
+            <text x="${cx}" y="${padT + chartH + 17}" text-anchor="middle" font-size="12" font-weight="${isActive ? '700' : '500'}" fill="${isActive ? 'var(--primary)' : 'var(--foreground)'}">${s.m} 月</text>
+            <text x="${cx}" y="${padT + chartH + 33}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">A${s.a}/B${s.b}</text>
+          </g>
+        `;
+      }).join("");
+
+      document.getElementById("monthChartWrap").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[300px]" role="img" aria-label="1至5月截稿分布柱状图">
+          <line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="var(--card-border)" stroke-width="1" />
+          ${barsSvg}
+        </svg>
+      `;
+
+      document.querySelectorAll("#monthChartWrap [data-month]").forEach(el => {
+        el.addEventListener("click", () => {
+          const m = Number(el.dataset.month);
+          state.month = state.month === m ? 0 : m;
+          if (state.month !== 0) state.calMonth = state.month;
+          renderAll();
+        });
+      });
+    }
+
+    function renderDomainChart() {
+      const base = DATA.filter(x => matchesFilters(x, { ignoreDomain: true }));
+      const stats = DOMAIN_ORDER.map(code => {
+        const rows = base.filter(x => x.cat === code);
+        const u = uniqueConfStats(rows);
+        return { code, short: DOMAINS[code].short, ...u };
+      }).sort((a, b) => b.total - a.total);
+      const maxVal = Math.max(1, ...stats.map(s => s.total));
+
+      document.getElementById("btnClearDomain").classList.toggle("hidden", state.domain === "ALL");
+
+      document.getElementById("domainChartWrap").innerHTML = stats.map(s => {
+        const isActive = state.domain === s.code;
+        const isDim = state.domain !== "ALL" && !isActive;
+        const wA = (s.a / maxVal) * 100;
+        const wB = (s.b / maxVal) * 100;
+        return `
+          <button type="button" data-domain="${s.code}" class="text-left p-1.5 rounded-lg border transition cursor-pointer ${isActive ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-transparent hover:bg-[var(--content)]'}" style="opacity:${isDim ? 0.45 : 1}">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="truncate font-medium ${isActive ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'}">${esc(s.short)}</span>
+              <span class="tabular-nums text-[var(--muted-foreground)] shrink-0"><strong class="text-[var(--foreground)]">${s.total}</strong> (A${s.a}/B${s.b})</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-[var(--secondary)] overflow-hidden flex">
+              <div style="width:${wA}%; background:var(--chart-1);" class="h-full transition-all"></div>
+              <div style="width:${wB}%; background:var(--chart-2);" class="h-full transition-all"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#domainChartWrap [data-domain]").forEach(el => {
+        el.addEventListener("click", () => {
+          const code = el.dataset.domain;
+          state.domain = state.domain === code ? "ALL" : code;
+          renderAll();
+        });
+      });
+    }
+
+    function renderFilterChips() {
+      // Rank & Status buttons
+      document.querySelectorAll(".rank-btn").forEach(btn => {
+        const active = btn.dataset.rank === state.rank;
+        btn.className = `rank-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      document.querySelectorAll(".status-btn").forEach(btn => {
+        const active = btn.dataset.status === state.status;
+        btn.className = `status-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      const favBtn = document.getElementById("btnFavOnly");
+      favBtn.className = `text-xs px-2.5 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${state.favOnly ? 'pill-active' : 'pill-idle'}`;
+
+      // Month chips
+      const baseMonth = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
+      const monthItems = [{ m: 0, label: `全部 (${baseMonth.length})` }, ...MONTHS.map(m => ({
+        m, label: `${m} 月 (${baseMonth.filter(x => x.month === m).length})`
+      }))];
+      document.getElementById("monthChips").innerHTML = monthItems.map(item => `
+        <button type="button" data-mchip="${item.m}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.month === item.m ? 'pill-active' : 'pill-idle'}">${item.label}</button>
+      `).join("");
+      document.querySelectorAll("[data-mchip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.month = Number(btn.dataset.mchip);
+          if (state.month !== 0) state.calMonth = state.month;
+          renderAll();
+        });
+      });
+
+      // Domain chips
+      const baseDom = DATA.filter(x => matchesFilters(x, { ignoreDomain: true }));
+      const domItems = [{ code: "ALL", label: `全部领域` }, ...DOMAIN_ORDER.map(code => ({
+        code, label: `${DOMAINS[code].short} (${uniqueConfStats(baseDom.filter(x => x.cat === code)).total})`
+      }))];
+      document.getElementById("domainChips").innerHTML = domItems.map(item => `
+        <button type="button" data-dchip="${item.code}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.domain === item.code ? 'pill-active' : 'pill-idle'}">${esc(item.label)}</button>
+      `).join("");
+      document.querySelectorAll("[data-dchip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.domain = btn.dataset.dchip;
+          renderAll();
+        });
+      });
+
+      // View tabs
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        const active = btn.dataset.view === state.view;
+        btn.className = `view-btn px-3 py-1.5 rounded-md font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      document.getElementById("sortWrap").classList.toggle("hidden", state.view === "calendar" || state.view === "table");
+    }
+
+    function countdownBadgeHTML(item) {
+      const d = daysUntil(item.deadline);
+      if (d < 0) return `<span class="text-xs px-2 py-0.5 rounded-md badge-neutral tabular-nums">已过 ${Math.abs(d)} 天</span>`;
+      if (d <= 14) return `<span class="text-xs px-2 py-0.5 rounded-md badge-urgent font-semibold tabular-nums">${d === 0 ? '今日截止' : `剩 ${d} 天`}</span>`;
+      return `<span class="text-xs px-2 py-0.5 rounded-md badge-neutral tabular-nums">剩 ${d} 天</span>`;
+    }
+
+    function renderTimeline(list) {
+      const container = document.getElementById("viewTimeline");
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-10 text-center text-sm text-[var(--muted-foreground)]">当前筛选条件下暂无匹配的 CCF A/B 会议，可尝试放宽条件或点击「重置筛选」。</div>`;
+        return;
+      }
+
+      // Group by month if sorted by date, otherwise show flat list
+      const groupByMonth = state.sort === "date_asc";
+      const groups = groupByMonth
+        ? MONTHS.map(m => ({ title: `2027 年 ${m} 月`, m, items: list.filter(x => x.month === m) })).filter(g => g.items.length > 0)
+        : [{ title: `全部匹配结果（共 ${list.length} 个截稿轮次）`, m: 0, items: list }];
+
+      container.innerHTML = groups.map(g => {
+        const aCount = g.items.filter(x => x.rank === "A").length;
+        const bCount = g.items.filter(x => x.rank === "B").length;
+        const confCount = g.items.filter(x => x.confirmed).length;
+
+        const cards = g.items.map(item => {
+          const isFav = favSet.has(item.abbrShort);
+          const md = item.deadline.slice(5);
+          return `
+            <article class="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-3.5 transition flex flex-col sm:flex-row sm:items-center gap-3 ${item.confirmed ? '' : 'border-dashed'}">
+              <!-- Date Box -->
+              <div class="flex sm:flex-col items-center sm:items-center justify-between sm:justify-center sm:w-24 shrink-0 sm:pr-3 sm:border-r border-[var(--card-border)] gap-2">
+                <div class="flex sm:flex-col items-baseline sm:items-center gap-1.5 sm:gap-0">
+                  <span class="text-base sm:text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">${md}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">${weekdayCN(item.deadline)} · ${esc(item.tz)}</span>
+                </div>
+                ${countdownBadgeHTML(item)}
+              </div>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0 space-y-1.5 cursor-pointer" data-open-id="${item.id}">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-sm sm:text-base font-bold text-[var(--foreground)]">${esc(item.abbr)}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded font-semibold ${item.rank === 'A' ? 'badge-a' : 'badge-b'}">CCF-${item.rank}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded font-medium ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '2027 已确认' : '往年参考'}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded badge-neutral">${esc(item.catShort)}</span>
+                  ${item.round !== "主会常规轮" ? `<span class="text-xs px-1.5 py-0.5 rounded badge-neutral">${esc(item.round)}</span>` : ""}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] line-clamp-1">${esc(item.full)}</div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                  ${item.abs ? `<span>摘要截稿: <strong class="font-mono text-[var(--foreground)]">${item.abs}</strong></span>` : ""}
+                  ${item.confDate !== "TBD" ? `<span>会期: ${esc(item.confDate)}</span>` : `<span>届次: ${item.confYear}</span>`}
+                  ${item.place !== "TBD" ? `<span>地点: ${esc(item.place)}</span>` : ""}
+                  ${!item.confirmed && item.refDate ? `<span>往年参照: <span class="font-mono">${item.refDate}</span></span>` : ""}
+                </div>
+                ${item.note ? `<div class="text-xs text-[var(--muted-foreground)]">${esc(item.note)}</div>` : ""}
+              </div>
+
+              <!-- Actions -->
+              <div class="flex sm:flex-col items-center sm:items-end justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--card-border)]">
+                <button type="button" data-fav="${esc(item.abbrShort)}" title="收藏会议" class="text-xs px-2.5 py-1 rounded-lg border transition cursor-pointer ${isFav ? 'pill-active' : 'pill-idle'}">
+                  ${isFav ? '★ 已收藏' : '☆ 收藏'}
+                </button>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-open-id="${item.id}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer">详情</button>
+                  <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline whitespace-nowrap">官网 ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${g.title}</h3>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums">共 ${g.items.length} 轮</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded badge-a tabular-nums">A 类 ${aCount}</span>
+                <span class="px-2 py-0.5 rounded badge-b tabular-nums">B 类 ${bCount}</span>
+                <span class="text-[var(--muted-foreground)] tabular-nums">已确认 ${confCount}/${g.items.length}</span>
+              </div>
+            </div>
+            <div class="space-y-2.5">${cards}</div>
+          </section>
+        `;
+      }).join("");
+
+      bindItemInteractions(container);
+    }
+
+    function renderCalendar(list) {
+      const container = document.getElementById("viewCalendar");
+      if (state.month !== 0) state.calMonth = state.month;
+      const m = state.calMonth;
+      const monthItems = list.filter(x => x.month === m);
+
+      const tabsHtml = MONTHS.map(mo => {
+        const cnt = list.filter(x => x.month === mo).length;
+        const active = mo === m;
+        return `
+          <button type="button" data-cal-m="${mo}" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${active ? 'pill-active' : 'pill-idle'}">
+            2027年${mo}月 (${cnt})
+          </button>
+        `;
+      }).join("");
+
+      // Build calendar grid (Monday-first)
+      const firstDay = new Date(Date.UTC(2027, m - 1, 1));
+      const startOffset = (firstDay.getUTCDay() + 6) % 7; // Mon=0 .. Sun=6
+      const daysInMonth = new Date(Date.UTC(2027, m, 0)).getUTCDate();
+      const byDay = {};
+      for (const item of monthItems) {
+        (byDay[item.day] ||= []).push(item);
+      }
+
+      // Peak days summary
+      const peaks = Object.entries(byDay).filter(([, arr]) => arr.length >= 3).sort((a, b) => Number(a[0]) - Number(b[0]));
+      const peakHtml = peaks.length
+        ? `<div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-2">
+             <span class="font-medium text-[var(--foreground)]">本月扎堆截稿日:</span>
+             ${peaks.map(([d, arr]) => `<span class="px-2 py-0.5 rounded badge-urgent tabular-nums">${m}月${d}日 (${arr.length} 场)</span>`).join("")}
+           </div>`
+        : "";
+
+      const cells = [];
+      for (let i = 0; i < startOffset; i++) {
+        cells.push(`<div class="min-h-[92px] p-1.5 bg-[var(--content)] border-r border-b border-[var(--card-border)] opacity-60"></div>`);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const evs = byDay[d] || [];
+        const isPeak = evs.length >= 3;
+        cells.push(`
+          <div class="min-h-[92px] p-1.5 border-r border-b border-[var(--card-border)] bg-[var(--card)] flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold ${isPeak ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">${d}</span>
+              ${evs.length ? `<span class="text-xs tabular-nums text-[var(--muted-foreground)]">${evs.length}</span>` : ""}
+            </div>
+            <div class="space-y-1">
+              ${evs.map(ev => `
+                <button type="button" data-open-id="${ev.id}" title="${esc(ev.abbr)} (${ev.rank}) - ${esc(ev.full)}"
+                  class="w-full text-left text-xs px-1.5 py-0.5 rounded truncate cursor-pointer transition hover:opacity-80 ${ev.rank === 'A' ? 'cal-pill-a' : 'cal-pill-b'} ${ev.confirmed ? '' : 'cal-pill-est'}">
+                  <span class="font-semibold">${esc(ev.abbrShort)}</span>${ev.confirmed ? '' : '*'}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `);
+      }
+      const rem = (7 - (cells.length % 7)) % 7;
+      for (let i = 0; i < rem; i++) {
+        cells.push(`<div class="min-h-[92px] p-1.5 bg-[var(--content)] border-r border-b border-[var(--card-border)] opacity-60"></div>`);
+      }
+
+      container.innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${tabsHtml}</div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span>实框 = 2027已确认</span>
+              <span>虚框带* = 往年参考</span>
+            </div>
+          </div>
+          ${peakHtml}
+          <div class="overflow-x-auto">
+            <div class="min-w-[680px] border-t border-l border-[var(--card-border)] rounded-lg overflow-hidden">
+              <div class="grid grid-cols-7 bg-[var(--secondary)] text-xs font-semibold text-[var(--secondary-foreground)]">
+                ${["周一","周二","周三","周四","周五","周六","周日"].map(w => `<div class="py-2 text-center border-r border-b border-[var(--card-border)]">${w}</div>`).join("")}
+              </div>
+              <div class="grid grid-cols-7">${cells.join("")}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-cal-m]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.calMonth = Number(btn.dataset.calM);
+          if (state.month !== 0) state.month = state.calMonth;
+          renderAll();
+        });
+      });
+      bindItemInteractions(container);
+    }
+
+    function renderTable(list) {
+      const container = document.getElementById("viewTable");
+      if (!list.length) {
+        container.innerHTML = `<div class="p-10 text-center text-sm text-[var(--muted-foreground)]">暂无匹配记录。</div>`;
+        return;
+      }
+
+      const sortArrow = key => state.tableSort.key === key ? (state.tableSort.dir === 1 ? " ↑" : " ↓") : "";
+      const cols = [
+        { key: "deadline", label: "论文截稿" },
+        { key: "abbrShort", label: "会议" },
+        { key: "rank", label: "等级" },
+        { key: "catShort", label: "领域" },
+        { key: "abs", label: "摘要截稿" },
+        { key: "confirmed", label: "状态" }
+      ];
+
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
+                <th class="py-2.5 px-3 w-8">★</th>
+                ${cols.map(c => `<th data-tsort="${c.key}" class="py-2.5 px-3 font-semibold whitespace-nowrap cursor-pointer hover:text-[var(--primary)] select-none">${c.label}${sortArrow(c.key)}</th>`).join("")}
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">轮次 / 会议时间地点</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              ${list.map(item => {
+                const isFav = favSet.has(item.abbrShort);
+                return `
+                  <tr class="hover:bg-[var(--content)] transition">
+                    <td class="py-2.5 px-3">
+                      <button type="button" data-fav="${esc(item.abbrShort)}" class="text-sm cursor-pointer ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${isFav ? '★' : '☆'}</button>
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap font-mono font-semibold text-[var(--foreground)]">
+                      ${item.deadline}
+                      <div class="text-xs font-normal text-[var(--muted-foreground)]">${esc(item.tz)}</div>
+                    </td>
+                    <td class="py-2.5 px-3 min-w-[180px] max-w-[260px] cursor-pointer" data-open-id="${item.id}">
+                      <div class="font-bold text-[var(--foreground)]">${esc(item.abbr)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)] truncate" title="${esc(item.full)}">${esc(item.full)}</div>
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-1.5 py-0.5 rounded font-semibold ${item.rank === 'A' ? 'badge-a' : 'badge-b'}">CCF-${item.rank}</span>
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${esc(item.catShort)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap font-mono text-[var(--muted-foreground)]">${item.abs || "—"}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <span class="px-1.5 py-0.5 rounded font-medium ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '2027已确认' : '往年参考'}</span>
+                    </td>
+                    <td class="py-2.5 px-3 min-w-[160px] max-w-[240px] text-[var(--muted-foreground)]">
+                      <div class="truncate">${esc(item.round)}${item.place !== 'TBD' ? ` · ${esc(item.place)}` : ''}</div>
+                      ${item.confDate !== 'TBD' ? `<div class="truncate">${esc(item.confDate)}</div>` : ''}
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap text-right space-x-2">
+                      <button type="button" data-open-id="${item.id}" class="text-[var(--link)] hover:underline cursor-pointer">详情</button>
+                      <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">官网 ↗</a>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-tsort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.tsort;
+          if (state.tableSort.key === k) state.tableSort.dir *= -1;
+          else state.tableSort = { key: k, dir: 1 };
+          renderAll();
+        });
+      });
+      bindItemInteractions(container);
+    }
+
+    function bindItemInteractions(root) {
+      root.querySelectorAll("[data-open-id]").forEach(el => {
+        el.addEventListener("click", () => openModal(Number(el.dataset.openId)));
+      });
+      root.querySelectorAll("[data-fav]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const key = btn.dataset.fav;
+          if (favSet.has(key)) favSet.delete(key);
+          else favSet.add(key);
+          saveFavs();
+          renderAll();
+        });
+      });
+    }
+
+    function openModal(id) {
+      const item = DATA.find(x => x.id === id);
+      if (!item) return;
+      state.modalId = id;
+      const isFav = favSet.has(item.abbrShort);
+      const diff = daysUntil(item.deadline);
+
+      document.getElementById("modalTitle").textContent = item.abbr;
+      const rankEl = document.getElementById("modalRank");
+      rankEl.textContent = `CCF-${item.rank}`;
+      rankEl.className = `text-xs px-2 py-0.5 rounded-md font-semibold ${item.rank === 'A' ? 'badge-a' : 'badge-b'}`;
+
+      const statusEl = document.getElementById("modalStatus");
+      statusEl.textContent = item.confirmed ? "2027 官方已确认" : "往年参考 · 2027 待官宣";
+      statusEl.className = `text-xs px-2 py-0.5 rounded-md font-semibold ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}`;
+
+      document.getElementById("modalFullName").textContent = item.full;
+
+      const bjPaper = toBeijingTimeLabel(item.deadline, item.tz);
+      const bjAbs = item.abs ? toBeijingTimeLabel(item.abs, item.tz) : "";
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">论文截稿日期（${item.confirmed ? '已确认' : '预计'}）</div>
+            <div class="mt-1 text-base font-bold font-mono text-[var(--foreground)]">${item.deadline} <span class="text-xs font-normal text-[var(--muted-foreground)]">${weekdayCN(item.deadline)} (${esc(item.tz)})</span></div>
+            <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">${esc(bjPaper)}</div>
+            <div class="mt-1.5">${countdownBadgeHTML(item)}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">摘要注册 / 截稿日期</div>
+            <div class="mt-1 text-base font-bold font-mono text-[var(--foreground)]">${item.abs || "无单独要求 / 未公布"}</div>
+            ${bjAbs ? `<div class="mt-0.5 text-xs text-[var(--muted-foreground)]">${esc(bjAbs)}</div>` : ""}
+            ${!item.confirmed && item.refDate ? `<div class="mt-1.5 text-xs text-[var(--warning)]">往年参照截稿: ${item.refDate}</div>` : ""}
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs pt-1">
+          <div><dt class="text-[var(--muted-foreground)]">CCF 第七版领域</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.catFull)}</dd></div>
+          <div><dt class="text-[var(--muted-foreground)]">出版社</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.pub)}</dd></div>
+          <div><dt class="text-[var(--muted-foreground)]">截稿轮次</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.round)}（对应 ${item.confYear} 届）</dd></div>
+          <div><dt class="text-[var(--muted-foreground)]">会议时间与地点</dt><dd class="font-medium text-[var(--foreground)] mt-0.5">${esc(item.confDate)} · ${esc(item.place)}</dd></div>
+        </dl>
+
+        ${item.note ? `<div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--foreground)] leading-relaxed"><span class="text-[var(--muted-foreground)]">备注：</span>${esc(item.note)}</div>` : ""}
+      `;
+
+      document.getElementById("modalActions").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">会议官网 ↗</a>
+          <a href="${esc(item.dblp)}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">DBLP ↗</a>
+          <button id="btnModalIcs" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">下载 .ics 提醒</button>
+        </div>
+        <button id="btnModalFav" type="button" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer ${isFav ? 'pill-active' : 'pill-idle'}">${isFav ? '★ 已收藏' : '☆ 收藏'}</button>
+      `;
+
+      document.getElementById("btnModalIcs").addEventListener("click", () => downloadICS([item], `${item.abbrShort.replace(/\s+/g,"_")}_2027.ics`));
+      document.getElementById("btnModalFav").addEventListener("click", () => {
+        if (favSet.has(item.abbrShort)) favSet.delete(item.abbrShort);
+        else favSet.add(item.abbrShort);
+        saveFavs();
+        renderAll();
+        openModal(id);
+      });
+
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      state.modalId = null;
+      document.getElementById("detailModal").classList.add("hidden");
+    }
+
+    // Export helpers
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportCSV(items) {
+      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","往年参照","备注","官网","DBLP"];
+      const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [header.map(q).join(",")];
+      for (const x of items) {
+        lines.push([
+          x.abbr, x.full, `CCF-${x.rank}`, x.catFull, x.deadline, x.abs, x.tz,
+          x.confirmed ? "2027已确认" : "往年参考", x.round, x.confYear, x.confDate,
+          x.place, x.refDate, x.note, x.link, x.dblp
+        ].map(q).join(","));
+      }
+      triggerDownload("ccf_ab_jan_may_2027.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function downloadICS(items, filename) {
+      const cleanDate = d => d.replace(/-/g, "");
+      const nextDay = d => {
+        const [y, m, day] = d.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, day + 1));
+        const pad = n => String(n).padStart(2, "0");
+        return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth()+1)}${pad(dt.getUTCDate())}`;
+      };
+      const escIcs = s => String(s || "").replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+      const vevents = items.map(x => [
+        "BEGIN:VEVENT",
+        `UID:ccf2027-${x.id}@quickpaper`,
+        `DTSTART;VALUE=DATE:${cleanDate(x.deadline)}`,
+        `DTEND;VALUE=DATE:${nextDay(x.deadline)}`,
+        `SUMMARY:${escIcs(`[CCF-${x.rank}${x.confirmed ? '' : '·预计'}] ${x.abbrShort} 截稿 (${x.round})`)}`,
+        `DESCRIPTION:${escIcs(`${x.full}\\n领域: ${x.catFull}\\n时区: ${x.tz} (${toBeijingTimeLabel(x.deadline, x.tz)})\\n摘要截稿: ${x.abs || '无'}\\n官网: ${x.link}`)}`,
+        `URL:${x.link}`,
+        "END:VEVENT"
+      ].join("\r\n")).join("\r\n");
+
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//CCF 2027 Deadlines//CN",
+        "CALSCALE:GREGORIAN",
+        vevents,
+        "END:VCALENDAR"
+      ].join("\r\n");
+      triggerDownload(filename, ics, "text/calendar;charset=utf-8");
+    }
+
+    function renderAll() {
+      const list = getFilteredSorted();
+      renderKPIs(list);
+      renderMonthChart();
+      renderDomainChart();
+      renderFilterChips();
+
+      document.getElementById("resultMeta").textContent = `显示 ${list.length} 条截稿轮次（${uniqueConfStats(list).total} 个会议）`;
+
+      document.getElementById("viewTimeline").classList.toggle("hidden", state.view !== "timeline");
+      document.getElementById("viewCalendar").classList.toggle("hidden", state.view !== "calendar");
+      document.getElementById("viewTable").classList.toggle("hidden", state.view !== "table");
+
+      if (state.view === "timeline") renderTimeline(list);
+      else if (state.view === "calendar") renderCalendar(list);
+      else renderTable(list);
+    }
+
+    // Event bindings
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value.trim();
+      renderAll();
+    });
+    document.querySelectorAll(".rank-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.rank = btn.dataset.rank; renderAll(); });
+    });
+    document.querySelectorAll(".status-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.status = btn.dataset.status; renderAll(); });
+    });
+    document.getElementById("btnFavOnly").addEventListener("click", () => {
+      state.favOnly = !state.favOnly;
+      renderAll();
+    });
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.view = btn.dataset.view; renderAll(); });
+    });
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderAll();
+    });
+    document.getElementById("btnClearDomain").addEventListener("click", () => {
+      state.domain = "ALL";
+      renderAll();
+    });
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.search = "";
+      state.rank = "ALL";
+      state.status = "ALL";
+      state.month = 0;
+      state.domain = "ALL";
+      state.favOnly = false;
+      state.sort = "date_asc";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "date_asc";
+      renderAll();
+    });
+    document.getElementById("btnExportCsv").addEventListener("click", () => exportCSV(getFilteredSorted()));
+    document.getElementById("btnExportIcs").addEventListener("click", () => downloadICS(getFilteredSorted(), "ccf_ab_jan_may_2027.ics"));
+    document.getElementById("kpiNextCard").addEventListener("click", e => {
+      const id = Number(e.currentTarget.dataset.id);
+      if (id) openModal(id);
+    });
+    document.getElementById("btnToggleMoreFilters").addEventListener("click", () => {
+      document.getElementById("secondaryFilters").classList.toggle("hidden");
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && state.modalId !== null) closeModal();
+    });
+
+    
+    // Standalone Light/Dark Theme toggle
+    const THEME_KEY = "ccf_ab_2027_theme_v1";
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("btnTheme");
+      if (btn) btn.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+    }
+    let initTheme = "light";
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "dark" || savedTheme === "light") initTheme = savedTheme;
+      else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initTheme = "dark";
+    } catch (_) {}
+    applyTheme(initTheme);
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
