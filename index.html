@@ -150,24 +150,24 @@
 
         <!-- Mobile-only Theme & GitHub -->
         <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-          <button type="button" class="theme-toggle-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" title="切换浅色/深色主题">🌙</button>
+          <button type="button" class="theme-toggle-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" title="切换浅色/深色主题">深色</button>
           <a href="https://github.com/MySinkhub/ccf-2027-deadlines" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">GitHub ↗</a>
         </div>
       </div>
 
       <!-- Center: Primary 4-Page Navigation Tabs -->
       <div class="inline-flex items-center rounded-xl border border-[var(--border)] p-1 bg-[var(--background)] text-xs sm:text-sm overflow-x-auto no-scrollbar whitespace-nowrap self-start lg:self-auto max-w-full" role="tablist" aria-label="视图切换">
-        <button data-view="overview" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">📊 数据概览</button>
-        <button data-view="timeline" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">📅 时间轴视图</button>
-        <button data-view="calendar" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">🗓️ 1–5 月历视图</button>
-        <button data-view="table" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">📋 完整表格</button>
+        <button data-view="overview" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">数据概览</button>
+        <button data-view="timeline" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">时间轴视图</button>
+        <button data-view="calendar" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">1–5 月历视图</button>
+        <button data-view="table" role="tab" class="view-btn px-3 py-1.5 rounded-lg font-medium transition cursor-pointer">完整表格</button>
       </div>
 
       <!-- Desktop Right: Quick Actions -->
       <div class="hidden lg:flex items-center gap-1.5 shrink-0">
         <button type="button" class="export-csv-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">导出 CSV</button>
         <button type="button" class="export-ics-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer">导出 .ics</button>
-        <button type="button" class="theme-toggle-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer" title="切换浅色/深色主题">🌙 深色</button>
+        <button type="button" class="theme-toggle-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition cursor-pointer" title="切换浅色/深色主题">深色</button>
         <a href="https://github.com/MySinkhub/ccf-2027-deadlines" target="_blank" rel="noopener noreferrer" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] transition">GitHub ↗</a>
       </div>
     </div>
@@ -184,8 +184,7 @@
             <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">2027 年 1–5 月 CCF A/B 类会议截稿概览</h1>
             <a href="https://github.com/MySinkhub/ccf-2027-deadlines/actions" target="_blank" rel="noopener noreferrer" class="text-xs px-2 py-0.5 rounded-full font-medium badge-neutral hover:border-[var(--primary)] transition">每日自动同步 ccfddl</a>
           </div>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            基准日期 <span id="baseDateText" class="font-mono text-[var(--foreground)]">2026-12-24</span> · 自动同步 <span id="syncMetaText" class="font-mono text-[var(--foreground)]">--</span> · 明确区分「2027 已确认」与「往年规律预计」
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">基准日期 <span id="baseDateText" class="font-mono text-[var(--foreground)]">2026-12-24</span> · 自动同步 <span id="syncMetaText" class="font-mono text-[var(--foreground)]">--</span> · 明确区分「2027 已确认」与「往年规律预计」
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -304,8 +303,7 @@
       <!-- Methodology & Exclusion Notes -->
       <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-2">
         <details open>
-          <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">
-            数据口径、核验说明与已排除会议清单
+          <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">数据口径、核验说明与已排除会议清单
           </summary>
           <div class="mt-3 space-y-2 leading-relaxed">
             <p><strong class="text-[var(--foreground)]">1. 等级标准：</strong>严格依据中国计算机学会官网发布的 <strong>第七版《中国计算机学会推荐国际学术会议和期刊目录》（2026 年 3 月 31 日正式版，4 月 9 日勘误更新）</strong>。第七版中 ICLR 为 AI A 类、IJCAI 调整为 AI B 类、USENIX ATC 更名为 ACM SIGOPS ATC。</p>
@@ -353,18 +351,15 @@
           </div>
 
           <!-- Favorites toggle -->
-          <button id="btnFavOnly" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border pill-idle transition cursor-pointer whitespace-nowrap">
-            ★ 收藏 (<span id="favCount">0</span>)
+          <button id="btnFavOnly" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border pill-idle transition cursor-pointer whitespace-nowrap">收藏 (<span id="favCount">0</span>)
           </button>
 
           <!-- Reset filters -->
-          <button id="btnReset" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer whitespace-nowrap">
-            重置筛选
+          <button id="btnReset" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] transition cursor-pointer whitespace-nowrap">重置筛选
           </button>
 
           <!-- Mobile secondary filter toggle -->
-          <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">
-            月份/领域筛选 ▾
+          <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">月份/领域筛选 ▾
           </button>
         </div>
 
@@ -504,7 +499,7 @@
       };
     });
 
-    // Timezone -> UTC offset hours for Beijing time (UTC+8) conversion
+    // Timezone ->UTC offset hours for Beijing time (UTC+8) conversion
     const TZ_OFFSET = {
       "AoE": -12, "UTC-12": -12, "PT": -8, "UTC-8": -8,
       "UTC-5": -5, "UTC-4": -4, "UTC": 0, "UTC+0": 0
@@ -516,10 +511,10 @@
       const [y, m, d] = dateStr.split("-").map(Number);
       const hourLocal = tz === "PT" ? 17 : 23;
       const minLocal = tz === "PT" ? 0 : 59;
-      // Convert local deadline -> UTC ms -> UTC+8
+      // Convert local deadline ->UTC ms ->UTC+8
       const utcMs = Date.UTC(y, m - 1, d, hourLocal - off, minLocal);
       const bj = new Date(utcMs + 8 * 3600 * 1000);
-      const pad = n => String(n).padStart(2, "0");
+      const pad = n =>String(n).padStart(2, "0");
       return `北京时间 ${bj.getUTCFullYear()}-${pad(bj.getUTCMonth()+1)}-${pad(bj.getUTCDate())} ${pad(bj.getUTCHours())}:${pad(bj.getUTCMinutes())}`;
     }
 
@@ -528,7 +523,7 @@
       // If system clock is around late 2026/2027 use live date, else fallback to BASE_TODAY
       const y = now.getFullYear();
       if (y >= 2026 && y <= 2027) {
-        const pad = n => String(n).padStart(2, "0");
+        const pad = n =>String(n).padStart(2, "0");
         return `${y}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
       }
       return BASE_TODAY;
@@ -667,7 +662,7 @@
     }
 
     function getFilteredSorted() {
-      const list = DATA.filter(x => matchesFilters(x));
+      const list = DATA.filter(x =>matchesFilters(x));
       const mode = state.view === "table" ? "table" : state.sort;
       if (mode === "table") {
         const { key, dir } = state.tableSort;
@@ -675,7 +670,7 @@
           let va = a[key] ?? "", vb = b[key] ?? "";
           if (key === "confirmed") { va = a.confirmed ? 1 : 0; vb = b.confirmed ? 1 : 0; }
           if (va < vb) return -1 * dir;
-          if (va > vb) return 1 * dir;
+          if (va >vb) return 1 * dir;
           return a.earliest.localeCompare(b.earliest) || a.deadline.localeCompare(b.deadline);
         });
       } else if (mode === "rank_date") {
@@ -683,9 +678,9 @@
       } else if (mode === "confirmed_first") {
         list.sort((a, b) => (a.confirmed !== b.confirmed ? (a.confirmed ? -1 : 1) : a.deadline.localeCompare(b.deadline)));
       } else if (mode === "abbr_asc") {
-        list.sort((a, b) => a.abbrShort.localeCompare(b.abbrShort) || a.deadline.localeCompare(b.deadline));
+        list.sort((a, b) =>a.abbrShort.localeCompare(b.abbrShort) || a.deadline.localeCompare(b.deadline));
       } else {
-        list.sort((a, b) => a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? a.abbrShort.localeCompare(b.abbrShort) : (a.rank === "A" ? -1 : 1)));
+        list.sort((a, b) =>a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? a.abbrShort.localeCompare(b.abbrShort) : (a.rank === "A" ? -1 : 1)));
       }
       return list;
     }
@@ -711,16 +706,16 @@
       document.getElementById("kpiBarA").style.width = `${pctA}%`;
       document.getElementById("kpiBarB").style.width = `${u.total ? 100 - pctA : 0}%`;
 
-      const confN = filtered.filter(x => x.confirmed).length;
+      const confN = filtered.filter(x =>x.confirmed).length;
       const estN = filtered.length - confN;
       document.getElementById("kpiConfStatus").textContent = `已确认 ${confN}`;
       document.getElementById("kpiEstStatus").textContent = `往年参考 ${estN}`;
       document.getElementById("favCount").textContent = favSet.size;
 
       // Next upcoming confirmed deadline within current filter (or global if none)
-      const upcoming = filtered.filter(x => x.confirmed && daysUntil(x.deadline) >= 0)
-        .sort((a, b) => a.deadline.localeCompare(b.deadline))[0]
-        || filtered.filter(x => daysUntil(x.deadline) >= 0).sort((a, b) => a.deadline.localeCompare(b.deadline))[0];
+      const upcoming = filtered.filter(x =>x.confirmed && daysUntil(x.deadline) >= 0)
+        .sort((a, b) =>a.deadline.localeCompare(b.deadline))[0]
+        || filtered.filter(x =>daysUntil(x.deadline) >= 0).sort((a, b) =>a.deadline.localeCompare(b.deadline))[0];
 
       const nextCard = document.getElementById("kpiNextCard");
       if (upcoming) {
@@ -739,13 +734,13 @@
 
     function renderMonthChart(base) {
       const stats = MONTHS.map(m => {
-        const rows = base.filter(x => x.month === m);
-        const a = rows.filter(x => x.rank === "A").length;
-        const b = rows.filter(x => x.rank === "B").length;
-        const conf = rows.filter(x => x.confirmed).length;
+        const rows = base.filter(x =>x.month === m);
+        const a = rows.filter(x =>x.rank === "A").length;
+        const b = rows.filter(x =>x.rank === "B").length;
+        const conf = rows.filter(x =>x.confirmed).length;
         return { m, a, b, total: a + b, conf };
       });
-      const maxVal = Math.max(1, ...stats.map(s => s.total));
+      const maxVal = Math.max(1, ...stats.map(s =>s.total));
       const W = 420, H = 190, padL = 16, padR = 16, padT = 28, padB = 42;
       const chartH = H - padT - padB;
       const colW = (W - padL - padR) / 5;
@@ -792,11 +787,11 @@
 
     function renderDomainChart(base) {
       const stats = DOMAIN_ORDER.map(code => {
-        const rows = base.filter(x => x.cat === code);
+        const rows = base.filter(x =>x.cat === code);
         const u = uniqueConfStats(rows);
         return { code, short: DOMAINS[code].short, ...u };
-      }).sort((a, b) => b.total - a.total);
-      const maxVal = Math.max(1, ...stats.map(s => s.total));
+      }).sort((a, b) =>b.total - a.total);
+      const maxVal = Math.max(1, ...stats.map(s =>s.total));
 
       document.getElementById("domainChartWrap").innerHTML = stats.map(s => {
         const wA = (s.a / maxVal) * 100;
@@ -839,9 +834,9 @@
       favBtn.className = `text-xs px-2.5 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${state.favOnly ? 'pill-active' : 'pill-idle'}`;
 
       // Month chips
-      const baseMonth = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
+      const baseMonth = DATA.filter(x =>matchesFilters(x, { ignoreMonth: true }));
       const monthItems = [{ m: 0, label: `全部 (${baseMonth.length})` }, ...MONTHS.map(m => ({
-        m, label: `${m} 月 (${baseMonth.filter(x => x.month === m).length})`
+        m, label: `${m} 月 (${baseMonth.filter(x =>x.month === m).length})`
       }))];
       document.getElementById("monthChips").innerHTML = monthItems.map(item => `
         <button type="button" data-mchip="${item.m}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.month === item.m ? 'pill-active' : 'pill-idle'}">${item.label}</button>
@@ -855,9 +850,9 @@
       });
 
       // Domain chips
-      const baseDom = DATA.filter(x => matchesFilters(x, { ignoreDomain: true }));
+      const baseDom = DATA.filter(x =>matchesFilters(x, { ignoreDomain: true }));
       const domItems = [{ code: "ALL", label: `全部领域` }, ...DOMAIN_ORDER.map(code => ({
-        code, label: `${DOMAINS[code].short} (${uniqueConfStats(baseDom.filter(x => x.cat === code)).total})`
+        code, label: `${DOMAINS[code].short} (${uniqueConfStats(baseDom.filter(x =>x.cat === code)).total})`
       }))];
       document.getElementById("domainChips").innerHTML = domItems.map(item => `
         <button type="button" data-dchip="${item.code}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.domain === item.code ? 'pill-active' : 'pill-idle'}">${esc(item.label)}</button>
@@ -873,7 +868,7 @@
       const polGroups = [
         {
           dim: "qual",
-          label: "🎓 审稿人资历",
+          label: "审稿人资历",
           options: [
             { val: "ALL", text: "不限" },
             { val: "yes", text: "设门槛" },
@@ -882,7 +877,7 @@
         },
         {
           dim: "newcomer",
-          label: "🌱 纯新手/无达标者",
+          label: "纯新手/无达标者",
           options: [
             { val: "ALL", text: "不限" },
             { val: "blocked", text: "会卡/限投" },
@@ -891,7 +886,7 @@
         },
         {
           dim: "cap",
-          label: "🔢 限投篇数",
+          label: "限投篇数",
           options: [
             { val: "ALL", text: "不限" },
             { val: "yes", text: "有限" },
@@ -900,7 +895,7 @@
         },
         {
           dim: "sponsor",
-          label: "🛡️ 担保背书",
+          label: "担保背书",
           options: [
             { val: "ALL", text: "不限" },
             { val: "yes", text: "需担保" },
@@ -909,7 +904,7 @@
         },
         {
           dim: "blind",
-          label: "🙈 盲审",
+          label: "盲审",
           options: [
             { val: "ALL", text: "不限" },
             { val: "double", text: "双盲" },
@@ -919,11 +914,11 @@
       ];
 
       document.getElementById("policyChips").innerHTML = polGroups.map(g => {
-        const base = DATA.filter(x => matchesFilters(x, { ignorePolicyDim: g.dim }));
+        const base = DATA.filter(x =>matchesFilters(x, { ignorePolicyDim: g.dim }));
         const cur = state.policy[g.dim];
         const btns = g.options.map(o => {
           const active = cur === o.val;
-          const cnt = o.val === "ALL" ? "" : `(${uniqueConfStats(base.filter(x => matchesPolicyDim(x, g.dim, o.val))).total})`;
+          const cnt = o.val === "ALL" ? "" : `(${uniqueConfStats(base.filter(x =>matchesPolicyDim(x, g.dim, o.val))).total})`;
           const activeStyle = active
             ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
@@ -959,26 +954,26 @@
       if (!p) return "";
       const tags = [];
       if (p.sponsor_eligibility?.needs_sponsor === true) {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">🛡️ 需担保人</span>`);
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">需担保人</span>`);
       }
       if (p.submission_cap?.has_limit === true) {
-        const capTag = (p.highlights || []).find(h => h.includes("限") || h.includes("篇") || h.includes("权重")) || "有限投篇数";
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">🔢 ${esc(capTag)}</span>`);
+        const capTag = (p.highlights || []).find(h =>h.includes("限") || h.includes("篇") || h.includes("权重")) || "有限投篇数";
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">${esc(capTag)}</span>`);
       }
       const rd = p.reviewer_duty || {};
       const imp = rd.newcomer_impact;
       if (imp === "strict_block") {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">🚫 ${esc(rd.qual_badge || "硬卡审稿资历")}</span>`);
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">${esc(rd.qual_badge || "硬卡审稿资历")}</span>`);
       } else if (imp === "capped") {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">⚠️ ${esc(rd.qual_badge || "无资格限投")}</span>`);
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-estimated">${esc(rd.qual_badge || "无资格限投")}</span>`);
       } else if (imp === "exempt") {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-b">🎓 ${esc(rd.qual_badge || "设资历·新手可免")}</span>`);
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-b">${esc(rd.qual_badge || "设资历·新手可免")}</span>`);
       } else if (imp === "no_threshold") {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-neutral">👤 ${esc(rd.qual_badge || "须审稿·不卡资历")}</span>`);
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-neutral">${esc(rd.qual_badge || "须审稿·不卡资历")}</span>`);
       }
       const bl = p.review_preprint?.blind || "";
       if (bl.includes("单盲") || bl.includes("非匿名")) {
-        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-neutral">👁️ ${esc(bl)}</span>`);
+        tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-neutral">${esc(bl)}</span>`);
       }
       return tags.join("");
     }
@@ -986,18 +981,18 @@
     function renderPolicyOverviewStrip(ovList) {
       const container = document.getElementById("policyOverviewStrip");
       if (!container) return;
-      const capYes = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "yes"))).total;
-      const capNo = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "cap", "no"))).total;
-      const qualBlocked = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "newcomer", "blocked"))).total;
-      const qualExempt = uniqueConfStats(ovList.filter(x => x.policy?.reviewer_duty?.newcomer_impact === "exempt")).total;
-      const qualNo = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "qual", "no"))).total;
-      const sponYes = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "yes"))).total;
-      const sponNo = uniqueConfStats(ovList.filter(x => matchesPolicyDim(x, "sponsor", "no"))).total;
+      const capYes = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "cap", "yes"))).total;
+      const capNo = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "cap", "no"))).total;
+      const qualBlocked = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "newcomer", "blocked"))).total;
+      const qualExempt = uniqueConfStats(ovList.filter(x =>x.policy?.reviewer_duty?.newcomer_impact === "exempt")).total;
+      const qualNo = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "qual", "no"))).total;
+      const sponYes = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "sponsor", "yes"))).total;
+      const sponNo = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "sponsor", "no"))).total;
 
       container.innerHTML = `
         <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
           <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">🎓 审稿人资历门槛与新手豁免</div>
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">审稿人资历门槛与新手豁免</div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">区分真正卡/限新手团队（如 SIGCOMM 须PhD、ACL/SIGIR 抽签、ICML/KDD/LICS 新人限1篇）与设门槛但全员不达标可豁免（如 ECML-PKDD、CAV、NeurIPS）</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
@@ -1009,7 +1004,7 @@
 
         <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
           <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">🔢 投稿篇数上限</div>
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">投稿篇数上限</div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">如 ATC 限2篇、EuroSys/LICS 限3篇、SIGKDD/CAV 限5篇、SIGCOMM/IJCAI 限8篇、ICALP 分数限投</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
@@ -1020,7 +1015,7 @@
 
         <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
           <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">🛡️ 论文担保人背书</div>
+            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">论文担保人背书</div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">ACL / EMNLP（ARR 2026.10+ 新政）：每篇须绑定 1 名合格服务贡献者担保背书，否则进入抽签池</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
@@ -1051,8 +1046,8 @@
     function renderUpcomingPreview(list) {
       const container = document.getElementById("upcomingGrid");
       if (!container) return;
-      const upcoming = list.filter(x => daysUntil(x.deadline) >= 0)
-        .sort((a, b) => a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? 0 : (a.rank === "A" ? -1 : 1)))
+      const upcoming = list.filter(x =>daysUntil(x.deadline) >= 0)
+        .sort((a, b) =>a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? 0 : (a.rank === "A" ? -1 : 1)))
         .slice(0, 6);
       if (!upcoming.length) {
         container.innerHTML = `<div class="col-span-full text-xs text-[var(--muted-foreground)] py-4 text-center">当前筛选条件下暂无即将截稿会议。</div>`;
@@ -1087,8 +1082,8 @@
         const th = tip.offsetHeight || 36;
         let x = e.clientX + 12;
         let y = e.clientY + 14;
-        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
         tip.style.left = `${x}px`;
         tip.style.top = `${y}px`;
       };
@@ -1099,7 +1094,7 @@
           positionTip(e);
         });
         el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
       });
     }
 
@@ -1120,13 +1115,13 @@
       // Group by month if sorted by date, otherwise show flat list
       const groupByMonth = state.sort === "date_asc";
       const groups = groupByMonth
-        ? MONTHS.map(m => ({ title: `2027 年 ${m} 月`, m, items: list.filter(x => x.month === m) })).filter(g => g.items.length > 0)
+        ? MONTHS.map(m => ({ title: `2027 年 ${m} 月`, m, items: list.filter(x =>x.month === m) })).filter(g =>g.items.length > 0)
         : [{ title: `全部匹配结果（共 ${list.length} 个截稿轮次）`, m: 0, items: list }];
 
       container.innerHTML = groups.map(g => {
-        const aCount = g.items.filter(x => x.rank === "A").length;
-        const bCount = g.items.filter(x => x.rank === "B").length;
-        const confCount = g.items.filter(x => x.confirmed).length;
+        const aCount = g.items.filter(x =>x.rank === "A").length;
+        const bCount = g.items.filter(x =>x.rank === "B").length;
+        const confCount = g.items.filter(x =>x.confirmed).length;
 
         const cards = g.items.map(item => {
           const isFav = favSet.has(item.abbrShort);
@@ -1165,10 +1160,10 @@
               <!-- Actions -->
               <div class="flex sm:flex-col items-center sm:items-end justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--card-border)]">
                 <button type="button" data-fav="${esc(item.abbrShort)}" title="收藏会议" class="text-xs px-2.5 py-1 rounded-lg border transition cursor-pointer ${isFav ? 'pill-active' : 'pill-idle'}">
-                  ${isFav ? '★ 已收藏' : '☆ 收藏'}
+                  ${isFav ? '已收藏' : '收藏'}
                 </button>
                 <div class="flex items-center gap-2">
-                  <button type="button" data-open-id="${item.id}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer font-medium">📋 投稿要求</button>
+                  <button type="button" data-open-id="${item.id}" class="text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer font-medium">投稿要求</button>
                   <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline whitespace-nowrap">官网 ↗</a>
                 </div>
               </div>
@@ -1207,8 +1202,8 @@
         const th = tip.offsetHeight || 36;
         let x = e.clientX + 12;
         let y = e.clientY + 14;
-        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
         tip.style.left = `${x}px`;
         tip.style.top = `${y}px`;
       };
@@ -1219,7 +1214,7 @@
           positionTip(e);
         });
         el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
       });
     }
 
@@ -1227,10 +1222,10 @@
       const container = document.getElementById("viewCalendar");
       if (state.month !== 0) state.calMonth = state.month;
       const m = state.calMonth;
-      const monthItems = list.filter(x => x.month === m);
+      const monthItems = list.filter(x =>x.month === m);
 
       const tabsHtml = MONTHS.map(mo => {
-        const cnt = list.filter(x => x.month === mo).length;
+        const cnt = list.filter(x =>x.month === mo).length;
         const active = mo === m;
         return `
           <button type="button" data-cal-m="${mo}" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${active ? 'pill-active' : 'pill-idle'}">
@@ -1249,7 +1244,7 @@
       }
 
       // Peak days summary
-      const peaks = Object.entries(byDay).filter(([, arr]) => arr.length >= 3).sort((a, b) => Number(a[0]) - Number(b[0]));
+      const peaks = Object.entries(byDay).filter(([, arr]) =>arr.length >= 3).sort((a, b) =>Number(a[0]) - Number(b[0]));
       const peakHtml = peaks.length
         ? `<div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-2">
              <span class="font-medium text-[var(--foreground)]">本月扎堆截稿日:</span>
@@ -1327,8 +1322,8 @@
         const th = tip.offsetHeight || 36;
         let x = e.clientX + 12;
         let y = e.clientY + 14;
-        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
         tip.style.left = `${x}px`;
         tip.style.top = `${y}px`;
       };
@@ -1339,7 +1334,7 @@
           positionTip(e);
         });
         el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
       });
     }
 
@@ -1350,7 +1345,7 @@
         return;
       }
 
-      const sortArrow = key => state.tableSort.key === key ? (state.tableSort.dir === 1 ? " ↑" : " ↓") : "";
+      const sortArrow = key =>state.tableSort.key === key ? (state.tableSort.dir === 1 ? " ↑" : " ↓") : "";
       const cols = [
         { key: "earliest", label: "截稿时间" },
         { key: "abbrShort", label: "会议" },
@@ -1363,7 +1358,7 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-[var(--secondary)] text-[var(--secondary-foreground)] border-b border-[var(--border)]">
-                <th class="py-2.5 px-3 w-8">★</th>
+                <th class="py-2.5 px-3 w-8"></th>
                 ${cols.map(c => `<th data-tsort="${c.key}" class="py-2.5 px-3 font-semibold whitespace-nowrap cursor-pointer hover:text-[var(--primary)] select-none">${c.label}${sortArrow(c.key)}</th>`).join("")}
                 <th class="py-2.5 px-3 font-semibold whitespace-nowrap">关键投稿限制</th>
                 <th class="py-2.5 px-3 font-semibold whitespace-nowrap text-right">操作</th>
@@ -1376,7 +1371,7 @@
                 return `
                   <tr class="hover:bg-[var(--content)] transition">
                     <td class="py-2.5 px-3">
-                      <button type="button" data-fav="${esc(item.abbrShort)}" class="text-sm cursor-pointer ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${isFav ? '★' : '☆'}</button>
+                      <button type="button" data-fav="${esc(item.abbrShort)}" class="text-sm cursor-pointer ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${isFav ? '' : ''}</button>
                     </td>
                     <td class="py-2.5 px-3 whitespace-nowrap font-mono font-semibold text-[var(--foreground)]">
                       <span>${item.earliest}</span>${item.confirmed ? '' : '<span class="ml-1.5 px-1 py-0.5 rounded font-sans font-medium badge-estimated">预计</span>'}
@@ -1425,8 +1420,8 @@
         const th = tip.offsetHeight || 36;
         let x = e.clientX + 12;
         let y = e.clientY + 14;
-        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
         tip.style.left = `${x}px`;
         tip.style.top = `${y}px`;
       };
@@ -1437,13 +1432,13 @@
           positionTip(e);
         });
         el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
       });
     }
 
     function bindItemInteractions(root) {
       root.querySelectorAll("[data-open-id]").forEach(el => {
-        el.addEventListener("click", () => openModal(Number(el.dataset.openId)));
+        el.addEventListener("click", () =>openModal(Number(el.dataset.openId)));
       });
       root.querySelectorAll("[data-fav]").forEach(btn => {
         btn.addEventListener("click", e => {
@@ -1458,19 +1453,19 @@
     }
 
     function policyStatusBadge(val, trueLabel, falseLabel) {
-      if (val === true) return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-urgent shrink-0">⚠️ ${trueLabel}</span>`;
-      if (val === false) return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-confirmed shrink-0">✅ ${falseLabel}</span>`;
-      return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">ℹ️ 详见官网</span>`;
+      if (val === true) return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-urgent shrink-0">${trueLabel}</span>`;
+      if (val === false) return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-confirmed shrink-0">${falseLabel}</span>`;
+      return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">详见官网</span>`;
     }
 
     function reviewerQualBadge(rd) {
       const imp = rd?.newcomer_impact;
-      if (imp === "strict_block") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-urgent shrink-0">🚫 硬卡资历/抽签</span>`;
-      if (imp === "capped") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-estimated shrink-0">⚠️ 不达标限投/限次</span>`;
-      if (imp === "exempt") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-confirmed shrink-0">✅ 设门槛·新手可免</span>`;
-      if (imp === "no_threshold") return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">👤 须审稿·不卡资历</span>`;
-      if (imp === "none") return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-confirmed shrink-0">✅ 无资历门槛</span>`;
-      return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">ℹ️ 详见官网</span>`;
+      if (imp === "strict_block") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-urgent shrink-0">硬卡资历/抽签</span>`;
+      if (imp === "capped") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-estimated shrink-0">不达标限投/限次</span>`;
+      if (imp === "exempt") return `<span class="text-xs px-2 py-0.5 rounded-md font-semibold badge-confirmed shrink-0">设门槛·新手可免</span>`;
+      if (imp === "no_threshold") return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">须审稿·不卡资历</span>`;
+      if (imp === "none") return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-confirmed shrink-0">无资历门槛</span>`;
+      return `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">详见官网</span>`;
     }
 
     function renderPolicyCardSection(p) {
@@ -1493,7 +1488,6 @@
 
       const blocks = [
         {
-          icon: "🎓",
           title: "审稿人资格与新手豁免",
           badge: reviewerQualBadge(rd),
           extraHtml: qualCalloutHtml,
@@ -1502,7 +1496,6 @@
           emphasis: rd.newcomer_impact === "strict_block" || rd.newcomer_impact === "capped"
         },
         {
-          icon: "🔢",
           title: "投稿篇数上限",
           badge: policyStatusBadge(p.submission_cap?.has_limit, "有篇数上限", "无硬性上限"),
           extraHtml: "",
@@ -1511,7 +1504,6 @@
           emphasis: p.submission_cap?.has_limit === true
         },
         {
-          icon: "🛡️",
           title: "担保人 / 准入资格",
           badge: policyStatusBadge(p.sponsor_eligibility?.needs_sponsor, "需担保/背书", "无需担保人"),
           extraHtml: "",
@@ -1520,7 +1512,6 @@
           emphasis: p.sponsor_eligibility?.needs_sponsor === true
         },
         {
-          icon: "🙈",
           title: "盲审机制与预印本 (arXiv)",
           badge: `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">${esc(p.review_preprint?.blind || "双盲")}</span>`,
           extraHtml: "",
@@ -1529,7 +1520,6 @@
           emphasis: false
         },
         {
-          icon: "🔒",
           title: "作者名单锁定与重投冷静期",
           badge: "",
           extraHtml: "",
@@ -1538,7 +1528,6 @@
           emphasis: false
         },
         {
-          icon: "🎫",
           title: "参会注册、开源制品与 AI 政策",
           badge: "",
           extraHtml: "",
@@ -1559,7 +1548,7 @@
             ${blocks.map(b => `
               <div class="p-3 rounded-xl border ${b.emphasis ? 'border-[var(--warning)]' : 'border-[var(--card-border)]'} bg-[var(--content)] space-y-1.5 flex flex-col">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-[var(--foreground)]">${b.icon} ${b.title}</span>
+                  <span class="text-xs font-bold text-[var(--foreground)]">${b.title}</span>
                   ${b.badge}
                 </div>
                 ${b.extraHtml || `<p class="text-xs font-semibold text-[var(--foreground)] leading-snug">${esc(b.summary || "详见官网 CFP")}</p>`}
@@ -1574,7 +1563,7 @@
     function openModal(id) {
       const tip = document.getElementById("abbrTooltip");
       if (tip) tip.classList.add("hidden");
-      const item = DATA.find(x => x.id === id);
+      const item = DATA.find(x =>x.id === id);
       if (!item) return;
       state.modalId = id;
       const isFav = favSet.has(item.abbrShort);
@@ -1633,10 +1622,10 @@
           <a href="${esc(item.dblp)}" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]">DBLP ↗</a>
           <button id="btnModalIcs" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">下载 .ics 提醒</button>
         </div>
-        <button id="btnModalFav" type="button" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer ${isFav ? 'pill-active' : 'pill-idle'}">${isFav ? '★ 已收藏' : '☆ 收藏'}</button>
+        <button id="btnModalFav" type="button" class="text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer ${isFav ? 'pill-active' : 'pill-idle'}">${isFav ? '已收藏' : '收藏'}</button>
       `;
 
-      document.getElementById("btnModalIcs").addEventListener("click", () => downloadICS([item], `${item.abbrShort.replace(/\s+/g,"_")}_2027.ics`));
+      document.getElementById("btnModalIcs").addEventListener("click", () =>downloadICS([item], `${item.abbrShort.replace(/\s+/g,"_")}_2027.ics`));
       document.getElementById("btnModalFav").addEventListener("click", () => {
         if (favSet.has(item.abbrShort)) favSet.delete(item.abbrShort);
         else favSet.add(item.abbrShort);
@@ -1663,7 +1652,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() =>URL.revokeObjectURL(url), 1000);
     }
 
     function exportCSV(items) {
@@ -1685,14 +1674,14 @@
     }
 
     function downloadICS(items, filename) {
-      const cleanDate = d => d.replace(/-/g, "");
+      const cleanDate = d =>d.replace(/-/g, "");
       const nextDay = d => {
         const [y, m, day] = d.split("-").map(Number);
         const dt = new Date(Date.UTC(y, m - 1, day + 1));
-        const pad = n => String(n).padStart(2, "0");
+        const pad = n =>String(n).padStart(2, "0");
         return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth()+1)}${pad(dt.getUTCDate())}`;
       };
-      const escIcs = s => String(s || "").replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+      const escIcs = s =>String(s || "").replace(/[\\,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
       const vevents = items.map(x => [
         "BEGIN:VEVENT",
         `UID:ccf2027-${x.id}@quickpaper`,
@@ -1773,7 +1762,7 @@
       });
     });
     document.querySelectorAll("[data-jump-view]").forEach(btn => {
-      btn.addEventListener("click", () => navigateView(btn.dataset.jumpView));
+      btn.addEventListener("click", () =>navigateView(btn.dataset.jumpView));
     });
     window.addEventListener("hashchange", () => {
       const next = getInitialView();
@@ -1804,10 +1793,10 @@
       renderAll();
     });
     document.querySelectorAll(".export-csv-btn").forEach(btn => {
-      btn.addEventListener("click", () => exportCSV(getFilteredSorted()));
+      btn.addEventListener("click", () =>exportCSV(getFilteredSorted()));
     });
     document.querySelectorAll(".export-ics-btn").forEach(btn => {
-      btn.addEventListener("click", () => downloadICS(getFilteredSorted(), "ccf_ab_jan_may_2027.ics"));
+      btn.addEventListener("click", () =>downloadICS(getFilteredSorted(), "ccf_ab_jan_may_2027.ics"));
     });
     document.getElementById("kpiNextCard").addEventListener("click", e => {
       const id = Number(e.currentTarget.dataset.id);
@@ -1830,8 +1819,8 @@
       document.documentElement.setAttribute("data-theme", theme);
       document.querySelectorAll(".theme-toggle-btn").forEach((btn, idx) => {
         btn.textContent = idx === 0
-          ? (theme === "dark" ? "☀️" : "🌙")
-          : (theme === "dark" ? "☀️ 浅色" : "🌙 深色");
+          ? (theme === "dark" ? "浅色" : "深色")
+          : (theme === "dark" ? "浅色" : "深色");
       });
     }
     let initTheme = "light";
