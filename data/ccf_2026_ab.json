@@ -1,0 +1,1712 @@
+[
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 1,
+    "abbr": "PPoPP",
+    "full_name": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/ppopp/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 2,
+    "abbr": "FAST",
+    "full_name": "USENIX Conference on File and Storage Technologies",
+    "publisher": "USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/fast/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 3,
+    "abbr": "DAC",
+    "full_name": "Design Automation Conference",
+    "publisher": "ACM",
+    "url": "https://dblp.uni-trier.de/db/conf/dac/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 4,
+    "abbr": "HPCA",
+    "full_name": "IEEE International Symposium on High Performance Computer Architecture",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/hpca/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 5,
+    "abbr": "MICRO",
+    "full_name": "IEEE/ACM International Symposium on Microarchitecture",
+    "publisher": "IEEE/ACM",
+    "url": "https://dblp.uni-trier.de/db/conf/micro/index.html"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 6,
+    "abbr": "SC",
+    "full_name": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/sc/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 7,
+    "abbr": "ASPLOS",
+    "full_name": "International Conference on Architectural Support for Programming Languages and Operating Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/asplos/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 8,
+    "abbr": "ISCA",
+    "full_name": "International Symposium on Computer Architecture",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/isca/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 9,
+    "abbr": "ACM SIGOPS ATC（原USENIX ATC）",
+    "full_name": "ACM SIGOPS Annual Technical Conference",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/usenix/index.html"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 10,
+    "abbr": "EuroSys",
+    "full_name": "European Conference on Computer Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/eurosys/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "A",
+    "index": 11,
+    "abbr": "HPDC",
+    "full_name": "The International ACM Symposium on High-Performance Parallel and Distributed Computing",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/hpdc/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 1,
+    "abbr": "SoCC",
+    "full_name": "ACM Symposium on Cloud Computing",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/cloud/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 2,
+    "abbr": "SPAA",
+    "full_name": "ACM Symposium on Parallelism in Algorithms and Architectures",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/spaa/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 3,
+    "abbr": "PODC",
+    "full_name": "ACM Symposium on Principles of Distributed Computing",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/podc/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 4,
+    "abbr": "FPGA",
+    "full_name": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/fpga/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 5,
+    "abbr": "CGO",
+    "full_name": "The International Symposium on Code Generation and Optimization",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/cgo/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 6,
+    "abbr": "DATE",
+    "full_name": "Design, Automation & Test in Europe",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/date/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 7,
+    "abbr": "HOT CHIPS",
+    "full_name": "Hot Chips: A Symposium on High Performance Chips",
+    "publisher": "IEEE",
+    "url": "https://dblp.org/db/conf/hotchips/index.html"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 8,
+    "abbr": "CLUSTER",
+    "full_name": "IEEE International Conference on Cluster Computing",
+    "publisher": "IEEE",
+    "url": "https://dblp.uni-trier.de/db/conf/cluster/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 9,
+    "abbr": "ICCD",
+    "full_name": "International Conference on Computer Design",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/iccd/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 10,
+    "abbr": "ICCAD",
+    "full_name": "International Conference on Computer-Aided Design",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/iccad/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 11,
+    "abbr": "ICDCS",
+    "full_name": "IEEE International Conference on Distributed Computing Systems",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icdcs/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 12,
+    "abbr": "CODES+ISSS",
+    "full_name": "International Conference on Hardware/Software Co-design and System Synthesis",
+    "publisher": "IEEE/ACM",
+    "url": "https://dblp.uni-trier.de/db/conf/codesisss/index.html"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 13,
+    "abbr": "HiPEAC",
+    "full_name": "International Conference on High Performance and Embedded Architectures and Compilers",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/hipeac/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 14,
+    "abbr": "SIGMETRICS",
+    "full_name": "International Conference on Measurement and Modeling of Computer Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sigmetrics/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 15,
+    "abbr": "PACT",
+    "full_name": "International Conference on Parallel Architectures and Compilation Techniques",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/IEEEpact/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 16,
+    "abbr": "ICPP",
+    "full_name": "International Conference on Parallel Processing",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/icpp/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 17,
+    "abbr": "ICS",
+    "full_name": "International Conference on Supercomputing",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/ics/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 18,
+    "abbr": "VEE",
+    "full_name": "International Conference on Virtual Execution Environments",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/vee/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 19,
+    "abbr": "IPDPS",
+    "full_name": "IEEE International Parallel & Distributed Processing Symposium",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/ipps/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 20,
+    "abbr": "Performance",
+    "full_name": "International Symposium on Computer Performance, Modeling, Measurements and Evaluation",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/performance/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 21,
+    "abbr": "ITC",
+    "full_name": "International Test Conference",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/itc/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 22,
+    "abbr": "LISA",
+    "full_name": "Large Installation System Administration Conference",
+    "publisher": "USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/lisa/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 23,
+    "abbr": "MSST",
+    "full_name": "Mass Storage Systems and Technologies",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/mss/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 24,
+    "abbr": "RTAS",
+    "full_name": "IEEE Real-Time and Embedded Technology and Applications Symposium",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/rtas/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 25,
+    "abbr": "Euro-Par",
+    "full_name": "European Conference on Parallel and Distributed Computing",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/europar/"
+  },
+  {
+    "category": "计算机体系结构/并行与分布计算/存储系统",
+    "rank": "B",
+    "index": 26,
+    "abbr": "ISCAS",
+    "full_name": "IEEE International Symposium on Circuits and Systems",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/iscas/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "A",
+    "index": 1,
+    "abbr": "SIGCOMM",
+    "full_name": "ACM International Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sigcomm/index.html"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "A",
+    "index": 2,
+    "abbr": "MobiCom",
+    "full_name": "ACM International Conference on Mobile Computing and Networking",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/mobicom/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "A",
+    "index": 3,
+    "abbr": "INFOCOM",
+    "full_name": "IEEE International Conference on Computer Communications",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/infocom/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "A",
+    "index": 4,
+    "abbr": "NSDI",
+    "full_name": "Symposium on Network System Design and Implementation",
+    "publisher": "USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/nsdi/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 1,
+    "abbr": "SenSys",
+    "full_name": "ACM Conference on Embedded Networked Sensor Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sensys/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 2,
+    "abbr": "CoNEXT",
+    "full_name": "ACM International Conference on Emerging Networking Experiments and Technologies",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/conext/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 3,
+    "abbr": "SECON",
+    "full_name": "IEEE International Conference on Sensing, Communication, and Networking",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/secon/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 4,
+    "abbr": "IPSN",
+    "full_name": "International Conference on Information Processing in Sensor Networks",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/ipsn/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 5,
+    "abbr": "MobiSys",
+    "full_name": "ACM International Conference on Mobile Systems, Applications, and Services",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/mobisys/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 6,
+    "abbr": "ICNP",
+    "full_name": "IEEE International Conference on Network Protocols",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icnp/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 7,
+    "abbr": "MobiHoc",
+    "full_name": "International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/mobihoc/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 8,
+    "abbr": "NOSSDAV",
+    "full_name": "International Workshop on Network and Operating System Support for Digital Audio and Video",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/nossdav/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 9,
+    "abbr": "IWQoS",
+    "full_name": "IEEE/ACM International Workshop on Quality of Service",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/iwqos/"
+  },
+  {
+    "category": "计算机网络",
+    "rank": "B",
+    "index": 10,
+    "abbr": "IMC",
+    "full_name": "ACM Internet Measurement Conference",
+    "publisher": "ACM/USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/imc/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "A",
+    "index": 1,
+    "abbr": "CCS",
+    "full_name": "ACM Conference on Computer and Communications Security",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/ccs/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "A",
+    "index": 2,
+    "abbr": "EUROCRYPT",
+    "full_name": "International Conference on the Theory and Applications of Cryptographic Techniques",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/eurocrypt/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "A",
+    "index": 3,
+    "abbr": "S&P",
+    "full_name": "IEEE Symposium on Security and Privacy",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/sp/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "A",
+    "index": 4,
+    "abbr": "CRYPTO",
+    "full_name": "International Cryptology Conference",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/crypto/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "A",
+    "index": 5,
+    "abbr": "USENIX Security",
+    "full_name": "USENIX Security Symposium",
+    "publisher": "USENIX Association",
+    "url": "http://dblp.uni-trier.de/db/conf/uss/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "A",
+    "index": 6,
+    "abbr": "NDSS",
+    "full_name": "Network and Distributed System Security Symposium",
+    "publisher": "ISOC",
+    "url": "http://dblp.uni-trier.de/db/conf/ndss/"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 1,
+    "abbr": "ACSAC",
+    "full_name": "Annual Computer Security Applications Conference",
+    "publisher": "IEEE",
+    "url": "https://dblp.uni-trier.de/db/conf/acsac/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 2,
+    "abbr": "ASIACRYPT",
+    "full_name": "Annual International Conference on the Theory and Application of Cryptology and Information Security",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/asiacrypt/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 3,
+    "abbr": "ESORICS",
+    "full_name": "European Symposium on Research in Computer Security",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/esorics/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 4,
+    "abbr": "FSE",
+    "full_name": "Fast Software Encryption",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/fse/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 5,
+    "abbr": "CSFW",
+    "full_name": "IEEE Computer Security Foundations Workshop",
+    "publisher": "IEEE",
+    "url": "https://dblp.uni-trier.de/db/conf/csfw/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 6,
+    "abbr": "SRDS",
+    "full_name": "IEEE International Symposium on Reliable Distributed Systems",
+    "publisher": "IEEE",
+    "url": "https://dblp.uni-trier.de/db/conf/srds/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 7,
+    "abbr": "CHES",
+    "full_name": "International Conference on Cryptographic Hardware and Embedded Systems",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/ches/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 8,
+    "abbr": "DSN",
+    "full_name": "International Conference on Dependable Systems and Networks",
+    "publisher": "IEEE/IFIP",
+    "url": "https://dblp.uni-trier.de/db/conf/dsn/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 9,
+    "abbr": "RAID",
+    "full_name": "International Symposium on Recent Advances in Intrusion Detection",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/raid/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 10,
+    "abbr": "PKC",
+    "full_name": "International Workshop on Practice and Theory in Public Key Cryptography",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/pkc/index.html"
+  },
+  {
+    "category": "网络与信息安全",
+    "rank": "B",
+    "index": 11,
+    "abbr": "TCC",
+    "full_name": "Theory of Cryptography Conference",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/tcc/index.html"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 1,
+    "abbr": "PLDI",
+    "full_name": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/pldi/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 2,
+    "abbr": "POPL",
+    "full_name": "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/popl/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 3,
+    "abbr": "FSE",
+    "full_name": "ACM International Conference on the Foundations of Software Engineering",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sigsoft/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 4,
+    "abbr": "SOSP",
+    "full_name": "ACM Symposium on Operating Systems Principles",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sosp/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 5,
+    "abbr": "OOPSLA",
+    "full_name": "Conference on Object-Oriented Programming Systems, Languages, and Applications",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/oopsla/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 6,
+    "abbr": "ASE",
+    "full_name": "International Conference on Automated Software Engineering",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/kbse/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 7,
+    "abbr": "ICSE",
+    "full_name": "International Conference on Software Engineering",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/icse/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 8,
+    "abbr": "ISSTA",
+    "full_name": "International Symposium on Software Testing and Analysis",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/issta/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 9,
+    "abbr": "OSDI",
+    "full_name": "USENIX Symposium on Operating Systems Design and Implementation",
+    "publisher": "USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/osdi/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "A",
+    "index": 10,
+    "abbr": "FM",
+    "full_name": "International Symposium on Formal Methods",
+    "publisher": "FME",
+    "url": "http://dblp.uni-trier.de/db/conf/fm/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 1,
+    "abbr": "ECOOP",
+    "full_name": "European Conference on Object-Oriented Programming",
+    "publisher": "AITO",
+    "url": "http://dblp.uni-trier.de/db/conf/ecoop/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 2,
+    "abbr": "ETAPS",
+    "full_name": "European Joint Conferences on Theory and Practice of Software",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/etaps/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 3,
+    "abbr": "ICPC",
+    "full_name": "IEEE International Conference on Program Comprehension",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/iwpc/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 4,
+    "abbr": "RE",
+    "full_name": "IEEE International Requirements Engineering Conference",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/re/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 5,
+    "abbr": "CAiSE",
+    "full_name": "International Conference on Advanced Information Systems Engineering",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/caise/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 6,
+    "abbr": "ICFP",
+    "full_name": "ACM SIGPLAN International Conference on Function Programming",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/icfp/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 7,
+    "abbr": "LCTES",
+    "full_name": "ACM SIGPLAN/SIGBED International Conference on Languages, Compilers and Tools for Embedded Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/lctrts/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 8,
+    "abbr": "MoDELS",
+    "full_name": "ACM/IEEE International Conference on Model Driven Engineering Languages and Systems",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/models/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 9,
+    "abbr": "CP",
+    "full_name": "International Conference on Principles and Practice of Constraint Programming",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/cp/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 10,
+    "abbr": "ICSOC",
+    "full_name": "International Conference on Service Oriented Computing",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/icsoc/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 11,
+    "abbr": "SANER",
+    "full_name": "IEEE International Conference on Software Analysis, Evolution, and Reengineering",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/wcre/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 12,
+    "abbr": "ICSME",
+    "full_name": "International Conference on Software Maintenance and Evolution",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icsm/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 13,
+    "abbr": "VMCAI",
+    "full_name": "International Conference on Verification, Model Checking and Abstract Interpretation",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/vmcai/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 14,
+    "abbr": "ICWS",
+    "full_name": "IEEE International Conference on Web Services",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icws/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 15,
+    "abbr": "Middleware",
+    "full_name": "International Middleware Conference",
+    "publisher": "ACM/IFIP/USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/middleware/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 16,
+    "abbr": "SAS",
+    "full_name": "International Static Analysis Symposium",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/sas/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 17,
+    "abbr": "ESEM",
+    "full_name": "International Symposium on Empirical Software Engineering and Measurement",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/esem/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 18,
+    "abbr": "ISSRE",
+    "full_name": "IEEE International Symposium on Software Reliability Engineering",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/issre/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 19,
+    "abbr": "HotOS",
+    "full_name": "USENIX Workshop on Hot Topics in Operating Systems",
+    "publisher": "USENIX",
+    "url": "http://dblp.uni-trier.de/db/conf/hotos/"
+  },
+  {
+    "category": "软件工程/系统软件/程序设计语言",
+    "rank": "B",
+    "index": 20,
+    "abbr": "CC",
+    "full_name": "International Conference on Compiler Construction",
+    "publisher": "ACM",
+    "url": "https://dblp.uni-trier.de/db/conf/cc/index.html"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "A",
+    "index": 1,
+    "abbr": "SIGMOD",
+    "full_name": "ACM SIGMOD Conference",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sigmod/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "A",
+    "index": 2,
+    "abbr": "SIGKDD",
+    "full_name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/kdd/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "A",
+    "index": 3,
+    "abbr": "ICDE",
+    "full_name": "IEEE International Conference on Data Engineering",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icde/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "A",
+    "index": 4,
+    "abbr": "SIGIR",
+    "full_name": "International ACM SIGIR Conference on Research and Development in Information Retrieval",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sigir/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "A",
+    "index": 5,
+    "abbr": "VLDB",
+    "full_name": "International Conference on Very Large Data Bases",
+    "publisher": "Morgan Kaufmann/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/vldb/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 1,
+    "abbr": "CIKM",
+    "full_name": "ACM International Conference on Information and Knowledge Management",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/cikm/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 2,
+    "abbr": "WSDM",
+    "full_name": "ACM International Conference on Web Search and Data Mining",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/wsdm/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 3,
+    "abbr": "PODS",
+    "full_name": "ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/pods/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 4,
+    "abbr": "DASFAA",
+    "full_name": "International Conference on Database Systems for Advanced Applications",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/dasfaa/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 5,
+    "abbr": "ECML-PKDD",
+    "full_name": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/ecml/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 6,
+    "abbr": "ISWC",
+    "full_name": "IEEE International Semantic Web Conference",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/semweb/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 7,
+    "abbr": "ICDM",
+    "full_name": "IEEE International Conference on Data Mining",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icdm/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 8,
+    "abbr": "ICDT",
+    "full_name": "International Conference on Database Theory",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/icdt/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 9,
+    "abbr": "EDBT",
+    "full_name": "International Conference on Extending Database Technology",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/edbt/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 10,
+    "abbr": "CIDR",
+    "full_name": "Conference on Innovative Data Systems Research",
+    "publisher": "Online Proceeding",
+    "url": "http://dblp.uni-trier.de/db/conf/cidr/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 11,
+    "abbr": "SDM",
+    "full_name": "SIAM International Conference on Data Mining",
+    "publisher": "SIAM",
+    "url": "http://dblp.uni-trier.de/db/conf/sdm/"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 12,
+    "abbr": "RecSys",
+    "full_name": "ACM Conference on Recommender Systems",
+    "publisher": "ACM",
+    "url": "https://dblp.org/db/conf/recsys/index.html"
+  },
+  {
+    "category": "数据库/数据挖掘/内容检索",
+    "rank": "B",
+    "index": 13,
+    "abbr": "WISE",
+    "full_name": "Web Information Systems Engineering Conference",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/wise/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "A",
+    "index": 1,
+    "abbr": "STOC",
+    "full_name": "ACM Symposium on the Theory of Computing",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/stoc/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "A",
+    "index": 2,
+    "abbr": "SODA",
+    "full_name": "ACM-SIAM Symposium on Discrete Algorithms",
+    "publisher": "SIAM",
+    "url": "http://dblp.uni-trier.de/db/conf/soda/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "A",
+    "index": 3,
+    "abbr": "CAV",
+    "full_name": "International Conference on Computer Aided Verification",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/cav/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "A",
+    "index": 4,
+    "abbr": "FOCS",
+    "full_name": "IEEE Annual Symposium on Foundations of Computer Science",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/focs/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "A",
+    "index": 5,
+    "abbr": "LICS",
+    "full_name": "ACM/IEEE Symposium on Logic in Computer Science",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/lics/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 1,
+    "abbr": "SoCG",
+    "full_name": "International Symposium on Computational Geometry",
+    "publisher": "ACM",
+    "url": "https://dblp.uni-trier.de/db/conf/compgeom/index.html"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 2,
+    "abbr": "ESA",
+    "full_name": "European Symposium on Algorithms",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/esa/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 3,
+    "abbr": "CCC",
+    "full_name": "Conference on Computational Complexity",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/coco/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 4,
+    "abbr": "ICALP",
+    "full_name": "International Colloquium on Automata, Languages and Programming",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/icalp/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 5,
+    "abbr": "CADE",
+    "full_name": "Conference on Automated Deduction",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/cade/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 6,
+    "abbr": "CONCUR",
+    "full_name": "International Conference on Concurrency Theory",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/concur/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 7,
+    "abbr": "HSCC",
+    "full_name": "International Conference on Hybrid Systems: Computation and Control",
+    "publisher": "Springer/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/hybrid/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 8,
+    "abbr": "SAT",
+    "full_name": "International Conference on Theory and Applications of Satisfiability Testing",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/sat/"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 9,
+    "abbr": "COCOON",
+    "full_name": "International Computing and Combinatorics Conference",
+    "publisher": "Springer",
+    "url": "https://dblp.org/db/conf/cocoon/index.html"
+  },
+  {
+    "category": "计算机科学理论",
+    "rank": "B",
+    "index": 10,
+    "abbr": "FMCAD",
+    "full_name": "Formal Methods in Computer-Aided Design",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/fmcad/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "A",
+    "index": 1,
+    "abbr": "ACM MM",
+    "full_name": "ACM International Conference on Multimedia",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/mm/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "A",
+    "index": 2,
+    "abbr": "SIGGRAPH",
+    "full_name": "ACM Special Interest Group on Computer Graphics",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/siggraph/index.html"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "A",
+    "index": 3,
+    "abbr": "VR",
+    "full_name": "IEEE Conference on Virtual Reality and 3D User Interfaces（原IEEE Virtual Reality）",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/vr/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "A",
+    "index": 4,
+    "abbr": "IEEE VIS",
+    "full_name": "IEEE Visualization Conference",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/visualization/index.html"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 1,
+    "abbr": "ICMR",
+    "full_name": "ACM SIGMM International Conference on Multimedia Retrieval",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/mir/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 2,
+    "abbr": "I3D",
+    "full_name": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/si3d/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 3,
+    "abbr": "SCA",
+    "full_name": "ACM SIGGRAPH/Eurographics Symposium on Computer Animation",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/sca/index.html"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 4,
+    "abbr": "DCC",
+    "full_name": "Data Compression Conference",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/dcc/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 5,
+    "abbr": "Eurographics",
+    "full_name": "Annual Conference of the European Association for Computer Graphics",
+    "publisher": "Wiley/Blackwell",
+    "url": "http://dblp.uni-trier.de/db/conf/eurographics/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 6,
+    "abbr": "EuroVis",
+    "full_name": "Eurographics Conference on Visualization",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/vissym/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 7,
+    "abbr": "SGP",
+    "full_name": "Eurographics Symposium on Geometry Processing",
+    "publisher": "Wiley/Blackwell",
+    "url": "http://dblp.uni-trier.de/db/conf/sgp/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 8,
+    "abbr": "EGSR",
+    "full_name": "Eurographics Symposium on Rendering",
+    "publisher": "Wiley/Blackwell",
+    "url": "http://dblp.uni-trier.de/db/conf/rt/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 9,
+    "abbr": "ICASSP",
+    "full_name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icassp/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 10,
+    "abbr": "ICME",
+    "full_name": "IEEE International Conference on Multimedia & Expo",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icmcs/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 11,
+    "abbr": "ISMAR",
+    "full_name": "International Symposium on Mixed and Augmented Reality",
+    "publisher": "IEEE/ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/ismar/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 12,
+    "abbr": "PG",
+    "full_name": "Pacific Conference onComputer Graphics and Applications",
+    "publisher": "Wiley/Blackwell",
+    "url": "http://dblp.uni-trier.de/db/conf/pg/index.html"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 13,
+    "abbr": "SPM",
+    "full_name": "Symposium on Solid and Physical Modeling",
+    "publisher": "SMA/Elsevier",
+    "url": "http://dblp.uni-trier.de/db/conf/sma/"
+  },
+  {
+    "category": "计算机图形学与多媒体",
+    "rank": "B",
+    "index": 14,
+    "abbr": "INTERSPEECH",
+    "full_name": "Conference of the International Speech Communication Association",
+    "publisher": "ISCA",
+    "url": "http://dblp.uni-trier.de/db/conf/interspeech/index.html"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 1,
+    "abbr": "AAAI",
+    "full_name": "AAAI Conference on Artificial Intelligence",
+    "publisher": "AAAI",
+    "url": "http://dblp.uni-trier.de/db/conf/aaai/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 2,
+    "abbr": "NeurIPS",
+    "full_name": "Conference on Neural Information Processing Systems",
+    "publisher": "MIT Press",
+    "url": "http://dblp.uni-trier.de/db/conf/nips/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 3,
+    "abbr": "ACL",
+    "full_name": "Annual Meeting of the Association for Computational Linguistics",
+    "publisher": "ACL",
+    "url": "http://dblp.uni-trier.de/db/conf/acl/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 4,
+    "abbr": "CVPR",
+    "full_name": "IEEE/CVF Computer Vision and Pattern Recognition Conference",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/cvpr/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 5,
+    "abbr": "ICCV",
+    "full_name": "International Conference on Computer Vision",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/iccv/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 6,
+    "abbr": "ICML",
+    "full_name": "International Conference on Machine Learning",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/icml/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "A",
+    "index": 7,
+    "abbr": "ICLR",
+    "full_name": "International Conference on Learning Representations",
+    "publisher": "OpenReview",
+    "url": "https://dblp.uni-trier.de/db/conf/iclr/index.html"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 1,
+    "abbr": "COLT",
+    "full_name": "Annual Conference on Computational Learning Theory",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/colt/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 2,
+    "abbr": "EMNLP",
+    "full_name": "Conference on Empirical Methods in Natural Language Processing",
+    "publisher": "ACL",
+    "url": "http://dblp.uni-trier.de/db/conf/emnlp/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 3,
+    "abbr": "ECAI",
+    "full_name": "European Conference on Artificial Intelligence",
+    "publisher": "IOS Press",
+    "url": "http://dblp.uni-trier.de/db/conf/ecai/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 4,
+    "abbr": "ECCV",
+    "full_name": "European Conference on Computer Vision",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/eccv/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 5,
+    "abbr": "ICRA",
+    "full_name": "IEEE International Conference on Robotics and Automation",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/icra/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 6,
+    "abbr": "ICAPS",
+    "full_name": "International Conference on Automated Planning and Scheduling",
+    "publisher": "AAAI",
+    "url": "https://dblp.uni-trier.de/db/conf/icaps/index.html"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 7,
+    "abbr": "ICCBR",
+    "full_name": "International Conference on Case-Based Reasoning",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/iccbr/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 8,
+    "abbr": "COLING",
+    "full_name": "International Conference on Computational Linguistics",
+    "publisher": "International Committee on Computational Linguistics",
+    "url": "http://dblp.uni-trier.de/db/conf/coling/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 9,
+    "abbr": "KR",
+    "full_name": "International Conference on Principles of Knowledge Representation and Reasoning",
+    "publisher": "Morgan Kaufmann",
+    "url": "http://dblp.uni-trier.de/db/conf/kr/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 10,
+    "abbr": "UAI",
+    "full_name": "Conference on Uncertainty in Artificial Intelligence",
+    "publisher": "AUAI",
+    "url": "http://dblp.uni-trier.de/db/conf/uai/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 11,
+    "abbr": "AAMAS",
+    "full_name": "International Joint Conference on Autonomous Agents and Multi-agent Systems",
+    "publisher": "Springer",
+    "url": "https://dblp.uni-trier.de/db/conf/ifaamas/index.html"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 12,
+    "abbr": "PPSN",
+    "full_name": "Parallel Problem Solving from Nature",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/ppsn/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 13,
+    "abbr": "NAACL",
+    "full_name": "North American Chapter of the Association for Computational Linguistics",
+    "publisher": "Association for Computational Linguistics",
+    "url": "http://dblp.uni-trier.de/db/conf/naacl/"
+  },
+  {
+    "category": "人工智能",
+    "rank": "B",
+    "index": 14,
+    "abbr": "IJCAI",
+    "full_name": "International Joint Conference on Artificial Intelligence",
+    "publisher": "Morgan Kaufmann",
+    "url": "http://dblp.uni-trier.de/db/conf/ijcai/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "A",
+    "index": 1,
+    "abbr": "CSCW",
+    "full_name": "ACM Conference On Computer-Supported Cooperative Work And Social Computing",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/cscw"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "A",
+    "index": 2,
+    "abbr": "CHI",
+    "full_name": "ACM Conference on Human Factors in Computing Systems",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/chi"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "A",
+    "index": 3,
+    "abbr": "UbiComp",
+    "full_name": "ACM international joint conference on Pervasive and Ubiquitous Computing",
+    "publisher": "ACM",
+    "url": "https://dblp.uni-trier.de/db/conf/huc/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "A",
+    "index": 4,
+    "abbr": "UIST",
+    "full_name": "ACM Symposium on User Interface Software and Technology",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/uist/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 1,
+    "abbr": "GROUP",
+    "full_name": "ACM International Conference on Supporting Group Work",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/group/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 2,
+    "abbr": "IUI",
+    "full_name": "ACM International Conference on Intelligent User Interfaces",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/iui/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 3,
+    "abbr": "ISS",
+    "full_name": "ACM International Conference on Interactive Surfaces and Spaces",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/tabletop/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 4,
+    "abbr": "ECSCW",
+    "full_name": "European Conference on Computer Supported Cooperative Work",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/ecscw/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 5,
+    "abbr": "PERCOM",
+    "full_name": "IEEE International Conference on Pervasive Computing and Communications",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/percom/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 6,
+    "abbr": "MobileHCI",
+    "full_name": "ACM International Conference on Mobile Human-Computer Interaction",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/mhci/"
+  },
+  {
+    "category": "人机交互与普适计算",
+    "rank": "B",
+    "index": 7,
+    "abbr": "ICWSM",
+    "full_name": "The International AAAI Conference on Web and Social Media",
+    "publisher": "AAAI",
+    "url": "https://dblp.org/db/conf/icwsm/index.html"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "A",
+    "index": 1,
+    "abbr": "WWW",
+    "full_name": "The Web Conference（原International World Wide Web Conference）",
+    "publisher": "ACM",
+    "url": "http://dblp.uni-trier.de/db/conf/www/"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "A",
+    "index": 2,
+    "abbr": "RTSS",
+    "full_name": "IEEE Real-Time Systems Symposium",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/rtss/"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 1,
+    "abbr": "CogSci",
+    "full_name": "Annual Meeting of the Cognitive Science Society",
+    "publisher": "Psychology Press",
+    "url": "https://dblp.uni-trier.de/db/conf/cogsci/"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 2,
+    "abbr": "BIBM",
+    "full_name": "IEEE International Conference on Bioinformatics and Biomedicine",
+    "publisher": "IEEE",
+    "url": "http://dblp.uni-trier.de/db/conf/bibm/"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 3,
+    "abbr": "EMSOFT",
+    "full_name": "International Conference on Embedded Software",
+    "publisher": "IEEE/ACM/IFIP",
+    "url": "http://dblp.uni-trier.de/db/conf/emsoft/"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 4,
+    "abbr": "ISMB",
+    "full_name": "International conference on Intelligent Systems for Molecular Biology",
+    "publisher": "Oxford Journals",
+    "url": "https://dblp.org/db/conf/ismb/index.html"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 5,
+    "abbr": "RECOMB",
+    "full_name": "Annual International Conference on Research in Computational Molecular Biology",
+    "publisher": "Springer",
+    "url": "http://dblp.uni-trier.de/db/conf/recomb/"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 6,
+    "abbr": "MICCAI",
+    "full_name": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+    "publisher": "Springer",
+    "url": "https://dblp.org/db/conf/miccai/index.html"
+  },
+  {
+    "category": "交叉/综合/新兴",
+    "rank": "B",
+    "index": 7,
+    "abbr": "WINE",
+    "full_name": "Conference on Web and Internet Economics",
+    "publisher": "Springer",
+    "url": "https://dblp.org/db/conf/wine/index.html"
+  }
+]

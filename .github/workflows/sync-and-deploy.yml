@@ -1,0 +1,82 @@
+name: Sync ccfddl & Deploy GitHub Pages
+
+on:
+  schedule:
+    # 每天 UTC 00:15（北京时间 08:15）自动同步 ccfddl 并重新部署 Pages
+    - cron: '15 0 * * *'
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+concurrency:
+  group: pages-sync-deploy
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install --quiet pyyaml
+
+      - name: Clone ccfddl/ccf-deadlines (shallow)
+        run: git clone --depth 1 https://github.com/ccfddl/ccf-deadlines.git /tmp/ccf-deadlines
+
+      - name: Sync 2027 Jan-May CCF A/B deadlines
+        run: python3 scripts/sync_ccfddl.py --repo-root . --ccfddl-dir /tmp/ccf-deadlines
+
+      - name: Commit and push updated data
+        run: |
+          if git diff --quiet data/ccf_ab_jan_may_2027.json data/deadlines.js; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          CCFDDL_SHA=$(git -C /tmp/ccf-deadlines rev-parse --short HEAD)
+          CCFDDL_DATE=$(git -C /tmp/ccf-deadlines log -1 --format=%cs)
+          git add data/ccf_ab_jan_may_2027.json data/deadlines.js
+          git commit -m "chore(data): sync ccfddl @ ${CCFDDL_SHA} (${CCFDDL_DATE})"
+          git push origin HEAD:main
+
+  deploy:
+    needs: sync
+    if: always() && (needs.sync.result == 'success' || needs.sync.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

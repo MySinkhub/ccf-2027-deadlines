@@ -245,7 +245,7 @@
     "conf_date": "July 18-22, 2027",
     "place": "Copenhagen, Denmark",
     "round": "Proceedings Track",
-    "note": "Proceedings; conditional acceptance: March 2, 2027; revised papers due: March 18, 2027, 23:59 AoE; no extensions to submission or revision deadlines",
+    "note": "Proceedings; conditional acceptance: March 2, 2027; revised papers due: March 18, 2027, 23:59 AoE; no exten...",
     "ref_date": "",
     "source": "ccfddl"
   },
@@ -1470,7 +1470,7 @@
     "conf_date": "October 24-28, 2027",
     "place": "El Paso, Texas, USA",
     "round": "主会常规轮",
-    "note": "Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification July 27.",
+    "note": "Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification Jul...",
     "ref_date": "",
     "source": "ccfddl"
   },
@@ -1533,7 +1533,7 @@
     "cat_code": "DB",
     "cat_short": "数据库/数据挖掘/检索",
     "publisher": "Springer",
-    "dblp_url": "http://dblp.uni-trier.de/db/conf/ecml/http://dblp.uni-trier.de/db/conf/pkdd/",
+    "dblp_url": "http://dblp.uni-trier.de/db/conf/ecml/",
     "link": "https://ecmlpkdd.org/2027/",
     "status": "confirmed",
     "deadline": "2027-03-12",
@@ -1577,7 +1577,7 @@
   {
     "abbr": "Euro-Par",
     "abbr_short": "Euro-Par",
-    "full_name": "European Conference on Parallel and Distributed Computing Springer",
+    "full_name": "European Conference on Parallel and Distributed Computing",
     "rank": "B",
     "category": "计算机体系结构/并行与分布计算/存储系统",
     "cat_code": "DS",
@@ -1677,7 +1677,7 @@
   {
     "abbr": "MoDELS",
     "abbr_short": "MoDELS",
-    "full_name": "ACM/IEEE International Conference on Model Driven EngineeringLanguages and Systems",
+    "full_name": "ACM/IEEE International Conference on Model Driven Engineering Languages and Systems",
     "rank": "B",
     "category": "软件工程/系统软件/程序设计语言",
     "cat_code": "SE",
@@ -2195,7 +2195,7 @@
     "conf_date": "May 17-21, 2027",
     "place": "TBD",
     "round": "主会常规轮",
-    "note": "2027 年截稿日尚未公布，参考往年日期 2026-04-14",
+    "note": "2027 会议时间为 5 月，具体截稿日请以官网公告为准（参考 2026-04-14）",
     "ref_date": "2026-04-14",
     "source": "往年参考"
   },

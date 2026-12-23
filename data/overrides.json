@@ -1,0 +1,198 @@
+{
+  "web_confirmed": {
+    "SIGKDD": [
+      {
+        "deadline": "2027-01-25",
+        "abstract": "2027-01-18",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "第 2 轮 (Winter Cycle)",
+        "note": "KDD 2027 官网已确认第二轮截稿（摘要 2027-01-18）",
+        "link": "https://kdd2027.kdd.org/",
+        "date": "Aug 2027",
+        "place": ""
+      }
+    ],
+    "CRYPTO": [
+      {
+        "deadline": "2027-02-11",
+        "abstract": "2027-02-04",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "主会常规轮",
+        "note": "CRYPTO 2027 官网已确认（强制注册 2027-02-04）",
+        "link": "https://crypto.iacr.org/2027/",
+        "date": "Aug 2027",
+        "place": "Santa Barbara, CA, USA"
+      }
+    ],
+    "FM": [
+      {
+        "deadline": "2027-04-15",
+        "abstract": "2027-04-08",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "主会常规轮",
+        "note": "FM 2027 官网已确认（摘要 2027-04-08）",
+        "link": "https://conf.researchr.org/home/fm-2027",
+        "date": "Oct 18–22, 2027",
+        "place": "Athens, Greece"
+      }
+    ],
+    "CogSci": [
+      {
+        "deadline": "2027-02-01",
+        "abstract": "",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "主会常规轮",
+        "note": "CogSci 2027 官网已确认截稿日期",
+        "link": "https://cognitivesciencesociety.org/cogsci-2027/",
+        "date": "Jul 2027",
+        "place": ""
+      }
+    ],
+    "I3D": [
+      {
+        "deadline": "2027-02-04",
+        "abstract": "",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "主会常规轮",
+        "note": "I3D 2027 官网已确认（ccfddl 暂未收录）",
+        "link": "https://i3dsymposium.org/2027/",
+        "date": "May 2027",
+        "place": ""
+      }
+    ],
+    "SGP": [
+      {
+        "deadline": "2027-02-04",
+        "abstract": "2027-02-02",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "第 1 轮 (Round 1)",
+        "note": "SGP 2027 双轮截稿第一轮（摘要 2027-02-02）",
+        "link": "https://sgp2027.github.io/",
+        "date": "Summer 2027",
+        "place": ""
+      },
+      {
+        "deadline": "2027-04-08",
+        "abstract": "2027-04-06",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "第 2 轮 (Round 2)",
+        "note": "SGP 2027 双轮截稿第二轮（摘要 2027-04-06）",
+        "link": "https://sgp2027.github.io/",
+        "date": "Summer 2027",
+        "place": ""
+      }
+    ],
+    "PODC": [
+      {
+        "deadline": "2027-02-08",
+        "abstract": "2027-02-02",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "主会常规轮",
+        "note": "PODC 2027 官网已确认（摘要 2027-02-02）",
+        "link": "https://www.podc.org/podc2027/",
+        "date": "Summer 2027",
+        "place": ""
+      }
+    ],
+    "ICALP": [
+      {
+        "deadline": "2027-02-10",
+        "abstract": "",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "Track A",
+        "note": "ICALP 2027 Track A 官网已确认（Track B 第一轮为 2026-09）",
+        "link": "https://icalp.uj.edu.pl/",
+        "date": "Jul 5–9, 2027",
+        "place": "Kraków, Poland"
+      }
+    ],
+    "ICWS": [
+      {
+        "deadline": "2027-03-08",
+        "abstract": "",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "主会常规轮",
+        "note": "ICWS 2027 官网已确认截稿日期",
+        "link": "https://services.conferences.computer.org/2027/icws/",
+        "date": "Jul 2027",
+        "place": ""
+      }
+    ],
+    "EMSOFT": [
+      {
+        "deadline": "2027-03-29",
+        "abstract": "2027-03-22",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "ESWEEK Journal Track",
+        "note": "ESWEEK 2027 官网已确认（摘要 2027-03-22）",
+        "link": "https://esweek.org/",
+        "date": "Oct 10–15, 2027",
+        "place": "Long Beach, CA, USA"
+      }
+    ],
+    "CODES+ISSS": [
+      {
+        "deadline": "2027-03-29",
+        "abstract": "2027-03-22",
+        "tz": "AoE",
+        "conf_year": 2027,
+        "round": "ESWEEK Journal Track",
+        "note": "ESWEEK 2027 官网已确认（摘要 2027-03-22）",
+        "link": "https://esweek.org/",
+        "date": "Oct 10–15, 2027",
+        "place": "Long Beach, CA, USA"
+      }
+    ]
+  },
+  "verified_future_meta": {
+    "ACM MM": ["Nov 8–12, 2027", "Hong Kong SAR, China"],
+    "CIKM": ["Oct 25–29, 2027", "Sydney, Australia"],
+    "ISMAR": ["Oct 11–15, 2027", "Kobe, Japan"],
+    "Euro-Par": ["Aug 23–27, 2027", "Groningen, Netherlands"],
+    "NSDI": ["May 9–11, 2028", ""],
+    "UbiComp": ["Oct 3–7, 2027", "Seoul, Republic of Korea"]
+  },
+  "excluded_historical_fallback": [
+    "ECCV",
+    "PPSN",
+    "GROUP",
+    "AAMAS",
+    "NAACL",
+    "ICS",
+    "Middleware",
+    "PODS",
+    "CGO",
+    "ICCD",
+    "ICSE",
+    "CSCW"
+  ],
+  "extra_notes": {
+    "ASPLOS": "往年 4 月春季轮；ASPLOS 2028 拟恢复年度单轮截稿，请关注官网公告",
+    "MobiCom": "官网冬季轮目前标注 TBD（往年为 3 月中旬）",
+    "UbiComp": "IMWUT 期刊季度截稿（往年固定为 2 月 1 日、5 月 1 日）",
+    "FSE": "IACR ToSC 期刊季度截稿（往年固定为 3 月 1 日）",
+    "EMNLP": "经由 ACL Rolling Review (ARR) 5 月轮次投稿（参考往年 2026-05-25）",
+    "NeurIPS": "2027 CFP 尚未官宣，参考往年规律预计 5 月上中旬截稿",
+    "ACM MM": "2027 会议定于香港举行，按往年规律预计 4 月上旬截稿",
+    "SOSP": "按往年规律预计 4 月初截稿（摘要约 3 月底）",
+    "MICRO": "按往年规律预计 4 月上中旬截稿",
+    "FOCS": "按往年规律预计 4 月初截稿",
+    "NSDI": "双轮投稿制，2028 春季轮预计 4 月下旬截稿",
+    "NDSS": "双轮投稿制，2028 夏季轮预计 5 月上旬截稿",
+    "EuroSys": "双轮投稿制，2028 春季轮预计 5 月中旬截稿",
+    "RTSS": "按往年规律预计 5 月下旬截稿",
+    "CIKM": "2027 会议定于悉尼举行，按往年规律预计 5 月下旬截稿",
+    "MSST": "2027 会议时间为 5 月，具体截稿日请以官网公告为准（参考 2026-04-14）"
+  }
+}
