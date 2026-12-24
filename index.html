@@ -165,6 +165,29 @@
       border-color: var(--primary);
       background: var(--content);
     }
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.55rem center;
+      padding-right: 1.75rem;
+    }
+    .filter-select:hover {
+      border-color: var(--primary);
+    }
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .filter-select.is-active {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 9%, var(--background));
+      font-weight: 600;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -361,23 +384,41 @@
           </button>
 
           <!-- Mobile secondary filter toggle -->
-          <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">月份/领域筛选 ▾
+          <button id="btnToggleMoreFilters" type="button" class="sm:hidden text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">更多筛选 ▾
           </button>
         </div>
 
-        <!-- Secondary row: Months, Domains & Policy Filters -->
-        <div id="secondaryFilters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
-          <div id="monthFilterRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">月份:</span>
-            <div id="monthChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
-          </div>
-          <div class="flex items-start gap-1.5 pb-0.5">
-            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1 pt-1">领域:</span>
-            <div id="domainChips" class="flex flex-wrap items-center gap-1.5"></div>
-          </div>
-          <div class="flex items-start gap-1.5 pb-0.5">
-            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1 pt-1">限制:</span>
-            <div id="policyChips" class="flex flex-wrap items-center gap-2"></div>
+        <!-- Secondary row: Compact Dropdown Selectors for Month, Domain & Policy Dimensions -->
+        <div id="secondaryFilters" class="hidden sm:block pt-2.5 border-t border-[var(--card-border)]">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.65fr)_minmax(0,1fr)_minmax(0,1.05fr)_minmax(0,0.95fr)_minmax(0,0.95fr)_minmax(0,1fr)] gap-2">
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">月份</span>
+              <select id="selectMonth" aria-label="按月份筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">专业领域</span>
+              <select id="selectDomain" aria-label="按专业领域筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">审稿人资历</span>
+              <select id="selectPolQual" data-pselect="qual" aria-label="按审稿人资历筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">纯新手/无达标者</span>
+              <select id="selectPolNewcomer" data-pselect="newcomer" aria-label="按纯新手影响筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">限投篇数</span>
+              <select id="selectPolCap" data-pselect="cap" aria-label="按限投篇数筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">担保背书</span>
+              <select id="selectPolSponsor" data-pselect="sponsor" aria-label="按担保背书筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
+            <label class="flex flex-col gap-1 min-w-0">
+              <span class="text-[11px] font-medium text-[var(--muted-foreground)] truncate">盲审机制</span>
+              <select id="selectPolBlind" data-pselect="blind" aria-label="按盲审机制筛选" class="filter-select w-full text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer truncate"></select>
+            </label>
           </div>
         </div>
       </section>
@@ -1121,42 +1162,34 @@
       const favBtn = document.getElementById("btnFavOnly");
       favBtn.className = `text-xs px-2.5 py-1.5 rounded-lg border transition cursor-pointer whitespace-nowrap ${state.favOnly ? 'pill-active' : 'pill-idle'}`;
 
-      // Month chips
-      const baseMonth = DATA.filter(x =>matchesFilters(x, { ignoreMonth: true }));
-      const monthItems = [{ m: 0, label: `全部 (${baseMonth.length})` }, ...MONTHS.map(m => ({
-        m, label: `${m} 月 (${baseMonth.filter(x =>x.month === m).length})`
-      }))];
-      document.getElementById("monthChips").innerHTML = monthItems.map(item => `
-        <button type="button" data-mchip="${item.m}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.month === item.m ? 'pill-active' : 'pill-idle'}">${item.label}</button>
-      `).join("");
-      document.querySelectorAll("[data-mchip]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.month = Number(btn.dataset.mchip);
-          if (state.month !== 0) state.calMonth = state.month;
-          renderAll();
-        });
-      });
+      // Month dropdown
+      const baseMonth = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
+      const monthSel = document.getElementById("selectMonth");
+      if (monthSel) {
+        const monthItems = [{ m: 0, label: `全部月份 (${baseMonth.length})` }, ...MONTHS.map(m => ({
+          m, label: `${m} 月 (${baseMonth.filter(x => x.month === m).length})`
+        }))];
+        monthSel.innerHTML = monthItems.map(item => `<option value="${item.m}">${esc(item.label)}</option>`).join("");
+        monthSel.value = String(state.month);
+        monthSel.classList.toggle("is-active", state.month !== 0);
+      }
 
-      // Domain chips
-      const baseDom = DATA.filter(x => matchesFilters(x, { ignoreDomain: true, ignoreMonth: state.view === "calendar" }));
-      const domItems = [{ code: "ALL", label: `全部领域` }, ...DOMAIN_ORDER.map(code => ({
-        code, label: `${DOMAINS[code].short} (${uniqueConfStats(baseDom.filter(x =>x.cat === code)).total})`
-      }))];
-      document.getElementById("domainChips").innerHTML = domItems.map(item => `
-        <button type="button" data-dchip="${item.code}" class="text-xs px-2.5 py-1 rounded-full border transition cursor-pointer ${state.domain === item.code ? 'pill-active' : 'pill-idle'}">${esc(item.label)}</button>
-      `).join("");
-      document.querySelectorAll("[data-dchip]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.domain = btn.dataset.dchip;
-          renderAll();
-        });
-      });
+      // Domain dropdown
+      const baseDom = DATA.filter(x => matchesFilters(x, { ignoreDomain: true }));
+      const domSel = document.getElementById("selectDomain");
+      if (domSel) {
+        const domItems = [{ code: "ALL", label: `全部领域 (${uniqueConfStats(baseDom).total})` }, ...DOMAIN_ORDER.map(code => ({
+          code, label: `${DOMAINS[code].short} (${uniqueConfStats(baseDom.filter(x => x.cat === code)).total})`
+        }))];
+        domSel.innerHTML = domItems.map(item => `<option value="${item.code}">${esc(item.label)}</option>`).join("");
+        domSel.value = state.domain;
+        domSel.classList.toggle("is-active", state.domain !== "ALL");
+      }
 
-      // Combinable tri-state policy filter controls (focus on reviewer qualifications & newcomer impact)
+      // Combinable tri-state policy dropdowns
       const polGroups = [
         {
           dim: "qual",
-          label: "审稿人资历",
           options: [
             { val: "ALL", text: "不限" },
             { val: "yes", text: "设门槛" },
@@ -1165,7 +1198,6 @@
         },
         {
           dim: "newcomer",
-          label: "纯新手/无达标者",
           options: [
             { val: "ALL", text: "不限" },
             { val: "blocked", text: "会卡/限投" },
@@ -1174,16 +1206,14 @@
         },
         {
           dim: "cap",
-          label: "限投篇数",
           options: [
             { val: "ALL", text: "不限" },
-            { val: "yes", text: "有限" },
-            { val: "no", text: "无限" }
+            { val: "yes", text: "有限投" },
+            { val: "no", text: "无限投" }
           ]
         },
         {
           dim: "sponsor",
-          label: "担保背书",
           options: [
             { val: "ALL", text: "不限" },
             { val: "yes", text: "需担保" },
@@ -1192,7 +1222,6 @@
         },
         {
           dim: "blind",
-          label: "盲审",
           options: [
             { val: "ALL", text: "不限" },
             { val: "double", text: "双盲" },
@@ -1201,31 +1230,17 @@
         }
       ];
 
-      document.getElementById("policyChips").innerHTML = polGroups.map(g => {
-        const base = DATA.filter(x => matchesFilters(x, { ignorePolicyDim: g.dim, ignoreMonth: state.view === "calendar" }));
+      polGroups.forEach(g => {
+        const sel = document.querySelector(`[data-pselect="${g.dim}"]`);
+        if (!sel) return;
+        const base = DATA.filter(x => matchesFilters(x, { ignorePolicyDim: g.dim }));
         const cur = state.policy[g.dim];
-        const btns = g.options.map(o => {
-          const active = cur === o.val;
-          const cnt = o.val === "ALL" ? "" : `(${uniqueConfStats(base.filter(x =>matchesPolicyDim(x, g.dim, o.val))).total})`;
-          const activeStyle = active
-            ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
-            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
-          return `<button type="button" data-pdim="${g.dim}" data-pval="${o.val}" class="px-2 py-0.5 rounded transition cursor-pointer whitespace-nowrap ${activeStyle}">${o.text}${cnt ? `<span class="ml-0.5 tabular-nums opacity-80">${cnt}</span>` : ""}</button>`;
+        sel.innerHTML = g.options.map(o => {
+          const cnt = o.val === "ALL" ? "" : ` (${uniqueConfStats(base.filter(x => matchesPolicyDim(x, g.dim, o.val))).total})`;
+          return `<option value="${o.val}">${esc(o.text + cnt)}</option>`;
         }).join("");
-        const groupBorder = cur !== "ALL" ? "border-[var(--primary)]" : "border-[var(--border)]";
-        return `
-          <div class="inline-flex items-center gap-1 rounded-lg border ${groupBorder} bg-[var(--background)] px-1.5 py-0.5 text-xs">
-            <span class="text-[var(--muted-foreground)] whitespace-nowrap pr-0.5">${g.label}</span>
-            <div class="inline-flex items-center gap-0.5">${btns}</div>
-          </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-pdim]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.policy[btn.dataset.pdim] = btn.dataset.pval;
-          renderAll();
-        });
+        sel.value = cur;
+        sel.classList.toggle("is-active", cur !== "ALL");
       });
 
       // View tabs (Top sticky navbar)
@@ -2044,6 +2059,21 @@
     document.getElementById("sortSelect").addEventListener("change", e => {
       state.sort = e.target.value;
       renderAll();
+    });
+    document.getElementById("selectMonth").addEventListener("change", e => {
+      state.month = Number(e.target.value);
+      if (state.month !== 0) state.calMonth = state.month;
+      renderAll();
+    });
+    document.getElementById("selectDomain").addEventListener("change", e => {
+      state.domain = e.target.value;
+      renderAll();
+    });
+    document.querySelectorAll("[data-pselect]").forEach(sel => {
+      sel.addEventListener("change", e => {
+        state.policy[sel.dataset.pselect] = e.target.value;
+        renderAll();
+      });
     });
     document.getElementById("btnClearDomain").addEventListener("click", () => {
       state.domain = "ALL";
