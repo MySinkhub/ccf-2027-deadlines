@@ -354,6 +354,26 @@
     <div id="pageBrowse" class="hidden space-y-4">
       <!-- Filter Controls -->
       <section id="filterPanel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <!-- Role-based smart filter strip -->
+        <div class="space-y-2 pb-2.5 border-b border-[var(--card-border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-[var(--foreground)] shrink-0">投稿身份:</span>
+              <div class="inline-flex flex-wrap rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs" role="group" aria-label="按投稿身份智能筛选">
+                <button type="button" data-role="ALL" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">不限身份</button>
+                <button type="button" data-role="newcomer" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">纯新手（0发表·无导师）</button>
+                <button type="button" data-role="published" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">已有一定发表（1–2篇）</button>
+                <button type="button" data-role="advisor" class="role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer">有资深导师指导</button>
+              </div>
+            </div>
+            <label id="roleScopeWrap" class="hidden inline-flex items-center gap-1.5 text-xs shrink-0">
+              <span class="text-[var(--muted-foreground)]">范围:</span>
+              <select id="selectRoleScope" aria-label="按角色可投范围筛选" class="filter-select is-active text-xs px-2.5 py-1 rounded-lg transition cursor-pointer"></select>
+            </label>
+          </div>
+          <div id="roleInsightBar" class="hidden text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-lg px-3 py-2 leading-relaxed"></div>
+        </div>
+
         <!-- Primary row -->
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex-1 min-w-[200px]">
@@ -613,24 +633,59 @@
       return VALID_VIEWS.includes(h) ? h : "overview";
     }
 
+    // Role metadata for persona-based eligibility filtering
+    const ROLE_META = {
+      newcomer: {
+        label: "纯新手（0发表·无导师）",
+        scopes: [
+          { val: "eligible", label: "全部可投（无阻碍+受限）", statuses: ["ok", "limited"] },
+          { val: "ok",       label: "仅无阻碍直投",             statuses: ["ok"] },
+          { val: "limited",  label: "仅受限可投（限篇数/限次）", statuses: ["limited"] },
+          { val: "blocked",  label: "会卡/进抽签（不建议直投）", statuses: ["blocked"] },
+          { val: "unknown",  label: "待查投稿系统",             statuses: ["unknown"] }
+        ]
+      },
+      published: {
+        label: "已有一定发表（1–2篇顶会·无导师）",
+        scopes: [
+          { val: "eligible", label: "全部可投（已达标+小限制）", statuses: ["ok", "limited"] },
+          { val: "ok",       label: "已达标/无阻碍直投",         statuses: ["ok"] },
+          { val: "limited",  label: "仍有条件/篇数限制",         statuses: ["limited"] },
+          { val: "blocked",  label: "仍缺 PhD/资深作者门槛",     statuses: ["blocked"] },
+          { val: "unknown",  label: "待查投稿系统",             statuses: ["unknown"] }
+        ]
+      },
+      advisor: {
+        label: "有资深导师指导（含 PhD/教职合著）",
+        scopes: [
+          { val: "eligible", label: "全部可投（全量准入）",       statuses: ["ok", "duty", "unknown"] },
+          { val: "duty",     label: "触发导师审稿/担保义务",      statuses: ["duty"] },
+          { val: "ok",       label: "无审稿/担保负担",            statuses: ["ok"] },
+          { val: "unknown",  label: "待查投稿系统",               statuses: ["unknown"] }
+        ]
+      }
+    };
+
     // State
     const state = {
       search: "",
-      rank: "ALL",       // ALL | A | B
-      status: "ALL",     // ALL | confirmed | estimated
-      month: 0,          // 0 = all, 1..5
-      domain: "ALL",     // ALL | DS | ...
+      role: "ALL",         // ALL | newcomer | published | advisor
+      roleScope: "eligible",
+      rank: "ALL",         // ALL | A | B
+      status: "ALL",       // ALL | confirmed | estimated
+      month: 0,            // 0 = all, 1..5
+      domain: "ALL",       // ALL | DS | ...
       policy: {
-        cap: "ALL",      // ALL | yes | no
-        qual: "ALL",     // ALL | yes (设审稿人资历门槛) | no (无资历门槛)
-        newcomer: "ALL", // ALL | blocked (无达标者会卡/抽签/限投) | friendly (不卡新手)
-        sponsor: "ALL",  // ALL | yes | no
-        blind: "ALL"     // ALL | double | non_double
+        cap: "ALL",        // ALL | yes | no
+        qual: "ALL",       // ALL | yes (设审稿人资历门槛) | no (无资历门槛)
+        newcomer: "ALL",   // ALL | blocked (无达标者会卡/抽签/限投) | friendly (不卡新手)
+        sponsor: "ALL",    // ALL | yes | no
+        blind: "ALL"       // ALL | double | non_double
       },
       favOnly: false,
       view: getInitialView(),  // overview | timeline | calendar | table
-      calMonth: 1,       // 1..5
-      sort: "date_asc",  // date_asc | rank_date | confirmed_first | abbr_asc
+      calMonth: 1,         // 1..5
+      sort: "date_asc",    // date_asc | rank_date | confirmed_first | abbr_asc
       tableSort: { key: "earliest", dir: 1 },
       modalId: null
     };
@@ -683,14 +738,30 @@
       return true;
     }
 
+    function getRoleFit(item, role = state.role) {
+      if (!role || role === "ALL") return null;
+      return item?.policy?.role_fit?.[role] || null;
+    }
+
+    function matchesRoleScope(item, role = state.role, scope = state.roleScope) {
+      if (!role || role === "ALL") return true;
+      const meta = ROLE_META[role];
+      const rf = getRoleFit(item, role);
+      if (!meta || !rf) return false;
+      const sc = meta.scopes.find(s => s.val === scope) || meta.scopes[0];
+      return sc.statuses.includes(rf.status);
+    }
+
     function matchesFilters(item, opts = {}) {
       const ignoreMonth = opts.ignoreMonth || false;
       const ignoreDomain = opts.ignoreDomain || false;
       const ignorePolicyDim = opts.ignorePolicyDim || null;
       const ignoreAllPolicies = opts.ignoreAllPolicies || false;
+      const ignoreRole = opts.ignoreRole || false;
       if (state.rank !== "ALL" && item.rank !== state.rank) return false;
       if (state.status === "confirmed" && !item.confirmed) return false;
       if (state.status === "estimated" && item.confirmed) return false;
+      if (!ignoreRole && !matchesRoleScope(item)) return false;
       if (!ignoreMonth && state.month !== 0 && item.month !== state.month) return false;
       if (!ignoreDomain && state.domain !== "ALL" && item.cat !== state.domain) return false;
       if (!ignoreAllPolicies && !matchesAllPolicies(item, ignorePolicyDim)) return false;
@@ -1150,6 +1221,66 @@
     }
 
     function renderFilterChips() {
+      // Role buttons & dynamic scope bar
+      document.querySelectorAll(".role-btn").forEach(btn => {
+        const active = btn.dataset.role === state.role;
+        btn.className = `role-btn px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+      const roleScopeWrap = document.getElementById("roleScopeWrap");
+      const roleInsightBar = document.getElementById("roleInsightBar");
+      const roleScopeSel = document.getElementById("selectRoleScope");
+      if (state.role === "ALL") {
+        if (roleScopeWrap) roleScopeWrap.classList.add("hidden");
+        if (roleInsightBar) roleInsightBar.classList.add("hidden");
+      } else {
+        const meta = ROLE_META[state.role];
+        const baseRole = DATA.filter(x => matchesFilters(x, { ignoreRole: true }));
+        const confsByStatuses = statuses => {
+          const seen = new Map();
+          for (const x of baseRole) {
+            const rf = getRoleFit(x, state.role);
+            if (rf && statuses.includes(rf.status)) {
+              const k = `${x.abbrShort}|${x.cat}`;
+              if (!seen.has(k)) seen.set(k, x.abbrShort);
+            }
+          }
+          return Array.from(seen.values());
+        };
+
+        if (roleScopeSel) {
+          roleScopeSel.innerHTML = meta.scopes.map(sc => {
+            const cnt = confsByStatuses(sc.statuses).length;
+            return `<option value="${sc.val}">${esc(sc.label)} (${cnt})</option>`;
+          }).join("");
+          roleScopeSel.value = state.roleScope;
+        }
+        if (roleScopeWrap) roleScopeWrap.classList.remove("hidden");
+        if (roleInsightBar) {
+          const okList = confsByStatuses(["ok"]);
+          const limList = confsByStatuses(["limited"]);
+          const blkList = confsByStatuses(["blocked"]);
+          const dutyList = confsByStatuses(["duty"]);
+          const unkList = confsByStatuses(["unknown"]);
+          const fmtNames = arr => arr.length && arr.length <= 6 ? `（${arr.map(esc).join("、")}）` : "";
+          let msg = "";
+          if (state.role === "newcomer") {
+            const blkPart = blkList.length
+              ? `；另有 <span class="text-[var(--error)] font-medium">${blkList.length} 个</span>会因无担保进抽签或硬卡 PhD/资深作者被拦${fmtNames(blkList)}`
+              : "，无硬卡/抽签会议";
+            msg = `<strong class="text-[var(--foreground)]">纯新手范围：</strong>当前条件下可投 <strong class="text-[var(--foreground)]">${okList.length + limList.length}</strong> 个会议（<span class="text-[var(--success)] font-medium">${okList.length} 个无门槛或纯新手免审</span>${limList.length ? ` + <span class="text-[var(--warning)] font-medium">${limList.length} 个受限可投</span>${fmtNames(limList)}` : ""}）${blkPart}${unkList.length ? `，${unkList.length} 个待查投稿系统` : ""}。`;
+          } else if (state.role === "published") {
+            const blkPart = blkList.length
+              ? `；仅 <span class="text-[var(--error)] font-medium">${blkList.length} 个</span>仍硬卡 PhD 或资深审稿人${fmtNames(blkList)}`
+              : "，无硬卡 PhD/资深门槛会议";
+            msg = `<strong class="text-[var(--foreground)]">已有一定发表范围：</strong>当前条件下可投 <strong class="text-[var(--foreground)]">${okList.length + limList.length}</strong> 个会议（<span class="text-[var(--success)] font-medium">${okList.length} 个已达标/无阻碍</span>${limList.length ? ` + <span class="text-[var(--warning)] font-medium">${limList.length} 个仍有条件/篇数限制</span>${fmtNames(limList)}` : ""}）${blkPart}${unkList.length ? `，${unkList.length} 个待查投稿系统` : ""}。`;
+          } else if (state.role === "advisor") {
+            msg = `<strong class="text-[var(--foreground)]">有资深导师指导范围：</strong>当前条件下全部 <strong class="text-[var(--foreground)]">${okList.length + dutyList.length + unkList.length}</strong> 个会议均满足准入条件！其中 <span class="text-[var(--link)] font-medium">${dutyList.length} 个</span>会因导师署名触发强制审稿/担保义务及覆盖篇数上限${fmtNames(dutyList)}，<span class="text-[var(--success)] font-medium">${okList.length} 个</span>无审稿/担保负担。`;
+          }
+          roleInsightBar.innerHTML = msg;
+          roleInsightBar.classList.remove("hidden");
+        }
+      }
+
       // Rank & Status buttons
       document.querySelectorAll(".rank-btn").forEach(btn => {
         const active = btn.dataset.rank === state.rank;
@@ -1252,10 +1383,26 @@
       document.getElementById("sortWrap").classList.toggle("hidden", state.view !== "timeline");
     }
 
-    function policyQuickBadgesHTML(item) {
+    function roleVerdictBadgeHTML(item) {
+      if (state.role === "ALL") return "";
+      const rf = getRoleFit(item, state.role);
+      if (!rf) return "";
+      const cls = rf.status === "ok" ? "badge-confirmed"
+        : rf.status === "limited" ? "badge-estimated"
+        : rf.status === "duty" ? "badge-b"
+        : rf.status === "blocked" ? "badge-urgent"
+        : "badge-neutral";
+      return `<span class="text-xs px-1.5 py-0.5 rounded font-semibold ${cls}" title="${esc(rf.note)}">${esc(rf.badge)}</span>`;
+    }
+
+    function policyQuickBadgesHTML(item, includeRoleBadge = false) {
       const p = item.policy;
       if (!p) return "";
       const tags = [];
+      if (includeRoleBadge && state.role !== "ALL") {
+        const rb = roleVerdictBadgeHTML(item);
+        if (rb) tags.push(rb);
+      }
       if (p.sponsor_eligibility?.needs_sponsor === true) {
         tags.push(`<span class="text-xs px-1.5 py-0.5 rounded font-medium badge-urgent">需担保人</span>`);
       }
@@ -1497,7 +1644,7 @@
             <tbody class="divide-y divide-[var(--card-border)]">
               ${list.map(item => {
                 const isFav = favSet.has(item.abbrShort);
-                const badges = policyQuickBadgesHTML(item);
+                const badges = policyQuickBadgesHTML(item, true);
                 return `
                   <tr class="hover:bg-[var(--content)] transition">
                     <td class="py-2.5 px-3">
@@ -1862,7 +2009,24 @@
       const bjPaper = toBeijingTimeLabel(item.deadline, item.tz);
       const bjAbs = item.abs ? toBeijingTimeLabel(item.abs, item.tz) : "";
 
+      const rf = state.role !== "ALL" ? getRoleFit(item, state.role) : null;
+      const roleCalloutHtml = rf ? (() => {
+        const cls = rf.status === "ok" ? "badge-confirmed"
+          : rf.status === "limited" ? "badge-estimated"
+          : rf.status === "duty" ? "badge-b"
+          : rf.status === "blocked" ? "badge-urgent"
+          : "badge-neutral";
+        return `
+          <div class="p-3 rounded-xl border border-[var(--primary)] bg-[var(--content)] flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold text-[var(--foreground)] shrink-0">当前身份（${esc(ROLE_META[state.role].label)}）：</span>
+            <span class="px-2 py-0.5 rounded-md font-semibold ${cls} shrink-0">${esc(rf.badge)}</span>
+            <span class="text-[var(--muted-foreground)]">${esc(rf.note)}</span>
+          </div>
+        `;
+      })() : "";
+
       document.getElementById("modalBody").innerHTML = `
+        ${roleCalloutHtml}
         <!-- Key Deadlines Strip -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
@@ -2060,6 +2224,17 @@
       state.sort = e.target.value;
       renderAll();
     });
+    document.querySelectorAll(".role-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.role = btn.dataset.role;
+        state.roleScope = "eligible";
+        renderAll();
+      });
+    });
+    document.getElementById("selectRoleScope").addEventListener("change", e => {
+      state.roleScope = e.target.value;
+      renderAll();
+    });
     document.getElementById("selectMonth").addEventListener("change", e => {
       state.month = Number(e.target.value);
       if (state.month !== 0) state.calMonth = state.month;
@@ -2081,6 +2256,8 @@
     });
     document.getElementById("btnReset").addEventListener("click", () => {
       state.search = "";
+      state.role = "ALL";
+      state.roleScope = "eligible";
       state.rank = "ALL";
       state.status = "ALL";
       state.month = 0;
