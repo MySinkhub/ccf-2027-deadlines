@@ -365,13 +365,13 @@
 
         <!-- Secondary row: Months, Domains & Policy Filters -->
         <div id="secondaryFilters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div id="monthFilterRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">月份:</span>
             <div id="monthChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
           </div>
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">领域:</span>
-            <div id="domainChips" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+          <div class="flex items-start gap-1.5 pb-0.5">
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1 pt-1">领域:</span>
+            <div id="domainChips" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
           <div class="flex items-start gap-1.5 pb-0.5">
             <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1 pt-1">限制:</span>
@@ -850,7 +850,7 @@
       });
 
       // Domain chips
-      const baseDom = DATA.filter(x =>matchesFilters(x, { ignoreDomain: true }));
+      const baseDom = DATA.filter(x => matchesFilters(x, { ignoreDomain: true, ignoreMonth: state.view === "calendar" }));
       const domItems = [{ code: "ALL", label: `全部领域` }, ...DOMAIN_ORDER.map(code => ({
         code, label: `${DOMAINS[code].short} (${uniqueConfStats(baseDom.filter(x =>x.cat === code)).total})`
       }))];
@@ -914,7 +914,7 @@
       ];
 
       document.getElementById("policyChips").innerHTML = polGroups.map(g => {
-        const base = DATA.filter(x =>matchesFilters(x, { ignorePolicyDim: g.dim }));
+        const base = DATA.filter(x => matchesFilters(x, { ignorePolicyDim: g.dim, ignoreMonth: state.view === "calendar" }));
         const cur = state.policy[g.dim];
         const btns = g.options.map(o => {
           const active = cur === o.val;
@@ -1070,32 +1070,6 @@
         </button>
       `).join("");
       bindItemInteractions(container);
-      bindAbbrTooltips(container);
-    }
-
-    function bindAbbrTooltips(root) {
-      const tip = document.getElementById("abbrTooltip");
-      if (!tip) return;
-      const positionTip = e => {
-        const pad = 12;
-        const tw = tip.offsetWidth || 260;
-        const th = tip.offsetHeight || 36;
-        let x = e.clientX + 12;
-        let y = e.clientY + 14;
-        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
-        tip.style.left = `${x}px`;
-        tip.style.top = `${y}px`;
-      };
-      root.querySelectorAll(".abbr-hover").forEach(el => {
-        el.addEventListener("mouseenter", e => {
-          tip.textContent = el.dataset.full || "";
-          tip.classList.remove("hidden");
-          positionTip(e);
-        });
-        el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
-      });
     }
 
     function countdownBadgeHTML(item) {
@@ -1190,39 +1164,12 @@
       }).join("");
 
       bindItemInteractions(container);
-      bindAbbrTooltips(container);
-    }
-
-    function bindAbbrTooltips(root) {
-      const tip = document.getElementById("abbrTooltip");
-      if (!tip) return;
-      const positionTip = e => {
-        const pad = 12;
-        const tw = tip.offsetWidth || 260;
-        const th = tip.offsetHeight || 36;
-        let x = e.clientX + 12;
-        let y = e.clientY + 14;
-        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
-        tip.style.left = `${x}px`;
-        tip.style.top = `${y}px`;
-      };
-      root.querySelectorAll(".abbr-hover").forEach(el => {
-        el.addEventListener("mouseenter", e => {
-          tip.textContent = el.dataset.full || "";
-          tip.classList.remove("hidden");
-          positionTip(e);
-        });
-        el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
-      });
     }
 
     function renderCalendar(list) {
       const container = document.getElementById("viewCalendar");
-      if (state.month !== 0) state.calMonth = state.month;
       const m = state.calMonth;
-      const monthItems = list.filter(x =>x.month === m);
+      const monthItems = list.filter(x => x.month === m);
 
       const tabsHtml = MONTHS.map(mo => {
         const cnt = list.filter(x =>x.month === mo).length;
@@ -1310,32 +1257,6 @@
         });
       });
       bindItemInteractions(container);
-      bindAbbrTooltips(container);
-    }
-
-    function bindAbbrTooltips(root) {
-      const tip = document.getElementById("abbrTooltip");
-      if (!tip) return;
-      const positionTip = e => {
-        const pad = 12;
-        const tw = tip.offsetWidth || 260;
-        const th = tip.offsetHeight || 36;
-        let x = e.clientX + 12;
-        let y = e.clientY + 14;
-        if (x + tw + pad >window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
-        if (y + th + pad >window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
-        tip.style.left = `${x}px`;
-        tip.style.top = `${y}px`;
-      };
-      root.querySelectorAll(".abbr-hover").forEach(el => {
-        el.addEventListener("mouseenter", e => {
-          tip.textContent = el.dataset.full || "";
-          tip.classList.remove("hidden");
-          positionTip(e);
-        });
-        el.addEventListener("mousemove", positionTip);
-        el.addEventListener("mouseleave", () =>tip.classList.add("hidden"));
-      });
     }
 
     function renderTable(list) {
@@ -1706,8 +1627,10 @@
 
     function renderAll() {
       const isOverview = state.view === "overview";
+      const isCalendar = state.view === "calendar";
       document.getElementById("pageOverview").classList.toggle("hidden", !isOverview);
       document.getElementById("pageBrowse").classList.toggle("hidden", isOverview);
+      document.getElementById("monthFilterRow").classList.toggle("hidden", isCalendar);
 
       renderFilterChips();
 
@@ -1727,16 +1650,23 @@
         return;
       }
 
-      const list = getFilteredSorted();
       document.getElementById("favCount").textContent = favSet.size;
-      document.getElementById("resultMeta").textContent = `显示 ${list.length} 条截稿轮次（${uniqueConfStats(list).total} 个会议）`;
-
       document.getElementById("viewTimeline").classList.toggle("hidden", state.view !== "timeline");
-      document.getElementById("viewCalendar").classList.toggle("hidden", state.view !== "calendar");
+      document.getElementById("viewCalendar").classList.toggle("hidden", !isCalendar);
       document.getElementById("viewTable").classList.toggle("hidden", state.view !== "table");
 
+      if (isCalendar) {
+        const calAll = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
+        const calMonthItems = calAll.filter(x => x.month === state.calMonth);
+        document.getElementById("resultMeta").textContent = `2027 年 ${state.calMonth} 月：${calMonthItems.length} 条截稿轮次（${uniqueConfStats(calMonthItems).total} 个会议） · 1–5 月合计 ${calAll.length} 条`;
+        renderCalendar(calAll);
+        return;
+      }
+
+      const list = getFilteredSorted();
+      document.getElementById("resultMeta").textContent = `显示 ${list.length} 条截稿轮次（${uniqueConfStats(list).total} 个会议）`;
+
       if (state.view === "timeline") renderTimeline(list);
-      else if (state.view === "calendar") renderCalendar(list);
       else renderTable(list);
     }
 
