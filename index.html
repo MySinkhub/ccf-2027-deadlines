@@ -329,16 +329,15 @@
               <p class="text-xs text-[var(--muted-foreground)]">1 席 = 1 个会议 · 点击席位看投稿要求，点击图例直达完整表格</p>
             </div>
             <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
-              <span class="inline-flex items-center gap-1" title="内排带心圆点表示 CCF-A 类会议">
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                  <circle cx="5" cy="5" r="4.5" fill="var(--muted-foreground)" />
-                  <circle cx="5" cy="5" r="1.7" fill="var(--card)" />
+              <span class="inline-flex items-center gap-1.5" title="内排实心圆点表示 CCF-A 类会议">
+                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                  <circle cx="6" cy="6" r="4.8" fill="var(--foreground)" fill-opacity="0.78" />
                 </svg>
                 CCF-A
               </span>
-              <span class="inline-flex items-center gap-1" title="实心圆点表示 CCF-B 类会议">
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                  <circle cx="5" cy="5" r="4.5" fill="var(--muted-foreground)" />
+              <span class="inline-flex items-center gap-1.5" title="外排空心圆环表示 CCF-B 类会议">
+                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                  <circle cx="6" cy="6" r="3.9" fill="var(--card)" stroke="var(--foreground)" stroke-opacity="0.78" stroke-width="1.8" />
                 </svg>
                 CCF-B
               </span>
@@ -1072,15 +1071,18 @@
       }
 
       const arcR = Math.max(78, rIn - dotR - 5);
-      const innerDotR = Number((dotR * 0.30).toFixed(2));
       const dotRFmt = Number(dotR.toFixed(2));
+      const ringStroke = Number(Math.max(1.8, Math.min(2.4, dotR * 0.30)).toFixed(2));
+      const ringRFmt = Number((dotR - ringStroke / 2).toFixed(2));
 
       const seatsSvg = seats.map((s, idx) => {
         const c = s.conf;
+        const circleEl = c.rank === "A"
+          ? `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${dotRFmt}" fill="${s.colorVar}" />`
+          : `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${ringRFmt}" fill="var(--card)" stroke="${s.colorVar}" stroke-width="${ringStroke}" />`;
         return `
           <g class="hemi-seat" data-seat-idx="${idx}" data-seat-domain="${c.cat}" data-seat-id="${c.id}" tabindex="0" role="button" aria-label="${esc(`${c.abbrShort} CCF-${c.rank} ${c.catShort}`)}">
-            <circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${dotRFmt}" fill="${s.colorVar}" />
-            ${c.rank === "A" ? `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${innerDotR}" fill="var(--card)" pointer-events="none" />` : ""}
+            ${circleEl}
           </g>
         `;
       }).join("");
