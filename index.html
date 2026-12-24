@@ -251,7 +251,7 @@
           <div class="flex items-center justify-between gap-2 mb-2">
             <div>
               <h2 class="text-sm font-semibold text-[var(--foreground)]">1–5 月截稿轮次分布</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">点击月份柱条直达该月会议列表</p>
+              <p class="text-xs text-[var(--muted-foreground)]">点击月份柱条直达该月完整表格</p>
             </div>
             <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
               <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>A 类</span>
@@ -266,7 +266,7 @@
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div>
               <h2 class="text-sm font-semibold text-[var(--foreground)]">10 大专业领域分布（去重会议数）</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">点击任意领域直达对应会议列表</p>
+              <p class="text-xs text-[var(--muted-foreground)]">点击任意领域直达对应完整表格</p>
             </div>
             <button id="btnClearDomain" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer shrink-0">清除领域</button>
           </div>
@@ -650,9 +650,8 @@
       return true;
     }
 
-    function getFilteredSorted() {
-      const list = DATA.filter(x =>matchesFilters(x));
-      const mode = state.view === "table" ? "table" : state.sort;
+    function sortItems(items, mode) {
+      const list = items.slice();
       if (mode === "table") {
         const { key, dir } = state.tableSort;
         list.sort((a, b) => {
@@ -672,6 +671,24 @@
         list.sort((a, b) =>a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? a.abbrShort.localeCompare(b.abbrShort) : (a.rank === "A" ? -1 : 1)));
       }
       return list;
+    }
+
+    function getFilteredSorted() {
+      return sortItems(DATA.filter(x =>matchesFilters(x)), state.view === "table" ? "table" : state.sort);
+    }
+
+    function getActiveExportList() {
+      if (state.view === "table") return getFilteredSorted();
+      if (state.view === "timeline") return sortItems(DATA, state.sort);
+      if (state.view === "overview") {
+        return sortItems(DATA.filter(x => {
+          if (state.rank !== "ALL" && x.rank !== state.rank) return false;
+          if (state.status === "confirmed" && !x.confirmed) return false;
+          if (state.status === "estimated" && x.confirmed) return false;
+          return true;
+        }), "date_asc");
+      }
+      return sortItems(DATA, "date_asc");
     }
 
     function uniqueConfStats(list) {
@@ -769,7 +786,7 @@
           state.month = m;
           state.domain = "ALL";
           state.calMonth = m;
-          navigateView("timeline");
+          navigateView("table");
         });
       });
     }
@@ -804,7 +821,7 @@
           const code = el.dataset.domain;
           state.domain = code;
           state.month = 0;
-          navigateView("timeline");
+          navigateView("table");
         });
       });
     }
@@ -1552,9 +1569,10 @@
     function renderAll() {
       const isOverview = state.view === "overview";
       const isCalendar = state.view === "calendar";
+      const isTable = state.view === "table";
       document.getElementById("pageOverview").classList.toggle("hidden", !isOverview);
       document.getElementById("pageBrowse").classList.toggle("hidden", isOverview);
-      document.getElementById("filterPanel").classList.toggle("hidden", isCalendar);
+      document.getElementById("filterPanel").classList.toggle("hidden", !isTable);
       document.getElementById("resultMetaBar").classList.toggle("hidden", isCalendar);
 
       renderFilterChips();
@@ -1577,18 +1595,23 @@
       document.getElementById("favCount").textContent = favSet.size;
       document.getElementById("viewTimeline").classList.toggle("hidden", state.view !== "timeline");
       document.getElementById("viewCalendar").classList.toggle("hidden", !isCalendar);
-      document.getElementById("viewTable").classList.toggle("hidden", state.view !== "table");
+      document.getElementById("viewTable").classList.toggle("hidden", !isTable);
 
       if (isCalendar) {
         renderCalendar(DATA);
         return;
       }
 
+      if (state.view === "timeline") {
+        const tlList = sortItems(DATA, state.sort);
+        document.getElementById("resultMeta").textContent = `显示 ${tlList.length} 条截稿轮次（${uniqueConfStats(tlList).total} 个会议）`;
+        renderTimeline(tlList);
+        return;
+      }
+
       const list = getFilteredSorted();
       document.getElementById("resultMeta").textContent = `显示 ${list.length} 条截稿轮次（${uniqueConfStats(list).total} 个会议）`;
-
-      if (state.view === "timeline") renderTimeline(list);
-      else renderTable(list);
+      renderTable(list);
     }
 
     // Event bindings
@@ -1644,10 +1667,10 @@
       renderAll();
     });
     document.querySelectorAll(".export-csv-btn").forEach(btn => {
-      btn.addEventListener("click", () =>exportCSV(getFilteredSorted()));
+      btn.addEventListener("click", () =>exportCSV(getActiveExportList()));
     });
     document.querySelectorAll(".export-ics-btn").forEach(btn => {
-      btn.addEventListener("click", () =>downloadICS(getFilteredSorted(), "ccf_ab_jan_may_2027.ics"));
+      btn.addEventListener("click", () =>downloadICS(getActiveExportList(), "ccf_ab_jan_may_2027.ics"));
     });
     document.getElementById("kpiNextCard").addEventListener("click", e => {
       const id = Number(e.currentTarget.dataset.id);
