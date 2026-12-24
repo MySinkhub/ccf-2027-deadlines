@@ -34,6 +34,16 @@
       --chart-4: #7c3aed;
       --chart-5: #d97706;
       --chart-6: #0284c7;
+      --dom-ds: #2563eb;
+      --dom-se: #e11d48;
+      --dom-sc: #0d9488;
+      --dom-cg: #d97706;
+      --dom-db: #7c3aed;
+      --dom-ai: #ea580c;
+      --dom-ct: #0284c7;
+      --dom-nw: #16a34a;
+      --dom-hi: #db2777;
+      --dom-mx: #64748b;
     }
     [data-theme="dark"] {
       --background: #0b1120;
@@ -60,6 +70,16 @@
       --chart-4: #a78bfa;
       --chart-5: #fbbf24;
       --chart-6: #38bdf8;
+      --dom-ds: #3b82f6;
+      --dom-se: #fb7185;
+      --dom-sc: #2dd4bf;
+      --dom-cg: #fbbf24;
+      --dom-db: #a78bfa;
+      --dom-ai: #fb923c;
+      --dom-ct: #38bdf8;
+      --dom-nw: #4ade80;
+      --dom-hi: #f472b6;
+      --dom-mx: #94a3b8;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -128,6 +148,23 @@
       opacity: 0.9;
     }
     .bar-hover:hover { filter: brightness(1.08); }
+    .hemi-seat {
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.16s ease, filter 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hemi-seat.is-dim { opacity: 0.15; }
+    .hemi-seat.is-active { filter: brightness(1.06); }
+    .hemi-seat:hover { transform: scale(1.24); }
+    .hemi-legend-btn {
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+    .hemi-legend-btn.is-dim { opacity: 0.36; }
+    .hemi-legend-btn.is-active {
+      border-color: var(--primary);
+      background: var(--content);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -261,16 +298,31 @@
           <div id="monthChartWrap" class="w-full overflow-x-auto"></div>
         </div>
 
-        <!-- Domain Breakdown -->
-        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 min-w-0">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
+        <!-- Domain Breakdown: Parliament Hemicycle Seat Chart -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
             <div>
-              <h2 class="text-sm font-semibold text-[var(--foreground)]">10 大专业领域分布（去重会议数）</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">点击任意领域直达对应完整表格</p>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">10 大专业领域席位分布（去重会议数）</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">1 席 = 1 个会议 · 点击席位看投稿要求，点击图例直达完整表格</p>
             </div>
-            <button id="btnClearDomain" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer shrink-0">清除领域</button>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] shrink-0">
+              <span class="inline-flex items-center gap-1" title="内排带心圆点表示 CCF-A 类会议">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <circle cx="5" cy="5" r="4.5" fill="var(--muted-foreground)" />
+                  <circle cx="5" cy="5" r="1.7" fill="var(--card)" />
+                </svg>
+                CCF-A
+              </span>
+              <span class="inline-flex items-center gap-1" title="实心圆点表示 CCF-B 类会议">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <circle cx="5" cy="5" r="4.5" fill="var(--muted-foreground)" />
+                </svg>
+                CCF-B
+              </span>
+              <button id="btnClearDomain" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer shrink-0">清除领域</button>
+            </div>
           </div>
-          <div id="domainChartWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2"></div>
+          <div id="domainChartWrap" class="grid grid-cols-1 xl:grid-cols-12 gap-3 xl:gap-4 items-center"></div>
         </div>
       </section>
 
@@ -432,16 +484,16 @@
   <script>
     // Domain metadata (CCF 7th Edition 2026)
     const DOMAINS = {
-      DS: { short: "体系结构/并行/存储", full: "计算机体系结构/并行与分布计算/存储系统" },
-      NW: { short: "计算机网络", full: "计算机网络" },
-      SC: { short: "网络与信息安全", full: "网络与信息安全" },
-      SE: { short: "软件工程/系统/语言", full: "软件工程/系统软件/程序设计语言" },
-      DB: { short: "数据库/数据挖掘/检索", full: "数据库/数据挖掘/内容检索" },
-      CT: { short: "计算机科学理论", full: "计算机科学理论" },
-      CG: { short: "图形学与多媒体", full: "计算机图形学与多媒体" },
-      AI: { short: "人工智能", full: "人工智能" },
-      HI: { short: "人机交互与普适计算", full: "人机交互与普适计算" },
-      MX: { short: "交叉/综合/新兴", full: "交叉/综合/新兴" }
+      DS: { short: "体系结构/并行/存储", full: "计算机体系结构/并行与分布计算/存储系统", colorVar: "var(--dom-ds)" },
+      NW: { short: "计算机网络", full: "计算机网络", colorVar: "var(--dom-nw)" },
+      SC: { short: "网络与信息安全", full: "网络与信息安全", colorVar: "var(--dom-sc)" },
+      SE: { short: "软件工程/系统/语言", full: "软件工程/系统软件/程序设计语言", colorVar: "var(--dom-se)" },
+      DB: { short: "数据库/数据挖掘/检索", full: "数据库/数据挖掘/内容检索", colorVar: "var(--dom-db)" },
+      CT: { short: "计算机科学理论", full: "计算机科学理论", colorVar: "var(--dom-ct)" },
+      CG: { short: "图形学与多媒体", full: "计算机图形学与多媒体", colorVar: "var(--dom-cg)" },
+      AI: { short: "人工智能", full: "人工智能", colorVar: "var(--dom-ai)" },
+      HI: { short: "人机交互与普适计算", full: "人机交互与普适计算", colorVar: "var(--dom-hi)" },
+      MX: { short: "交叉/综合/新兴", full: "交叉/综合/新兴", colorVar: "var(--dom-mx)" }
     };
     const DOMAIN_ORDER = ["DS","SE","SC","CG","DB","AI","CT","NW","HI","MX"];
     const MONTHS = [1, 2, 3, 4, 5];
@@ -791,34 +843,303 @@
       });
     }
 
-    function renderDomainChart(base) {
-      const stats = DOMAIN_ORDER.map(code => {
-        const rows = base.filter(x =>x.cat === code);
-        const u = uniqueConfStats(rows);
-        return { code, short: DOMAINS[code].short, ...u };
-      }).sort((a, b) =>b.total - a.total);
-      const maxVal = Math.max(1, ...stats.map(s =>s.total));
+    function computeHemicycleSlots(n, cx = 230, cy = 224, rOut = 200) {
+      if (n <= 0) return { slots: [], dotR: 7, rIn: 96 };
+      const rIn = n <= 20 ? 132 : (n <= 45 ? 112 : 96);
+      if (n === 1) {
+        return {
+          slots: [{ x: cx, y: cy - (rIn + rOut) / 2, angle: Math.PI / 2, row: 0 }],
+          dotR: 8.2,
+          rIn
+        };
+      }
 
-      document.getElementById("domainChartWrap").innerHTML = stats.map(s => {
-        const wA = (s.a / maxVal) * 100;
-        const wB = (s.b / maxVal) * 100;
+      let best = null;
+      const maxK = Math.min(7, n);
+      for (let k = 1; k <= maxK; k++) {
+        const radii = k === 1
+          ? [(rIn + rOut) / 2]
+          : Array.from({ length: k }, (_, i) => rIn + (i * (rOut - rIn)) / (k - 1));
+        const dr = k === 1 ? 999 : (rOut - rIn) / (k - 1);
+        const totalR = radii.reduce((acc, r) => acc + r, 0);
+        const raw = radii.map(r => (n * r) / totalR);
+        const counts = raw.map(v => Math.max(1, Math.floor(v)));
+
+        let sum = counts.reduce((acc, c) => acc + c, 0);
+        while (sum < n) {
+          let bestIdx = 0, bestRem = -Infinity;
+          for (let i = 0; i < k; i++) {
+            const rem = raw[i] - counts[i];
+            if (rem > bestRem) { bestRem = rem; bestIdx = i; }
+          }
+          counts[bestIdx]++;
+          sum++;
+        }
+        while (sum > n) {
+          let bestIdx = -1, bestRem = Infinity;
+          for (let i = 0; i < k; i++) {
+            if (counts[i] > 1) {
+              const rem = raw[i] - counts[i];
+              if (rem < bestRem) { bestRem = rem; bestIdx = i; }
+            }
+          }
+          if (bestIdx < 0) break;
+          counts[bestIdx]--;
+          sum--;
+        }
+
+        const pts = [];
+        let minArc = 999;
+        for (let row = 0; row < k; row++) {
+          const r = radii[row];
+          const cnt = counts[row];
+          if (cnt > 1) {
+            const chord = 2 * r * Math.sin(Math.PI / (2 * (cnt - 1)));
+            if (chord < minArc) minArc = chord;
+          }
+          for (let j = 0; j < cnt; j++) {
+            const angle = cnt === 1 ? Math.PI / 2 : Math.PI - (j * Math.PI) / (cnt - 1);
+            pts.push({
+              x: cx + r * Math.cos(angle),
+              y: cy - r * Math.sin(angle),
+              angle,
+              row
+            });
+          }
+        }
+
+        const minDist = Math.min(dr, minArc);
+        if (!best || minDist > best.minDist) {
+          best = { minDist, pts };
+        }
+      }
+
+      // Order seats strictly left-to-right by angle so each domain forms a clean radial wedge
+      best.pts.sort((a, b) => {
+        const da = Math.round(b.angle * 1e5) - Math.round(a.angle * 1e5);
+        return da !== 0 ? da : a.row - b.row;
+      });
+      const dotR = Math.min(8.2, Math.max(3.8, best.minDist * 0.34));
+      return { slots: best.pts, dotR, rIn };
+    }
+
+    function renderDomainChart(base) {
+      const wrap = document.getElementById("domainChartWrap");
+
+      // Collect unique conferences per domain (1 seat = 1 unique conference)
+      const domainStats = DOMAIN_ORDER.map((code, orderIdx) => {
+        const confMap = new Map();
+        for (const row of base) {
+          if (row.cat !== code) continue;
+          const prev = confMap.get(row.abbrShort);
+          if (!prev) {
+            confMap.set(row.abbrShort, {
+              id: row.id,
+              abbrShort: row.abbrShort,
+              full: row.full,
+              rank: row.rank,
+              cat: code,
+              catShort: DOMAINS[code].short,
+              earliest: row.earliest,
+              earliestKind: row.earliestKind,
+              deadline: row.deadline,
+              confirmed: row.confirmed,
+              rounds: 1
+            });
+          } else {
+            prev.rounds += 1;
+            if (row.earliest < prev.earliest) {
+              prev.id = row.id;
+              prev.earliest = row.earliest;
+              prev.earliestKind = row.earliestKind;
+              prev.deadline = row.deadline;
+              prev.confirmed = row.confirmed;
+            }
+          }
+        }
+        const confs = Array.from(confMap.values()).sort((a, b) =>
+          (a.rank !== b.rank ? (a.rank === "A" ? -1 : 1) : a.earliest.localeCompare(b.earliest) || a.abbrShort.localeCompare(b.abbrShort))
+        );
+        const a = confs.filter(c => c.rank === "A").length;
+        const b = confs.length - a;
+        return {
+          code,
+          orderIdx,
+          short: DOMAINS[code].short,
+          colorVar: DOMAINS[code].colorVar,
+          confs,
+          total: confs.length,
+          a,
+          b
+        };
+      }).sort((x, y) => (y.total - x.total) || (y.a - x.a) || (x.orderIdx - y.orderIdx));
+
+      const totalSeats = domainStats.reduce((acc, s) => acc + s.total, 0);
+      const totalA = domainStats.reduce((acc, s) => acc + s.a, 0);
+      const totalB = totalSeats - totalA;
+
+      const W = 460, H = 240, cx = 230, cy = 224;
+      const { slots, dotR, rIn } = computeHemicycleSlots(totalSeats, cx, cy, 200);
+
+      // Pair each domain's contiguous radial wedge with its conferences (CCF-A placed in inner/front rows)
+      const seats = [];
+      let cursor = 0;
+      for (const ds of domainStats) {
+        if (!ds.total) continue;
+        const wedgeSlots = slots.slice(cursor, cursor + ds.total);
+        cursor += ds.total;
+        wedgeSlots.sort((a, b) => (a.row - b.row) || (b.angle - a.angle));
+        for (let i = 0; i < ds.confs.length; i++) {
+          seats.push({
+            ...wedgeSlots[i],
+            conf: ds.confs[i],
+            colorVar: ds.colorVar
+          });
+        }
+      }
+
+      const arcR = Math.max(78, rIn - dotR - 5);
+      const innerDotR = Number((dotR * 0.30).toFixed(2));
+      const dotRFmt = Number(dotR.toFixed(2));
+
+      const seatsSvg = seats.map((s, idx) => {
+        const c = s.conf;
         return `
-          <button type="button" data-domain="${s.code}" class="text-left p-1.5 rounded-lg border border-transparent hover:border-[var(--primary)] hover:bg-[var(--content)] transition cursor-pointer">
-            <div class="flex items-center justify-between gap-2 text-xs mb-1">
-              <span class="truncate font-medium text-[var(--foreground)]">${esc(s.short)}</span>
-              <span class="tabular-nums text-[var(--muted-foreground)] shrink-0"><strong class="text-[var(--foreground)]">${s.total}</strong> (A${s.a}/B${s.b})</span>
-            </div>
-            <div class="h-2 w-full rounded-full bg-[var(--secondary)] overflow-hidden flex">
-              <div style="width:${wA}%; background:var(--chart-1);" class="h-full transition-all"></div>
-              <div style="width:${wB}%; background:var(--chart-2);" class="h-full transition-all"></div>
-            </div>
-          </button>
+          <g class="hemi-seat" data-seat-idx="${idx}" data-seat-domain="${c.cat}" data-seat-id="${c.id}" tabindex="0" role="button" aria-label="${esc(`${c.abbrShort} CCF-${c.rank} ${c.catShort}`)}">
+            <circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${dotRFmt}" fill="${s.colorVar}" />
+            ${c.rank === "A" ? `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${innerDotR}" fill="var(--card)" pointer-events="none" />` : ""}
+          </g>
         `;
       }).join("");
 
-      document.querySelectorAll("#domainChartWrap [data-domain]").forEach(el => {
+      const hemicycleSvg = `
+        <div class="xl:col-span-7 flex flex-col items-center justify-center min-w-0">
+          <svg id="hemiSvg" viewBox="0 0 ${W} ${H}" class="w-full max-w-[440px] xl:max-w-none h-auto select-none" role="img" aria-label="10 大专业领域议会席位分布图">
+            <path d="M ${(cx - arcR).toFixed(1)} ${cy} A ${arcR} ${arcR} 0 0 1 ${(cx + arcR).toFixed(1)} ${cy}" fill="none" stroke="var(--card-border)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+            <g id="hemiSeatsGroup">${seatsSvg}</g>
+            <g text-anchor="middle" pointer-events="none">
+              <text id="hemiCenterNum" x="${cx}" y="${cy - 36}" font-size="30" font-weight="700" fill="var(--foreground)" style="font-variant-numeric: tabular-nums;">${totalSeats}</text>
+              <text id="hemiCenterTitle" x="${cx}" y="${cy - 14}" font-size="11.5" font-weight="600" fill="var(--foreground)">${totalSeats ? "去重会议席位" : "无匹配会议"}</text>
+              <text id="hemiCenterSub" x="${cx}" y="${cy + 3}" font-size="11" fill="var(--muted-foreground)">${totalSeats ? `CCF-A ${totalA} · CCF-B ${totalB}` : "请调整上方筛选条件"}</text>
+            </g>
+          </svg>
+        </div>
+      `;
+
+      const legendHtml = `
+        <div id="hemiLegend" class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-1 min-w-0">
+          ${domainStats.map(s => `
+            <button type="button" data-domain="${s.code}" class="hemi-legend-btn flex items-center justify-between gap-2 w-full text-left px-2 py-1 rounded-lg border border-transparent hover:border-[var(--primary)] hover:bg-[var(--content)] cursor-pointer ${s.total === 0 ? "opacity-40" : ""}">
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.colorVar}"></span>
+                <span class="text-xs font-medium text-[var(--foreground)] truncate">${esc(s.short)}</span>
+              </span>
+              <span class="text-xs tabular-nums text-[var(--muted-foreground)] shrink-0"><strong class="text-[var(--foreground)]">${s.total}</strong> <span class="opacity-80">(A${s.a}/B${s.b})</span></span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      wrap.innerHTML = hemicycleSvg + legendHtml;
+
+      // Cross-highlight helpers
+      const domainByCode = new Map(domainStats.map(s => [s.code, s]));
+      const numEl = document.getElementById("hemiCenterNum");
+      const titleEl = document.getElementById("hemiCenterTitle");
+      const subEl = document.getElementById("hemiCenterSub");
+      const seatEls = wrap.querySelectorAll(".hemi-seat");
+      const legendEls = wrap.querySelectorAll(".hemi-legend-btn");
+      const tip = document.getElementById("abbrTooltip");
+
+      const positionTip = e => {
+        if (!tip) return;
+        const pad = 12;
+        const tw = tip.offsetWidth || 240;
+        const th = tip.offsetHeight || 56;
+        let x = e.clientX + 12;
+        let y = e.clientY + 14;
+        if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - 12);
+        if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - 12);
+        tip.style.left = `${x}px`;
+        tip.style.top = `${y}px`;
+      };
+
+      const setActiveDomain = code => {
+        if (!code || !domainByCode.has(code)) {
+          seatEls.forEach(el => el.classList.remove("is-dim", "is-active"));
+          legendEls.forEach(el => el.classList.remove("is-dim", "is-active"));
+          if (numEl) {
+            numEl.textContent = String(totalSeats);
+            numEl.setAttribute("fill", "var(--foreground)");
+          }
+          if (titleEl) titleEl.textContent = totalSeats ? "去重会议席位" : "无匹配会议";
+          if (subEl) subEl.textContent = totalSeats ? `CCF-A ${totalA} · CCF-B ${totalB}` : "请调整上方筛选条件";
+          return;
+        }
+        const d = domainByCode.get(code);
+        const pct = totalSeats ? ((d.total / totalSeats) * 100).toFixed(1) : "0.0";
+        seatEls.forEach(el => {
+          const match = el.dataset.seatDomain === code;
+          el.classList.toggle("is-dim", !match);
+          el.classList.toggle("is-active", match);
+        });
+        legendEls.forEach(el => {
+          const match = el.dataset.domain === code;
+          el.classList.toggle("is-dim", !match);
+          el.classList.toggle("is-active", match);
+        });
+        if (numEl) {
+          numEl.textContent = String(d.total);
+          numEl.setAttribute("fill", d.colorVar);
+        }
+        if (titleEl) titleEl.textContent = d.short;
+        if (subEl) subEl.textContent = `A${d.a} / B${d.b} · 占 ${pct}%`;
+      };
+
+      seatEls.forEach(el => {
+        const seat = seats[Number(el.dataset.seatIdx)];
+        if (!seat) return;
+        const c = seat.conf;
+        el.addEventListener("mouseenter", e => {
+          setActiveDomain(c.cat);
+          if (tip) {
+            const roundLabel = c.rounds > 1 ? ` · ${c.rounds} 轮` : "";
+            const statusLabel = c.confirmed ? "2027已确认" : "往年参考";
+            tip.innerHTML = `
+              <div class="flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                <span>${esc(c.abbrShort)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] ${c.rank === "A" ? "badge-a" : "badge-b"}">CCF-${c.rank}</span>
+                <span class="text-[11px] font-normal text-[var(--muted-foreground)]">${esc(statusLabel)}</span>
+              </div>
+              <div class="mt-0.5 text-[var(--muted-foreground)]">${esc(c.full)}</div>
+              <div class="mt-1 text-[11px] text-[var(--muted-foreground)] font-mono">${esc(c.earliestKind)} ${c.earliest}${roundLabel} · 点击查看投稿要求</div>
+            `;
+            tip.classList.remove("hidden");
+            positionTip(e);
+          }
+        });
+        el.addEventListener("mousemove", positionTip);
+        el.addEventListener("mouseleave", () => {
+          setActiveDomain(null);
+          if (tip) tip.classList.add("hidden");
+        });
         el.addEventListener("click", () => {
-          const code = el.dataset.domain;
+          if (tip) tip.classList.add("hidden");
+          openModal(c.id);
+        });
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(c.id);
+          }
+        });
+      });
+
+      legendEls.forEach(el => {
+        const code = el.dataset.domain;
+        el.addEventListener("mouseenter", () => setActiveDomain(code));
+        el.addEventListener("mouseleave", () => setActiveDomain(null));
+        el.addEventListener("click", () => {
           state.domain = code;
           state.month = 0;
           navigateView("table");
