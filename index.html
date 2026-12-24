@@ -1723,6 +1723,24 @@
         </div>
       ` : "";
 
+      const toneBadgeHtml = (text, tone) => {
+        if (!text) return "";
+        const cls = tone === "urgent" ? "badge-urgent"
+          : tone === "estimated" ? "badge-estimated"
+          : tone === "confirmed" ? "badge-confirmed"
+          : "badge-neutral";
+        return `<span class="text-xs px-2 py-0.5 rounded-md font-medium ${cls} shrink-0">${esc(text)}</span>`;
+      };
+
+      const rr = p.review_resubmission || p.review_preprint || {};
+      const rrBadges = [
+        `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">${esc(rr.blind || "双盲")}</span>`,
+        rr.has_cooling && rr.cooling_badge ? `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-estimated shrink-0">${esc(rr.cooling_badge)}</span>` : ""
+      ].filter(Boolean).join("");
+
+      const af = p.attendance_fees || {};
+      const ae = p.ai_open_ethics || {};
+
       const blocks = [
         {
           title: "审稿人资格与新手豁免",
@@ -1730,6 +1748,7 @@
           extraHtml: qualCalloutHtml,
           summary: rd.summary,
           detail: rd.detail,
+          points: rd.points,
           emphasis: rd.newcomer_impact === "strict_block" || rd.newcomer_impact === "capped"
         },
         {
@@ -1738,6 +1757,7 @@
           extraHtml: "",
           summary: p.submission_cap?.summary,
           detail: p.submission_cap?.detail,
+          points: p.submission_cap?.points,
           emphasis: p.submission_cap?.has_limit === true
         },
         {
@@ -1746,30 +1766,34 @@
           extraHtml: "",
           summary: p.sponsor_eligibility?.summary,
           detail: p.sponsor_eligibility?.detail,
+          points: p.sponsor_eligibility?.points,
           emphasis: p.sponsor_eligibility?.needs_sponsor === true
         },
         {
-          title: "盲审机制与预印本 (arXiv)",
-          badge: `<span class="text-xs px-2 py-0.5 rounded-md font-medium badge-neutral shrink-0">${esc(p.review_preprint?.blind || "双盲")}</span>`,
+          title: "盲审、预印本与重投冷静期",
+          badge: `<div class="flex items-center gap-1 shrink-0">${rrBadges}</div>`,
           extraHtml: "",
-          summary: p.review_preprint?.summary,
-          detail: p.review_preprint?.detail,
+          summary: rr.summary,
+          detail: rr.detail,
+          points: rr.points,
           emphasis: false
         },
         {
-          title: "作者名单锁定与重投冷静期",
-          badge: "",
+          title: "参会注册与费用要求",
+          badge: toneBadgeHtml(af.badge, af.badge_tone),
           extraHtml: "",
-          summary: p.author_resubmission?.summary,
-          detail: p.author_resubmission?.detail,
-          emphasis: false
+          summary: af.summary || p.attendance_misc?.summary,
+          detail: af.points ? "" : p.attendance_misc?.detail,
+          points: af.points,
+          emphasis: af.badge_tone === "urgent"
         },
         {
-          title: "参会注册、开源制品与 AI 政策",
-          badge: "",
+          title: "生成式 AI、开源制品与伦理",
+          badge: toneBadgeHtml(ae.badge, ae.badge_tone),
           extraHtml: "",
-          summary: p.attendance_misc?.summary,
-          detail: p.attendance_misc?.detail,
+          summary: ae.summary || p.attendance_misc?.summary,
+          detail: ae.points ? "" : p.attendance_misc?.detail,
+          points: ae.points,
           emphasis: false
         }
       ];
@@ -1789,7 +1813,7 @@
                   ${b.badge}
                 </div>
                 ${b.extraHtml || `<p class="text-xs font-semibold text-[var(--foreground)] leading-snug">${esc(b.summary || "详见官网 CFP")}</p>`}
-                ${renderDetailBulletsHtml(b.detail)}
+                ${renderDetailBulletsHtml(b.detail, b.points)}
               </div>
             `).join("")}
           </div>
@@ -1893,7 +1917,7 @@
     }
 
     function exportCSV(items) {
-      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","审稿人资历门槛","全员不达标后果","限投上限","担保与准入资格","盲审与预印本","作者锁定与重投","参会与AI政策","官网","CFP依据"];
+      const header = ["会议简称","会议全称","CCF等级","专业领域","论文截稿日","摘要截稿日","时区","状态","轮次","届次","会期","地点","审稿人资历门槛","全员不达标后果","限投上限","担保与准入资格","盲审与重投冷静期","参会注册与费用","AI/开源与伦理","官网","CFP依据"];
       const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const lines = [header.map(q).join(",")];
       for (const x of items) {
@@ -1903,8 +1927,9 @@
           x.confirmed ? "2027已确认" : "往年参考", x.round, x.confYear, x.confDate, x.place,
           p.reviewer_duty?.qual_summary || "", p.reviewer_duty?.newcomer_summary || "",
           p.submission_cap?.summary || "", p.sponsor_eligibility?.summary || "",
-          p.review_preprint?.summary || "", p.author_resubmission?.summary || "",
-          p.attendance_misc?.summary || "", x.link, p.cfp_url || ""
+          (p.review_resubmission || p.review_preprint)?.summary || "",
+          p.attendance_fees?.summary || "",
+          p.ai_open_ethics?.summary || "", x.link, p.cfp_url || ""
         ].map(q).join(","));
       }
       triggerDownload("ccf_ab_jan_may_2027.csv", "\uFEFF" + lines.join("\n"), "text/csv;charset=utf-8");
