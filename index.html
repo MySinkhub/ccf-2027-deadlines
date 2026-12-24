@@ -328,7 +328,7 @@
     <!-- ==================== PAGES 2–4: TIMELINE / CALENDAR / TABLE ==================== -->
     <div id="pageBrowse" class="hidden space-y-4">
       <!-- Filter Controls -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <section id="filterPanel" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
         <!-- Primary row -->
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex-1 min-w-[200px]">
@@ -381,7 +381,7 @@
       </section>
 
       <!-- Result Meta & Sort Bar -->
-      <section class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <section id="resultMetaBar" class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
         <div class="flex flex-wrap items-center gap-2">
           <span id="resultMeta" class="font-medium text-[var(--foreground)] tabular-nums">显示 -- 条截稿记录</span>
           <span class="hidden sm:inline lg:hidden">·</span>
@@ -1630,7 +1630,8 @@
       const isCalendar = state.view === "calendar";
       document.getElementById("pageOverview").classList.toggle("hidden", !isOverview);
       document.getElementById("pageBrowse").classList.toggle("hidden", isOverview);
-      document.getElementById("monthFilterRow").classList.toggle("hidden", isCalendar);
+      document.getElementById("filterPanel").classList.toggle("hidden", isCalendar);
+      document.getElementById("resultMetaBar").classList.toggle("hidden", isCalendar);
 
       renderFilterChips();
 
@@ -1656,10 +1657,7 @@
       document.getElementById("viewTable").classList.toggle("hidden", state.view !== "table");
 
       if (isCalendar) {
-        const calAll = DATA.filter(x => matchesFilters(x, { ignoreMonth: true }));
-        const calMonthItems = calAll.filter(x => x.month === state.calMonth);
-        document.getElementById("resultMeta").textContent = `2027 年 ${state.calMonth} 月：${calMonthItems.length} 条截稿轮次（${uniqueConfStats(calMonthItems).total} 个会议） · 1–5 月合计 ${calAll.length} 条`;
-        renderCalendar(calAll);
+        renderCalendar(DATA);
         return;
       }
 
