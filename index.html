@@ -274,17 +274,6 @@
         </div>
       </section>
 
-      <!-- Policy Restrictions Overview Strip -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold text-[var(--foreground)]">实质性投稿限制速览（非页数规则 · 全量 118 个会议已核验）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">点击任一限制类型直接筛选对应会议；点击任意会议卡片即可弹出完整投稿要求卡片</p>
-          </div>
-        </div>
-        <div id="policyOverviewStrip" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
-      </section>
-
       <!-- Upcoming Highlight Strip on Overview Page -->
       <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -978,71 +967,6 @@
       return tags.join("");
     }
 
-    function renderPolicyOverviewStrip(ovList) {
-      const container = document.getElementById("policyOverviewStrip");
-      if (!container) return;
-      const capYes = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "cap", "yes"))).total;
-      const capNo = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "cap", "no"))).total;
-      const qualBlocked = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "newcomer", "blocked"))).total;
-      const qualExempt = uniqueConfStats(ovList.filter(x =>x.policy?.reviewer_duty?.newcomer_impact === "exempt")).total;
-      const qualNo = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "qual", "no"))).total;
-      const sponYes = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "sponsor", "yes"))).total;
-      const sponNo = uniqueConfStats(ovList.filter(x =>matchesPolicyDim(x, "sponsor", "no"))).total;
-
-      container.innerHTML = `
-        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">审稿人资历门槛与新手豁免</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">区分真正卡/限新手团队（如 SIGCOMM 须PhD、ACL/SIGIR 抽签、ICML/KDD/LICS 新人限1篇）与设门槛但全员不达标可豁免（如 ECML-PKDD、CAV、NeurIPS）</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <button type="button" data-jump-preset="newcomer_blocked" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-urgent">卡/限新手 ${qualBlocked} →</button>
-            <button type="button" data-jump-preset="qual_exempt" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-b">设门槛可免 ${qualExempt} →</button>
-            <button type="button" data-jump-preset="qual_none" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">无资历门槛 ${qualNo} →</button>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">投稿篇数上限</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">如 ATC 限2篇、EuroSys/LICS 限3篇、SIGKDD/CAV 限5篇、SIGCOMM/IJCAI 限8篇、ICALP 分数限投</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <button type="button" data-jump-preset="cap_yes" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-estimated">有限投 ${capYes} 个 →</button>
-            <button type="button" data-jump-preset="cap_no" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">无限投 ${capNo} 个 →</button>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2 flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">论文担保人背书</div>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">ACL / EMNLP（ARR 2026.10+ 新政）：每篇须绑定 1 名合格服务贡献者担保背书，否则进入抽签池</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <button type="button" data-jump-preset="sponsor_yes" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-urgent">需担保 ${sponYes} 个 →</button>
-            <button type="button" data-jump-preset="sponsor_no" class="text-xs px-2 py-1 rounded-md font-semibold tabular-nums cursor-pointer hover:opacity-80 transition badge-confirmed">免担保 ${sponNo} 个 →</button>
-          </div>
-        </div>
-      `;
-
-      container.querySelectorAll("[data-jump-preset]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.policy = { cap: "ALL", qual: "ALL", newcomer: "ALL", sponsor: "ALL", blind: "ALL" };
-          const pre = btn.dataset.jumpPreset;
-          if (pre === "newcomer_blocked") state.policy.newcomer = "blocked";
-          else if (pre === "qual_exempt") { state.policy.qual = "yes"; state.policy.newcomer = "friendly"; }
-          else if (pre === "qual_none") state.policy.qual = "no";
-          else if (pre === "cap_yes") state.policy.cap = "yes";
-          else if (pre === "cap_no") state.policy.cap = "no";
-          else if (pre === "sponsor_yes") state.policy.sponsor = "yes";
-          else if (pre === "sponsor_no") state.policy.sponsor = "no";
-          state.month = 0;
-          state.domain = "ALL";
-          navigateView("timeline");
-        });
-      });
-    }
-
     function renderUpcomingPreview(list) {
       const container = document.getElementById("upcomingGrid");
       if (!container) return;
@@ -1646,7 +1570,6 @@
         renderKPIs(ovList);
         renderMonthChart(ovList);
         renderDomainChart(ovList);
-        renderPolicyOverviewStrip(ovList);
         renderUpcomingPreview(ovList);
         return;
       }
