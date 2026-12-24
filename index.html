@@ -325,45 +325,6 @@
           <div id="domainChartWrap" class="grid grid-cols-1 xl:grid-cols-12 gap-3 xl:gap-4 items-center"></div>
         </div>
       </section>
-
-      <!-- Upcoming Highlight Strip on Overview Page -->
-      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold text-[var(--foreground)]">近期即将截稿速览（最近 6 场）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">点击任意卡片弹出投稿要求与限制详情，或切换上方导航栏浏览全部会议</p>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <button type="button" data-jump-view="timeline" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer transition">查看时间轴 →</button>
-            <button type="button" data-jump-view="calendar" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:border-[var(--primary)] cursor-pointer transition">查看月历 →</button>
-          </div>
-        </div>
-        <div id="upcomingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </section>
-
-      <!-- Methodology & Exclusion Notes -->
-      <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-2">
-        <details open>
-          <summary class="cursor-pointer font-medium text-[var(--foreground)] select-none">数据口径、核验说明与已排除会议清单
-          </summary>
-          <div class="mt-3 space-y-2 leading-relaxed">
-            <p><strong class="text-[var(--foreground)]">1. 等级标准：</strong>严格依据中国计算机学会官网发布的 <strong>第七版《中国计算机学会推荐国际学术会议和期刊目录》（2026 年 3 月 31 日正式版，4 月 9 日勘误更新）</strong>。第七版中 ICLR 为 AI A 类、IJCAI 调整为 AI B 类、USENIX ATC 更名为 ACM SIGOPS ATC。</p>
-            <p><strong class="text-[var(--foreground)]">2. 截稿日期与自动同步：</strong>每日北京时间 08:15 由 GitHub Actions 自动同步 <code>ccfddl/ccf-deadlines</code>，并结合 2027 官网 CFP 核验结果生成。一旦上游新增 2027 正式截稿日，将自动替换往年参考记录并切换为「2027 已确认」。</p>
-            <p><strong class="text-[var(--foreground)]">3. 「往年参考」说明：</strong>对于尚未发布 2027 正式 CFP 的会议（主要集中在 4–5 月），看板按 2025/2026 同一轮次日期映射为参考位置并标注虚线徽章，投稿前请务必以会议官网为准。</p>
-            <p><strong class="text-[var(--foreground)]">4. 已核实并排除的 CCF A/B 会议（不在 2027 年 1–5 月截稿）：</strong>
-              <strong>ECCV</strong>、<strong>PPSN</strong>（偶数双年会，下届为 2028）；
-              <strong>GROUP</strong>（下届 2029，截稿在 2027 下半年）；
-              <strong>ICSE</strong>（2027/2028 起改回夏季 6 月单轮）；
-              <strong>PODS</strong>（6 月/12 月）；
-              <strong>Middleware</strong>（12 月/6 月）；
-              <strong>CGO</strong>（6 月/9 月）；
-              <strong>ICCD</strong>（6 月）；
-              <strong>AAMAS</strong>、<strong>NAACL</strong>、<strong>ICS</strong>（2027 届截稿已于 2026 年底结束）；
-              <strong>CSCW</strong>（已切换为 PACM HCI 持续滚动审稿制，无固定单一截稿日）。
-            </p>
-          </div>
-        </details>
-      </footer>
     </div>
 
     <!-- ==================== PAGES 2–4: TIMELINE / CALENDAR / TABLE ==================== -->
@@ -1305,35 +1266,6 @@
       return tags.join("");
     }
 
-    function renderUpcomingPreview(list) {
-      const container = document.getElementById("upcomingGrid");
-      if (!container) return;
-      const upcoming = list.filter(x =>daysUntil(x.deadline) >= 0)
-        .sort((a, b) =>a.deadline.localeCompare(b.deadline) || (a.rank === b.rank ? 0 : (a.rank === "A" ? -1 : 1)))
-        .slice(0, 6);
-      if (!upcoming.length) {
-        container.innerHTML = `<div class="col-span-full text-xs text-[var(--muted-foreground)] py-4 text-center">当前筛选条件下暂无即将截稿会议。</div>`;
-        return;
-      }
-      container.innerHTML = upcoming.map(item => `
-        <button type="button" data-open-id="${item.id}" class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="font-bold text-sm text-[var(--foreground)] truncate">${esc(item.abbrShort)}</span>
-              <span class="text-xs px-1.5 py-0.5 rounded font-semibold shrink-0 ${item.rank === 'A' ? 'badge-a' : 'badge-b'}">CCF-${item.rank}</span>
-            </div>
-            ${countdownBadgeHTML(item)}
-          </div>
-          <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(item.catShort)}${item.round !== '主会常规轮' ? ` · ${esc(item.round)}` : ''}</div>
-          <div class="flex items-center justify-between text-xs pt-0.5">
-            <span class="font-mono font-semibold text-[var(--foreground)]">${item.deadline} <span class="font-normal text-[var(--muted-foreground)]">(${esc(item.tz)})</span></span>
-            <span class="px-1.5 py-0.5 rounded ${item.confirmed ? 'badge-confirmed' : 'badge-estimated'}">${item.confirmed ? '已确认' : '往年参考'}</span>
-          </div>
-        </button>
-      `).join("");
-      bindItemInteractions(container);
-    }
-
     function countdownBadgeHTML(item) {
       const d = daysUntil(item.deadline);
       if (d < 0) return `<span class="text-xs px-2 py-0.5 rounded-md badge-neutral tabular-nums">已过 ${Math.abs(d)} 天</span>`;
@@ -1909,7 +1841,6 @@
         renderKPIs(ovList);
         renderMonthChart(ovList);
         renderDomainChart(ovList);
-        renderUpcomingPreview(ovList);
         return;
       }
 
@@ -1955,9 +1886,6 @@
         e.preventDefault();
         navigateView(el.dataset.view);
       });
-    });
-    document.querySelectorAll("[data-jump-view]").forEach(btn => {
-      btn.addEventListener("click", () =>navigateView(btn.dataset.jumpView));
     });
     window.addEventListener("hashchange", () => {
       const next = getInitialView();
